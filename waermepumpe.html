@@ -480,8 +480,8 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <div class="feld feld-xl">
 <div class="labelrow"><label for="f_periode">Antragszeitpunkt</label></div>
 <select id="f_periode" data-feld="periode">
-<option value="2. Halbjahr 2026 (ab 21.07.)" selected>2. Halbjahr 2026 (ab 21.07.)</option>
-<option value="1. Halbjahr 2027">1. Halbjahr 2027</option>
+<option value="2. Halbjahr 2026 (ab 21.07.)">2. Halbjahr 2026 (ab 21.07.)</option>
+<option value="1. Halbjahr 2027" selected>1. Halbjahr 2027</option>
 <option value="2. Halbjahr 2027">2. Halbjahr 2027</option>
 <option value="1. Halbjahr 2028">1. Halbjahr 2028</option>
 <option value="2. Halbjahr 2028">2. Halbjahr 2028</option>
@@ -574,12 +574,13 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </div>
 <div class="tipbox" id="tip_steigerungFossil">ohne CO₂-Anteil</div>
 <div class="feld">
-<div class="labelrow"><label for="f_steigerungStrom">Steigerung Strom</label></div>
+<div class="labelrow"><label for="f_steigerungStrom">Steigerung Strom</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_steigerungStrom" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Steigerung Strom">?</button></div>
 <div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_steigerungStrom" data-feld="steigerungStrom" value="2" step="0.01">
+<input type="number" inputmode="decimal" id="f_steigerungStrom" data-feld="steigerungStrom" value="0" step="0.01">
 <span class="unit" aria-hidden="true">% p. a.</span>
 </div>
 </div>
+<div class="tipbox" id="tip_steigerungStrom">Voreingestellt ist ein gleichbleibender Strompreis, wie im Basisfall der BNS-Batteriestudie. Wer mit steigenden Preisen rechnen will, trägt zum Beispiel 2 ein – das ist der zweite Fall der Studie.</div>
 </div></fieldset>
 <fieldset>
 <legend>E&nbsp;&nbsp;Wirkungsgrade</legend>
@@ -1019,7 +1020,9 @@ Einkaufspreis</b> – nicht der aktuelle Marktpreis von rund 1,50 bis 1,60 €/l
 durchrechnen will: Das Szenario „Heizöl 1,89 €/l“ und die Sensitivitätsreihe
 bis 2,00 €/l zeigen die Wirkung. Beim Strom
 gilt der erreichbare Neukunden-Festpreis von 30 ct, nicht der Bestands-Durchschnitt
-von 37 ct – dieselbe Regel auf beiden Seiten des Vergleichs.</p></div></details>
+von 37 ct – dieselbe Regel auf beiden Seiten des Vergleichs. Für die kommenden Jahre
+rechnet der Rechner beim Strom mit gleichbleibendem Preis, wie der Basisfall der
+BNS-Batteriestudie; wer steigende Strompreise erwartet, trägt eine eigene Steigerung ein.</p></div></details>
 <details class="info"><summary><span class="ttl">§ 14a EnWG und der eigene Zählpunkt</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
 <p>Wer eine steuerbare Verbrauchseinrichtung anmeldet – und dazu zählt die
 Wärmepumpe –, bekommt ein reduziertes Netzentgelt. Drei Wege stehen offen:</p>
@@ -1556,8 +1559,11 @@ const STEUERBOX = 50;
 
    Die Steigerungsraten sind bewusst getrennt: 3,0 % für Gas und Öl
    OHNE den CO₂-Anteil (der wird über die CO₂-Kurve eigens gerechnet
-   und darf nicht doppelt zählen), 2,0 % für Strom, weil der wachsende
-   Anteil erneuerbarer Erzeugung dort dämpfend wirkt.
+   und darf nicht doppelt zählen), 0 % für Strom: Basisfall der
+   BNS-Batteriestudie (Stand 28.11.2026) ist ein nominal nahezu
+   gleichbleibender Strompreis (Szenario S2 nach der Prognose des
+   Bundesministeriums für Wirtschaft und Klimaschutz); +2 % im Jahr
+   rechnet die Studie nur als zweiten Fall (S3).
 --------------------------------------------------------------------- */
 const VORGABE = {
   /* A Gebäude */
@@ -1609,8 +1615,8 @@ const VORGABE = {
      ist 0: Ob der Umbau noetig ist, haengt am vorhandenen Schrank. */
   zaehlerplatzUmbau: 0,           /* € einmalig                               */
 
-  /* C Förderung */
-  foerderungNutzen: true, periode: 0, selbstnutzung: true, zve: 45000,
+  /* C Förderung – Vorgabefall: Antrag im 1. Halbjahr 2027 (PERIODEN[1]) */
+  foerderungNutzen: true, periode: 1, selbstnutzung: true, zve: 45000,
   kinder: false, altheizung: "Öl, Kohle oder Nachtspeicher",
 
   /* D Energiepreise – Stand August 2026.
@@ -1633,7 +1639,7 @@ const VORGABE = {
      Festpreis rechnen, auf beiden Seiten des Vergleichs). Der
      BNS-Förderrechner rechnet mit derselben Vorgabe. */
   gaspreis: 0.115, gasGrundpreis: 200, oelpreis: 1.35, strompreis: 0.30,
-  steigerungFossil: 3.0, steigerungStrom: 2.0,
+  steigerungFossil: 3.0, steigerungStrom: 0.0,
 
   /* E Effizienz.
      Jahresarbeitszahl 3,4 = Mittelwert des Fraunhofer-ISE-Feldtests

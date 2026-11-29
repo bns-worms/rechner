@@ -322,7 +322,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <span class="unit" aria-hidden="true">kWh</span>
 </div>
 </div>
-<div class="tipbox" id="tip_kwh">0 = ohne Speicher. Faustregel: rund 1 kWh je 1.000 kWh Jahresverbrauch – nicht überdimensionieren</div>
+<div class="tipbox" id="tip_kwh">0 = ohne Speicher. Eine feste Regel gibt es nicht; bei 4.500 kWh Haushaltsstrom und 10 kWp sind 8–10 kWh sinnvoll (BNS-Batteriestudie)</div>
 <div class="feld">
 <div class="labelrow"><label for="f_wrTyp">Wechselrichter-Typ</label></div>
 <select id="f_wrTyp" data-feld="wrTyp">
@@ -546,9 +546,9 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 0,070, Mainstream 0,135, High Efficiency 0,150 €/Wp. Im ersten Halbjahr 2026
 sind die Modulpreise um 27 bis 30 Prozent gestiegen; im Juli und August kam
 der Anstieg zum Erliegen. Dieser Anstieg ist in den Stützpunkten enthalten.</p>
-<p><b>Systempreise:</b> Das Fraunhofer ISE nennt für schlüsselfertige
-Aufdachanlagen einen Durchschnitt von 1.015&nbsp;€/kWp (März 2026, alle
-Anlagengrößen); das Marktband für 10-kWp-Anlagen ohne Speicher liegt 2026
+<p><b>Systempreise:</b> Das Fraunhofer ISE nennt für eine Aufdachanlage mit
+10&nbsp;kWp 900 bis 1.500&nbsp;€/kWp (Photovoltaics Report vom 14.07.2026,
+Stand Ende 2025); das Marktband für 10-kWp-Anlagen ohne Speicher liegt 2026
 bei etwa 1000 bis 1500&nbsp;€/kWp. Am 24.08.2026 wurden die Stützpunkte
 zusätzlich an realen Komplettangeboten kalibriert: 10&nbsp;kWp mit
 10&nbsp;kWh Speicher kosten 2026 schlüsselfertig 13.000 bis 18.000&nbsp;€,
@@ -584,14 +584,20 @@ ab 95&nbsp;% – der Rekord liegt bei 97&nbsp;%).</p>
 Meyer Burger (Insolvenz März 2025). Herstellernennungen sind Beispiele für
 die Preisklasse, keine Kauf-Empfehlung.</p></div></details>
 <details class="info"><summary><span class="ttl">Speicher richtig dimensionieren</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
-<p>Als Faustregel genügt rund <b>1&nbsp;kWh Speicher je 1.000&nbsp;kWh
-Jahresverbrauch</b>; die BNS-Batteriestudie findet Optimalgrößen von 5 bis
-7&nbsp;kWh im Einfamilienhaus. Die HTW-Studie zur sinnvollen Dimensionierung
+<p>Eine feste Faustregel gibt es nicht. Die Größe folgt aus Preis, Rendite
+der ganzen Anlage, Autarkie und Alterung. Die BNS-Batteriestudie hält bei
+<b>4.500&nbsp;kWh Haushaltsstrom und 10&nbsp;kWp 8 bis 10&nbsp;kWh</b> in der
+günstigen Preisklasse für sinnvoll; das deckt rund 80&nbsp;% des Verbrauchs.
+Mit Wärmepumpe und E-Auto sind 10 bis 15&nbsp;kWh sinnvoll. Kostet der
+Speicher mit Einbau <b>mehr als 500&nbsp;€/kWh</b>, bleibt nach der Studie
+bei 30&nbsp;ct/kWh kaum etwas übrig; kleine Speicher dürfen je kWh mehr
+kosten, weil die Montage fest ist. Die HTW-Studie zur sinnvollen Dimensionierung
 zeigt: <b>Intelligente Steuerung schlägt Größe</b> – ein doppelt so großer
 Speicher ändert am Ertragsverhalten praktisch nichts, kostet aber das
 Doppelte. Jede weitere Kilowattstunde verlängert die Amortisation.</p>
 <p>Der Rechner weist deshalb darauf hin, wenn der Speicher im Verhältnis
-zur PV-Leistung ungewöhnlich groß gewählt ist.</p></div></details>
+zur PV-Leistung ungewöhnlich groß gewählt ist oder mehr als 500&nbsp;€/kWh
+kostet.</p></div></details>
 <details class="info"><summary><span class="ttl">DC oder AC – der Unterschied beim Speicher</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
 <p>Am günstigsten ist der Speicher <b>DC-gekoppelt</b> am
 Hybrid-Wechselrichter, wenn er zusammen mit der neuen Anlage kommt: Es
@@ -603,7 +609,7 @@ fallen nur der Hybrid-Aufpreis und ein Montageanteil an. Eine
 Hybrid-Wechselrichter: Der Aufpreis ist klein, und die Nachrüstung wird
 deutlich billiger.</p></div></details>
 <details class="info"><summary><span class="ttl">Geplant: EEG 2027 – Zähler- und Steuerkosten</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
-<p><b>Geplant, noch kein Gesetz:</b> Nach dem Kabinettsentwurf zum EEG 2027
+<p><b>Geplant, noch kein Gesetz (vorläufig bis zur finalen EEG-Entscheidung):</b> Nach dem Kabinettsentwurf zum EEG 2027
 vom 29.07.2026 brauchen neue Anlagen ab 2&nbsp;kWp ein intelligentes
 Messsystem und eine Steuerbox (§&nbsp;29 MsbG-Entwurf). Das sind laufende
 Kosten des Messstellenbetriebs – <b>kein Bestandteil der
@@ -712,8 +718,9 @@ hilft das BürgerNetzwerkSolar kostenlos.</p></div></details>
      15/30/35 €/kWp (Minimal/Standard/Hochwertig) auf die BNS-Stützpunkte
      vom April 2026 eingearbeitet; Unterkonstruktion und Montage blieben
      stabil.
-   · Systempreise: Fraunhofer ISE, Durchschnitt schlüsselfertiger
-     Aufdachanlagen 1.015 €/kWp (März 2026); Marktband 2026 für
+   · Systempreise: Fraunhofer ISE, Photovoltaics Report vom 14.07.2026,
+     Kurzübersicht S. 4: Aufdachanlage 10 kWp 900–1.500 €/kWp (Stand
+     Ende 2025, Herkunft laut ISE „gruenes.haus, other“); Marktband 2026 für
      10-kWp-Anlagen ohne Speicher 1.000–1.500 €/kWp (mehrere
      Marktübersichten; BNS-Batteriestudie: 1.100–1.600 €/kWp, ≥4 Quellen).
    · Speicher: BNS-Batteriestudie 07/2026, mehrquellen-validiert über
@@ -872,10 +879,10 @@ const PAUSCHALEN_LISTE = ["acVerkabelung", "inbetriebnahme",
 /* ---------------------------------------------------------------------
    6. Plausibilitätsband: schlüsselfertige Photovoltaik OHNE Speicher
       und Wallbox (Module + Unterkonstruktion + Wechselrichter + alle
-      Nebenkosten). Marktband 2026 bei rund 10 kWp; der
-      ISE-Durchschnitt (1.015 €/kWp) mittelt über alle Anlagengrößen.
+      Nebenkosten). Marktband 2026 bei rund 10 kWp; das Fraunhofer
+      ISE nennt für 10 kWp 900–1.500 €/kWp (Stand Ende 2025).
 --------------------------------------------------------------------- */
-const BAND_KWP = { von: 1000, bis: 1500, iseSchnitt: 1015 };
+const BAND_KWP = { von: 1000, bis: 1500, iseVon: 900, iseBis: 1500 };
 
 /* Bewertungsgrenzen des Angebots-Checks: unterhalb von 90 % des
    Minimal-Gesamtpreises ist ein Angebot auffällig günstig, oberhalb
@@ -1234,9 +1241,18 @@ function zeichne() {
   if (e.kwh > 1.5 * e.kwp && e.kwh > 0) {
     bem.push('<div class="note"><span class="tag">Speicher ungewöhnlich ' +
       "groß.</span> " + nf1.format(e.kwh) + " kWh bei " + nf1.format(e.kwp) +
-      " kWp – Faustregel ist rund 1 kWh je 1.000 kWh Jahresverbrauch. " +
+      " kWp. Eine feste Regel gibt es nicht; bei 4.500 kWh Haushaltsstrom " +
+      "und 10 kWp sind 8–10 kWh sinnvoll (BNS-Batteriestudie). " +
       "Die HTW-Studie zeigt: Steuerung schlägt Größe; jede weitere " +
       "Kilowattstunde verlängert die Amortisation.</div>");
+  }
+  if (e.kwh > 0 && r.spProKwh > 500) {
+    bem.push('<div class="note"><span class="tag">Speicher teurer als ' +
+      "500 €/kWh.</span> " + nf0.format(Math.round(r.spProKwh)) + " €/kWh " +
+      "einschließlich Anbindung. Nach der BNS-Batteriestudie bleibt bei " +
+      "30 ct/kWh dann kaum etwas übrig: Der Mehrpreis kauft Komfort und " +
+      "Garantie, keine Rendite. Kleine Speicher dürfen je kWh mehr kosten, " +
+      "weil die Montage fest ist.</div>");
   }
   if (e.wallbox === "22 kW") {
     bem.push('<div class="note"><span class="tag">22 kW ist ' +
