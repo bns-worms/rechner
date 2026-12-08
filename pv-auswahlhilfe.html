@@ -1552,7 +1552,7 @@ function zeichneKarten(a) {
   $('batHinweis').innerHTML = 'Eine feste Regel für die Batterie gibt es nicht. Die BNS-Batteriestudie hält in der günstigen Preisklasse rund ' +
     nf1.format(D.sKorridor[0]) + ' bis ' + nf1.format(D.sKorridor[1]) + ' kWh Batterie je 1.000 kWh Haushaltsstrom für sinnvoll; ' +
     'damit decken Sie rund 80 % Ihres Verbrauchs selbst. Die Größe folgt aus Preis, Rendite der ganzen Anlage, Autarkie und Alterung; ' +
-    'eine Nummer größer puffert die Alterung ab. Maßgeblich ist der Haushaltsstrom, nicht die Anlagengröße. Bei Ihrem Haushaltsstrom von ' +
+    'eine Nummer größer puffert die Alterung ab. Maßgeblich ist dabei der Haushaltsstrom, nicht die Anlagengröße. Das gilt ohne Elektroauto: Für Haushalt, Wärmepumpe und Elektroauto zusammen ist 1 kWh Batterie je kWp der Ausgangswert des BNS. Bei Ihrem Haushaltsstrom von ' +
     nf0.format(a.hh) + ' kWh sind das <span data-feld="smin">' +
     nf1.format(D.sKorridor[0] * mwh) + '</span> bis <span data-feld="smax">' + nf1.format(D.sKorridor[1] * mwh) + ' kWh</span>' +
     (B > 0 ? '; Ihre Batterie mit ' + D.batText[a.b] + ' entspricht <span data-feld="s">' + nf1.format(B / mwh) + ' kWh</span> je 1.000 kWh.' : '.') +
