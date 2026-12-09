@@ -918,7 +918,7 @@ header.site .wrap{position:relative}
       <form id="form3" onsubmit="return false" autocomplete="off">
 <fieldset>
 <legend>Der feste Strompreistarif</legend>
-<p class="leghint">Der Vergleichsmaßstab: ein bonusfreier Neukundentarif. Er hat einen festen Arbeitspreis je Kilowattstunde und einen Grundpreis, der unabhängig vom Verbrauch anfällt. Beides zusammen ergibt die Jahreskosten. Ein Vorteil des festen Tarifs steht dabei auf der Kippe: Solange keine Pflicht zum digitalen Zähler besteht, kommt er mit einer einfachen Messeinrichtung für 25 Euro im Jahr aus, während der dynamische Tarif immer den digitalen Zähler braucht. Der Gesetzentwurf vom 29. Juli 2026 senkt die Pflichtgrenze für Solaranlagen von 7 auf 2 Kilowatt — beschlossen ist er nicht. Einbauen müsste ihn ohnehin nicht Sie, sondern der Messstellenbetreiber; Sie stellen nur Platz und einen normgerechten Zählerplatz bereit. Käme er, hätte fast jedes Haus mit Solaranlage den Zähler ohnehin, und dieser Vorteil des festen Tarifs wäre weg. Der Rechner bildet das heute geltende Recht ab; wer die künftige Lage sehen will, stellt die Zählerkosten unten auf „eigen" und trägt bei beiden Tarifen denselben Betrag ein.</p>
+<p class="leghint">Der Vergleichsmaßstab: ein bonusfreier Neukundentarif. Er hat einen festen Arbeitspreis je Kilowattstunde und einen Grundpreis, der unabhängig vom Verbrauch anfällt. Beides zusammen ergibt die Jahreskosten. Ein Vorteil des festen Tarifs steht dabei auf der Kippe: Solange keine Pflicht zum digitalen Zähler besteht, genügt ihm die Messung, die schon in seinem Grundpreis steckt: 13,53 Euro im Jahr laut Preisblatt der EWR-Grundversorgung. Der dynamische Tarif braucht dagegen immer den digitalen Zähler. Der Gesetzentwurf vom 29. Juli 2026 senkt die Pflichtgrenze für Solaranlagen von 7 auf 2 Kilowatt — beschlossen ist er nicht. Einbauen müsste ihn ohnehin nicht Sie, sondern der Messstellenbetreiber; Sie stellen nur Platz und einen normgerechten Zählerplatz bereit. Käme er, hätte fast jedes Haus mit Solaranlage den Zähler ohnehin, und dieser Vorteil des festen Tarifs wäre weg. Der Rechner bildet das heute geltende Recht ab; wer die künftige Lage sehen will, stellt die Zählerkosten unten auf „eigen" und trägt bei beiden Tarifen denselben Betrag ein.</p>
 <div class="reihe">
 <div class="feld">
 <div class="labelrow"><label for="f_festpreis">Arbeitspreis</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_festpreis" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Arbeitspreis">?</button></div>
@@ -933,11 +933,11 @@ header.site .wrap{position:relative}
 <div class="labelrow"><label for="f_festGebuehr">Gebühr des Lieferanten im Jahr</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_festGebuehr" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Gebühr des Lieferanten im Jahr">?</button></div>
 <div class="unitwrap">
 <input type="number" inputmode="decimal" id="f_festGebuehr" data-feld="festGebuehr"
- value="72" step="5" min="0" max="400">
+ value="83" step="5" min="0" max="400">
 <span class="unit" aria-hidden="true">€</span>
 </div>
 </div>
-<div class="tipbox" id="tip_festGebuehr">NUR der Anteil des Lieferanten am Grundpreis. Der Netznutzungs-Grundpreis von rund 122 Euro im Jahr hängt am Netzgebiet und ist bei allen drei Tarifen gleich — er bleibt deshalb außen vor, sonst stünde er dreimal in der Rechnung. Die 72 Euro folgen aus dem erhobenen Grundpreisband von 189 bis 249 Euro (fünf bonusfreie Angebote für Worms, Marktabfrage vom 26. August 2026) abzüglich Netznutzung und Zähler.</div>
+<div class="tipbox" id="tip_festGebuehr">NUR der Anteil des Lieferanten am Grundpreis. Der Netznutzungs-Grundpreis von rund 122 Euro im Jahr hängt am Netzgebiet und ist bei allen drei Tarifen gleich — er bleibt deshalb außen vor, sonst stünde er dreimal in der Rechnung. Die 83 Euro folgen aus der Mitte des erhobenen Grundpreisbands von 189 bis 249 Euro (fünf bonusfreie Angebote für Worms, Marktabfrage vom 26. August 2026), abzüglich Netznutzung und der im Grundpreis enthaltenen Messung.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_zaehler">Digitaler Zähler und Steuergerät im Jahr</label>
 <button type="button" class="qmark" aria-expanded="false"
@@ -1608,12 +1608,12 @@ const TARIF = {
      Grundversorgung von 231,62 EUR/a — muss 121,97 EUR dazuzaehlen, sonst
      vergleicht er dieselbe Groesse in verschiedenem Umfang.
      Am 03.09.2026 genau so passiert: Die Wechselersparnis aus der
-     Grundversorgung wurde mit 311 EUR statt 189 EUR angegeben. Ein Kollege
+     Grundversorgung wurde ohne den Netzanteil um rund 122 EUR zu hoch angegeben. Ein Kollege
      aus einem anderen Strang hat es beim Gegenrechnen gefunden, bevor die
      Zahl in einen Vortrag ging.
        Grundversorgung  3.500 kWh x 35,05 ct + 231,62 = 1.458,37 EUR
-       Festpreis        3.500 kWh x 30,00 ct + 97 + 121,97 = 1.268,97 EUR
-       Ersparnis        189,40 EUR — nicht 311,37.
+       Festpreis        3.500 kWh x 30,00 ct + 96,53 + 121,97 = 1.268,50 EUR
+       Ersparnis        189,87 EUR — nicht 311,84.
        Messstellenbetrieb       unterscheidet sich (siehe zaehlerKosten)
        Gebuehr des Lieferanten  unterscheidet sich (siehe unten)
 
@@ -1691,9 +1691,11 @@ const TARIF = {
   speicherAlterung: 0.039,
   optTage:           182,
   /* Grundpreis des Liefervertrags je Tarif. */
-  /* 72 EUR: Mitte des erhobenen Bands (219) abzueglich Netznutzung (122)
-     und moderner Messeinrichtung (25). Hergeleitet, nicht direkt erhoben. */
-  festGebuehr:   72,
+  /* 83 EUR: Mitte des erhobenen Bands (218,58) abzueglich Netznutzung
+     (121,98) und der im Grundpreis enthaltenen Messung (13,53; Preisblatt
+     der EWR-Grundversorgung: Messstellenbetrieb 11,37 EUR netto).
+     Hergeleitet, nicht direkt erhoben. */
+  festGebuehr:   83,
   /* 68 EUR: Mittel der drei Anbieter, die ihre Gebuehr getrennt ausweisen
      (4,99 / 5,99 / 6,00 EUR im Monat = 60 / 72 / 72 EUR im Jahr). Erhoben
      am 02.09.2026 auf den Anbieterseiten selbst, nicht auf Portalen — die
@@ -2154,10 +2156,11 @@ function rechne(e) {
   const zk = zaehlerKosten(netz, kwp, hat14a);
   const zaehler = TARIF.zaehler > 0 ? TARIF.zaehler : zk.summe;
   const zaehlerPflicht = zk.pflicht;
-  /* Ohne iMSys-Pflicht kommt der feste Tarif mit einer modernen
-     Messeinrichtung aus — 25 EUR im Jahr laut EWR-Preisblatt, Spalte
-     Anschlussnutzer. Sie ganz wegzulassen waere wieder asymmetrisch. */
-  const zaehlerFest = zaehlerPflicht ? zaehler : 25;
+  /* Ohne iMSys-Pflicht kommt der feste Tarif mit der Messung aus, die in
+     seinem Grundpreis steckt — 13,53 EUR im Jahr laut Preisblatt der
+     EWR-Grundversorgung (11,37 EUR netto). Sie ganz wegzulassen waere
+     wieder asymmetrisch. */
+  const zaehlerFest = zaehlerPflicht ? zaehler : 13.53;
   const fixFest = zaehlerFest + TARIF.festGebuehr;
   const fixNormal = zaehler + TARIF.normGebuehr;
   const fixPaket = zaehler + TARIF.paketAbo + TARIF.paketBox;
@@ -2388,7 +2391,7 @@ const STEUERUNG = { selbst: 0.005, uhr: 0.013, garnicht: 0.013 };
 
 function tarifeUebernehmen() {
   TARIF.festpreis = (zahl('festpreis') ?? 30) / 100;
-  TARIF.festGebuehr = zahl('festGebuehr') ?? 72;
+  TARIF.festGebuehr = zahl('festGebuehr') ?? 83;
   TARIF.zaehler = zahl('zaehler') ?? 0;
   TARIF.normGebuehr = zahl('normGebuehr') ?? 68;
   TARIF.paketAbo = zahl('paketAbo') ?? 180;
