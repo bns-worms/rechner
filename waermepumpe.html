@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BNS-Wirtschaftlichkeitsrechner Wärmepumpe</title>
-<meta name="description" content="Wärmepumpe gegenüber Gas-Brennwert und Öl-Brennwert – Stand 23. August 2026, BürgerNetzwerkSolar Worms.">
+<meta name="description" content="Wärmepumpe gegenüber Gas-Brennwert und Öl-Brennwert – Stand 13. Dezember 2026, BürgerNetzwerkSolar Worms.">
 <style>
 :root{
   --pine:#114B41; --pine-deep:#0B332C; --pine-soft:#337367;
@@ -320,7 +320,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
     <a class="knopf-oben knopf-zurueck" href="https://bns-worms.github.io/rechner/" title="Zur Übersicht aller sechs Rechner des BürgerNetzwerkSolar Worms">← Zurück zur Rechnerübersicht</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Zu den Dokumenten →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/beratung.html" title="Beratung im Rathaus, Begleitung zu Hause, Infoabend in der VHS">Beratung &amp; Termine →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">← Zurück zu BNS-Webseite</a>
     <div class="headrow">
       <div class="headtxt">
-        <span class="badge">Stand 23. August 2026 · Förderung nach dem GModG 2026</span>
+        <span class="badge">Stand 13. Dezember 2026 · Förderung nach dem GModG 2026</span>
         <h1>BNS-Wirtschaftlichkeits&shy;rechner Wärme&shy;pumpe</h1>
         <p class="lede">Wärmepumpe gegenüber Gas-Brennwert und Öl-Brennwert. Alle Kosten über 20 und 30 Jahre –
         Investition, Förderung, Brennstoff, Strom, CO₂, Wartung und Rücklagen.</p>
@@ -561,7 +561,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <div class="feld">
 <div class="labelrow"><label for="f_strompreis">Haushaltsstrompreis</label></div>
 <div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_strompreis" data-feld="strompreis" value="0.3" step="0.001">
+<input type="number" inputmode="decimal" id="f_strompreis" data-feld="strompreis" value="0.2855" step="0.001">
 <span class="unit" aria-hidden="true">€/kWh</span>
 </div>
 </div>
@@ -733,11 +733,11 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <option value="nicht genutzt">nicht genutzt — kein § 14a</option>
 </select>
 </div>
-<div class="tipbox" id="tip_paragraf14a">Modul 1 ist die Voreinstellung, wenn nichts gewählt wird: eine pauschale Reduzierung des Netzentgelts, Betrag im Feld „Modul 1, Reduzierung netto“. Modul 2: reduzierter Arbeitspreis, 3,38 statt 8,46 ct je kWh; verlangt eine getrennte Messung der Wärmepumpe. Modul 1 + 3: zusätzlich zeitvariables Netzentgelt, nur zu Modul 1 und nur mit intelligentem Messsystem. Altregelung: 2,97 ct je kWh für Vereinbarungen vor dem 01.01.2024 mit separatem Zählpunkt; sie läuft bis 31.12.2028</div>
+<div class="tipbox" id="tip_paragraf14a">Modul 1 ist die Voreinstellung, wenn nichts gewählt wird: eine pauschale Reduzierung des Netzentgelts, Betrag im Feld „Modul 1, Reduzierung netto“. Modul 2: reduzierter Arbeitspreis, 3,52 statt 8,81 ct je kWh; verlangt eine getrennte Messung der Wärmepumpe. Modul 1 + 3: zusätzlich zeitvariables Netzentgelt, nur zu Modul 1 und nur mit intelligentem Messsystem. Altregelung: 3,09 ct je kWh für Vereinbarungen vor dem 01.01.2024 mit separatem Zählpunkt; sie läuft bis 31.12.2028</div>
 <div class="feld">
 <div class="labelrow"><label for="f_modul1Netto">Modul 1, Reduzierung netto</label></div>
 <div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_modul1Netto" data-feld="modul1Netto" value="130.66" step="1">
+<input type="number" inputmode="decimal" id="f_modul1Netto" data-feld="modul1Netto" value="133.27" step="1">
 <span class="unit" aria-hidden="true">€/a</span>
 </div>
 </div>
@@ -748,7 +748,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <span class="unit" aria-hidden="true">%</span>
 </div>
 </div>
-<div class="tipbox" id="tip_modul3Anteil">Anteil des Winter-Netzbezugs zwischen 0 und 7 Uhr; ohne Optimierung ~30 %, mit Energiemanagement bis 50 %</div>
+<div class="tipbox" id="tip_modul3Anteil">Anteil des Winter-Netzbezugs zwischen 23:45 und 6:30 Uhr; ohne Optimierung ~30 %, mit Energiemanagement bis 50 %</div>
 <div class="feld">
 <div class="labelrow"><label for="f_modul3Rabatt">Modul 3: Rabatt Niedertarif</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_modul3Rabatt" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Modul 3: Rabatt Niedertarif">?</button></div>
 <div class="unitwrap">
@@ -760,11 +760,11 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <div class="feld">
 <div class="labelrow"><label for="f_modul3Hochlast">Modul 3: Anteil Hochlast</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_modul3Hochlast" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Modul 3: Anteil Hochlast">?</button></div>
 <div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_modul3Hochlast" data-feld="modul3Hochlast" value="8" step="1">
+<input type="number" inputmode="decimal" id="f_modul3Hochlast" data-feld="modul3Hochlast" value="9" step="1">
 <span class="unit" aria-hidden="true">%</span>
 </div>
 </div>
-<div class="tipbox" id="tip_modul3Hochlast">17:15–19:15 Uhr kostet 16,91 statt 8,46 ct — 2 von 24 Stunden sind 8 % des Winter-Netzbezugs</div>
+<div class="tipbox" id="tip_modul3Hochlast">11:15–11:45 und 17:30–19:15 Uhr kosten 17,61 statt 8,81 ct — 2,25 von 24 Stunden sind rund 9 % des Winter-Netzbezugs</div>
 <div class="feld">
 <div class="labelrow"><label for="f_messMehrkosten">Messmehrkosten je Modul</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_messMehrkosten" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Messmehrkosten je Modul">?</button></div>
 <div class="unitwrap">
@@ -918,7 +918,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
   <span class="chev" aria-hidden="true">&#9662;</span></summary>
   <div class="body">
     <p>Die Voreinstellungen beschreiben ein teilsaniertes Einfamilienhaus mit
-    150 m² im Raum Worms, Preisstand August 2026. Sie müssen nur ändern, was bei
+    150 m² im Raum Worms, Preisstand 10. Dezember 2026. Sie müssen nur ändern, was bei
     Ihnen anders ist – jede Änderung rechnet sofort alle Ergebnisse, Diagramme,
     Szenarien und Sensitivitäten neu.</p>
     <ul class="tick">
@@ -1019,16 +1019,21 @@ Einkaufspreis</b> – nicht der aktuelle Marktpreis von rund 1,50 bis 1,60 €/l
 30 Jahre zählt der erwartbare Mittelwert, nicht die Tageslage. Wer die Spitze
 durchrechnen will: Das Szenario „Heizöl 1,89 €/l“ und die Sensitivitätsreihe
 bis 2,00 €/l zeigen die Wirkung. Beim Strom
-gilt der erreichbare Neukunden-Festpreis von 30 ct, nicht der Bestands-Durchschnitt
+gilt der für 2027 erreichbare Neukunden-Festpreis von 28,55 ct, nicht der Bestands-Durchschnitt
 von 37 ct – dieselbe Regel auf beiden Seiten des Vergleichs. Für die kommenden Jahre
 rechnet der Rechner beim Strom mit gleichbleibendem Preis, wie der Basisfall der
-BNS-Batteriestudie; wer steigende Strompreise erwartet, trägt eine eigene Steigerung ein.</p></div></details>
+BNS-Batteriestudie; wer steigende Strompreise erwartet, trägt eine eigene Steigerung ein.</p>
+<p>Stromsteuer 0,10 Cent je Kilowattstunde – vom Bundestag bisher nur für 2027
+beschlossen; wir rechnen damit weiter, bis das Gesetz geändert wird. Netzentgelt 2027
+nach dem vorläufigen Preisblatt der EWR Netz. Ab 2029 plant die Bundesnetzagentur für
+Haushalte mit eigener Anlage einen Aufschlag auf den Netz-Grundpreis (Entwurf, noch
+nicht beschlossen).</p></div></details>
 <details class="info"><summary><span class="ttl">§ 14a EnWG und der eigene Zählpunkt</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
 <p>Wer eine steuerbare Verbrauchseinrichtung anmeldet – und dazu zählt die
 Wärmepumpe –, bekommt ein reduziertes Netzentgelt. Drei Wege stehen offen:</p>
 <ul class="tick">
 <li><b>Modul 1</b>: eine pauschale Reduzierung, deren Höhe vom Netzgebiet abhängt
-(bundesweit 91 bis 180 € im Jahr; im EWR-Netz 130,66 € netto, also 155,49 € brutto).</li>
+(bundesweit 91 bis 180 € im Jahr; im EWR-Netz 133,27 € netto, also 158,59 € brutto).</li>
 <li><b>Modul 2</b>: der Arbeitspreis des Netzentgelts sinkt um 60 %. Das wirkt nur
 auf tatsächlich bezogenen Strom und <b>setzt eine getrennte Messung der Wärmepumpe
 voraus</b> – ohne eigenen Zählpunkt oder Unterzähler geht es nicht.</li>
@@ -1037,7 +1042,7 @@ Pauschale. In den Niedertarif-Fenstern sinkt der Arbeitspreis um mindestens 60 %
 wie viel das bringt, hängt davon ab, welcher Anteil des Wärmepumpenstroms in diese
 Fenster wandert – ohne Optimierung rund 30 %, mit Pufferspeicher und
 Energiemanagement bis 50 %. Dafür braucht es ein intelligentes Messsystem; die
-Mehrkosten von rund 65 € im Jahr (iMSys statt moderner Messeinrichtung plus
+Mehrkosten von 75 € im Jahr (iMSys statt moderner Messeinrichtung plus
 Steuerbox, § 30 MsbG) zieht der Rechner ab.</li>
 </ul>
 <p>Der Rechner weist unter dem Ergebnis aus, welche Variante bei Ihren Eingaben die
@@ -1111,7 +1116,7 @@ Inflationsrate niedriger.</p></div></details>
 </main>
 
 <footer class="wrap">
-  <p><b>BürgerNetzwerkSolar Worms</b> · Stand 23. August 2026</p>
+  <p><b>BürgerNetzwerkSolar Worms</b> · Stand 13. Dezember 2026</p>
   <p>Diese Berechnung ist eine unverbindliche Orientierungshilfe des BürgerNetzwerkSolar Worms; das Netzwerk arbeitet neutral und herstellerunabhängig, gibt keine Kaufempfehlungen und ergreift nicht Partei für Anbieter oder Produkte. Sie ersetzt weder eine Heizlastberechnung nach DIN EN 12831 noch ein Fachangebot, eine Energieberatung oder eine Steuer- und Rechtsberatung. Fördersätze, Energiepreise und CO₂-Preise können sich kurzfristig ändern; die Angaben zur Förderung geben den Stand vom 21. August 2026 wieder und sind kein Förderbescheid. Eine Haftung für Vollständigkeit, Richtigkeit und Aktualität sowie für Entscheidungen, die auf diesen Werten beruhen, ist ausgeschlossen.</p>
   <p class="bns-rechtliches"><a href="https://bns-worms.github.io/rechner/impressum.html" target="_blank" rel="noopener" title="Öffnet in neuem Fenster">Impressum, Datenschutz und Haftungsausschluss</a> · Dieser Rechner setzt keine Cookies und speichert keine Eingaben.</p>
 </footer>
@@ -1130,7 +1135,7 @@ Inflationsrate niedriger.</p></div></details>
    alle Zinssätze und Steigerungsraten als Prozent pro Jahr.
    ===================================================================== */
 
-const STAND = "23. August 2026";
+const STAND = "13. Dezember 2026";
 
 /* ---------------------------------------------------------------------
    1. Gebäudestandards
@@ -1473,18 +1478,20 @@ function berechneFoerderung(e) {
 const F_OEL_LITER = 0.00266;    /* t CO₂ je Liter Heizöl               */
 const F_GAS_KWH   = 0.000182;   /* t CO₂ je abgerechneter kWh (Hs)     */
 
-/* Netzentgelte nach § 14a EnWG. Quelle: EWR Netz GmbH, „Netzentgelte
-   Strom ab 01.01.2026, Preisblatt 3", NG_S_144_12|25, Seiten 3 bis 5.
+/* Netzentgelte nach § 14a EnWG. Quelle: EWR Netz GmbH, „Vorläufige
+   Netzentgelte Strom ab 01.01.2027 (vorläufig zum 15.10.2026)",
+   Preisblatt 3, NG_S_144_10|26, Seiten 4 bis 6; die verbindlichen
+   Entgelte 2027 können davon abweichen.
    Alle Werte NETTO — das Preisblatt sagt ausdrücklich „zuzüglich
    Konzessionsabgabe, den aktuell gültigen gesetzlichen Umlagen sowie der
    Umsatzsteuer (zzt. 19 %)". Im Modell wird durchgängig auf brutto
    umgerechnet, damit die drei Module vergleichbar bleiben. */
-const NETZENTGELT_SLP = 0.0846;  /* €/kWh Standardlastprofil    */
+const NETZENTGELT_SLP = 0.0881;  /* €/kWh Standardlastprofil    */
 const MODUL2_REDUKTION = 60;     /* % Reduzierung des Arbeitspreises */
 /* Modul 3, Tarifstufen — gelten NUR im 1. und 4. Quartal:
-     Hochlast     16,91 ct   17:15 bis 19:15 Uhr
-     Standardlast  8,46 ct   07:00-17:15 und 19:15-24:00 Uhr
-     Niedriglast   3,38 ct   00:00 bis 07:00 Uhr
+     Hochlast     17,61 ct   11:15 bis 11:45 und 17:30 bis 19:15 Uhr
+     Standardlast  8,81 ct   06:30-11:15, 11:45-17:30 und 19:15-23:45 Uhr
+     Niedriglast   3,52 ct   23:45 bis 06:30 Uhr
    Der Aufschlag im Hochlastfenster ist damit genau so groß wie der
    Standardpreis selbst. */
 /* Anteil des Waermepumpenstroms, der in das 1. und 4. Quartal faellt.
@@ -1529,17 +1536,17 @@ const Q14_TAGE = 182 / 365;
    1,163 Wh/(l·K). */
 const WW_WAERME = 1.163;
 
-const MODUL3_HOCH = 0.1691;
-const MODUL3_AUFSCHLAG = MODUL3_HOCH - NETZENTGELT_SLP;   /* 8,45 ct */
+const MODUL3_HOCH = 0.1761;
+const MODUL3_AUFSCHLAG = MODUL3_HOCH - NETZENTGELT_SLP;   /* 8,80 ct */
 /* Altregelung: Wer VOR dem 01.01.2024 eine Vereinbarung über eine
    Netzentgeltreduzierung für ein steuerbares Gerät mit SEPARATEM ZÄHLPUNKT
    geschlossen hat, zahlt weiterhin diesen Arbeitspreis — für
    Elektro-Speicherheizung, Wärmepumpe und Elektromobilität gleichermaßen
-   (Preisblatt 3, Seite 3). Er liegt unter dem Modul-2-Preis von 3,38 ct.
+   (Preisblatt 3, Seite 4). Er liegt unter dem Modul-2-Preis von 3,52 ct.
    Die Regelung läuft nach der Festlegung BK6-22-300 der Bundesnetzagentur
    bis zum 31.12.2028; ein freiwilliger Wechsel in das neue System ist
    jederzeit möglich, ab 01.01.2029 ist er Pflicht. */
-const ALTREGELUNG_AP = 0.0297;
+const ALTREGELUNG_AP = 0.0309;
 /* Jahresentgelt der Steuerbox nach § 30 MsbG. Faellt bei JEDEM Modul der
    Neuregelung an, weil jedes eine netzorientierte Steuerung voraussetzt —
    nicht nur bei Modul 3. Die Altregelung von vor 2024 traegt sie nicht:
@@ -1549,9 +1556,10 @@ const STEUERBOX = 50;
 /* ---------------------------------------------------------------------
    7. Voreinstellungen
 
-   Energiepreise Stand 23.08.2026 (Hormus-Lage, Revision):
-   Erdgas 0,115 €/kWh und Haushaltsstrom 0,30 €/kWh sind die nach
-   einem Tarifwechsel ERREICHBAREN Festpreise (BNS-Dauerregel:
+   Energiepreise: Erdgas 0,115 €/kWh (Stand 23.08.2026, Hormus-Lage,
+   Revision) und Haushaltsstrom 0,2855 €/kWh (Neukunden-Festpreis 2027
+   in Worms) sind die nach einem Tarifwechsel ERREICHBAREN Festpreise
+   (BNS-Dauerregel:
    nie mit dem Bestands-Durchschnitt rechnen, auf beiden Seiten des
    Vergleichs gleich verfahren). Heizöl 1,35 €/l ist das Marktmittel
    nach dem Preisschub vom Juli 2026.
@@ -1618,7 +1626,8 @@ const VORGABE = {
   foerderungNutzen: true, periode: 1, selbstnutzung: true, zve: 45000,
   kinder: false, altheizung: "Öl, Kohle oder Nachtspeicher",
 
-  /* D Energiepreise – Stand August 2026.
+  /* D Energiepreise – Stand 10. Dezember 2026 (Gas und Öl nach der
+     Marktlage vom August 2026, Strom als Neukunden-Festpreis 2027).
      Der Iran-Konflikt um die Straße von Hormus hat die Großhandelspreise
      im Juli 2026 um 18 bis 20 Prozent nach oben getrieben; auch die
      2027er-Terminkontrakte liegen 11 bis 12 Prozent höher – die Störung
@@ -1633,11 +1642,18 @@ const VORGABE = {
      jährlich getankt; über die Betrachtungsdauer zählt der erwartbare
      Jahresmittelwert, nicht die Tageslage. Die Spitze deckt das
      Szenario „Heizöl 1,89 €/l" und die Sensitivität bis 2,00 €/l ab.
-     Strom 30 ct = erreichbarer Neukunden-Festpreis – nicht der
-     Bestands-Durchschnitt von 37 ct (Regel: immer mit dem erreichbaren
-     Festpreis rechnen, auf beiden Seiten des Vergleichs). Der
-     BNS-Förderrechner rechnet mit derselben Vorgabe. */
-  gaspreis: 0.115, gasGrundpreis: 200, oelpreis: 1.35, strompreis: 0.30,
+     Strom 28,55 ct = erreichbarer Neukunden-Festpreis 2027 in Worms –
+     nicht der Bestands-Durchschnitt von 37 ct (Regel: immer mit dem
+     erreichbaren Festpreis rechnen, auf beiden Seiten des Vergleichs).
+     Er enthält die Preisbestandteile 2027 für Worms, netto je kWh:
+     Netzentgelt 8,81 ct (vorläufiges Preisblatt der EWR Netz),
+     Stromsteuer 0,10 ct, Aufschlag für besondere Netznutzung (§ 19
+     StromNEV) 2,027 ct, Offshore-Netzumlage 1,143 ct, KWKG-Umlage
+     0,451 ct und Konzessionsabgabe 1,59 ct (EWR Netz, Worms), zusammen
+     14,121 ct netto = 16,804 ct brutto. Die Stromsteuer von 0,10 ct ist
+     im Gesetz nur für 2027 beschlossen; der Rechner rechnet damit weiter,
+     bis das Gesetz geändert wird. */
+  gaspreis: 0.115, gasGrundpreis: 200, oelpreis: 1.35, strompreis: 0.2855,
   steigerungFossil: 3.0, steigerungStrom: 0.0,
 
   /* E Effizienz.
@@ -1665,12 +1681,14 @@ const VORGABE = {
 
   /* G Strombezug */
   /* Separater Zählpunkt für die Wärmepumpe (Kaskadenzählung).
-     Belegt am EWR-Preisblatt (Haushalt ab 01.04.2026, Heizung ab
-     01.01.2026), nachgerechnet in der BNS-Batteriestudie Kap. 5.8:
-     · struktureller Vorteil = Netzentgelt 2,970 statt 8,460 ct plus
-       Konzessionsabgabe 0,110 statt 1,397 ct = 6,777 ct netto
-       = 8,06 ct/kWh brutto — das ist die Obergrenze,
-     · in der Grundversorgung kommen davon nur 3,32 ct/kWh an, weil der
+     · struktureller Vorteil nach dem vorläufigen Preisblatt der EWR Netz
+       ab 01.01.2027 (Preisblatt 3 und 8) = Netzentgelt 3,09 statt
+       8,81 ct plus Konzessionsabgabe 0,11 (Sondervertragskunden) statt
+       1,59 ct (Gemeinde bis 100.000 Einwohner, Worms) = 7,20 ct netto
+       = 8,57 ct/kWh brutto — das ist die Obergrenze,
+     · in der Grundversorgung kommen davon nach den EWR-Preisblättern
+       (Haushalt ab 01.04.2026, Heizung ab 01.01.2026; nachgerechnet in
+       der BNS-Batteriestudie Kap. 5.8) nur 3,32 ct/kWh an, weil der
        Heizungstarif den teureren Energieanteil hat (18,59 statt
        14,597 ct netto).
      Voreingestellt sind 6 ct (BNS-Setzung 14.09.2026, einheitlich mit dem
@@ -1703,7 +1721,7 @@ const VORGABE = {
   wpStrompreisManuell: 0,
   zusatzZaehler: 200,             /* €/a zweiter Grundpreis inkl. Messstellenbetrieb */
   paragraf14a: "Modul 1",         /* "Altregelung" | "Modul 1" | "Modul 2" | "Modul 1 + 3" | "nicht genutzt" */
-  modul1Netto: 130.66,            /* €/a netto pauschale Netzentgeltreduzierung */
+  modul1Netto: 133.27,            /* €/a netto pauschale Netzentgeltreduzierung */
 
   /* Modul 3 (zeitvariable Netzentgelte, seit 01.04.2025 Pflichtangebot
      der Netzbetreiber) gibt es nur ZUSÄTZLICH zu Modul 1: In den
@@ -1749,11 +1767,12 @@ const VORGABE = {
      Die Altregelung traegt beides nicht: Sie stammt von vor 2024 und
      arbeitet mit dem bereits vorhandenen Rundsteuerempfaenger. */
   messMehrkosten: 25,             /* €/a iMSys statt moderner Messeinrichtung */
-  /* Anteil des Netzbezugs, der ins Hochlastfenster faellt. 17:15 bis 19:15
-     sind 2 von 24 Stunden, also 8 Prozent — eine Waermepumpe laeuft im
-     Winter weitgehend gleichmaessig durch, anders als die Haushaltslast.
-     Wer die Pumpe in diesen zwei Stunden sperrt, traegt hier 0 ein. */
-  modul3Hochlast: 8,              /* % des Netzbezugs im Hochlastfenster     */
+  /* Anteil des Netzbezugs, der in die Hochlastfenster faellt. 11:15 bis
+     11:45 und 17:30 bis 19:15 sind 2,25 von 24 Stunden, also rund
+     9 Prozent — eine Waermepumpe laeuft im Winter weitgehend
+     gleichmaessig durch, anders als die Haushaltslast. Wer die Pumpe in
+     diesen Fenstern sperrt, traegt hier 0 ein. */
+  modul3Hochlast: 9,              /* % des Netzbezugs im Hochlastfenster     */
 
   /* H Photovoltaik */
   pvGenutzt: true, bev: true, deckungManuell: 0, lcoe: 0.10,
@@ -1899,15 +1918,15 @@ function rechne(e) {
      ★ NICHT DOPPELT ZÄHLEN: Der Wärmepumpentarif am eigenen Zählpunkt gibt
      den Netzentgeltvorteil bereits weiter — genau das ist der Abschlag
      wpTarifAbschlag (voreingestellt 6 ct/kWh; die Obergrenze des reinen
-     Netzentgeltvorteils sind 8,06 ct/kWh brutto, siehe den Kommentar bei
+     Netzentgeltvorteils sind 8,57 ct/kWh brutto, siehe den Kommentar bei
      wpTarifAbschlag). Wer beides ansetzt, schreibt dieselbe Ersparnis
      zweimal gut. Das gilt für die Altregelung UND für die Module 1 bis 3:
-     Nach dem EWR-Netz-Preisblatt 2026 sind Modul 1 und Modul 2 Alternativen,
+     Nach dem EWR-Netz-Preisblatt 2027 sind Modul 1 und Modul 2 Alternativen,
      und ein Wärmestromtarif am eigenen Zählpunkt beruht auf Modul 2 bzw. der
      Altregelung. Mit eigenem Zählpunkt wird deshalb von jeder Variante nur
      der Teil angerechnet, der über den bereits gewährten Tarifabschlag
      hinausgeht — bei den voreingestellten 6 ct und 4.700 kWh Netzbezug
-     bleiben von der Altregelung rund 25 €/a, von Modul 1 nichts (14.09.2026). */
+     bleiben von der Altregelung rund 38 €/a, von Modul 1 nichts. */
   const altVoll = netzBezugWP * (NETZENTGELT_SLP - ALTREGELUNG_AP) * 1.19;
   const schonImTarif = e.wpZaehlpunkt
     ? netzBezugWP * e.wpTarifAbschlag : 0;
@@ -2104,8 +2123,8 @@ function szenarioName(sz, basis) {
                           nf1.format(b * 100) + " ct/kWh",
     oelpreis:   (a, b) => "Heizöl " + nf2.format(a) + " statt " +
                           nf2.format(b) + " €/l",
-    strompreis: (a, b) => "Strom " + nf1.format(a * 100) + " statt " +
-                          nf1.format(b * 100) + " ct/kWh",
+    strompreis: (a, b) => "Strom " + nfCt.format(a * 100) + " statt " +
+                          nfCt.format(b * 100) + " ct/kWh",
     jaz:        (a, b) => "Jahresarbeitszahl " + nf1.format(a) + " statt " +
                           nf1.format(b),
     co2Faktor:  () => "CO₂ 2035: " + nf0.format(co2Preis(2035, v)) +
@@ -2131,7 +2150,7 @@ function szenarioName(sz, basis) {
       const einzeln = {
         gaspreis:   () => "Gas " + nf1.format(v.gaspreis * 100) + " ct",
         oelpreis:   () => "Heizöl " + nf2.format(v.oelpreis) + " €/l",
-        strompreis: () => "Strom " + nf1.format(v.strompreis * 100) + " ct",
+        strompreis: () => "Strom " + nfCt.format(v.strompreis * 100) + " ct",
         jaz:        () => "JAZ " + nf1.format(v.jaz),
         co2Faktor:  () => "CO₂ 2035: " + nf0.format(co2Preis(2035, v)) + " €/t",
       };
@@ -2152,7 +2171,7 @@ const SENSITIVITAETEN = [
   { feld: "jaz",        name: "Jahresarbeitszahl",       einheit: "",      werte: [2.5, 2.8, 3.1, 3.4, 3.8, 4.2, 4.6, 5.0] },
   { feld: "gaspreis",   name: "Gaspreis",                einheit: "€/kWh", werte: [0.08, 0.095, 0.115, 0.13, 0.145, 0.16, 0.18, 0.20] },
   { feld: "oelpreis",   name: "Ölpreis",                 einheit: "€/l",   werte: [0.90, 1.05, 1.20, 1.35, 1.50, 1.65, 1.80, 2.00] },
-  { feld: "strompreis", name: "Haushaltsstrompreis",     einheit: "€/kWh", werte: [0.24, 0.27, 0.30, 0.33, 0.36, 0.39, 0.43, 0.47] },
+  { feld: "strompreis", name: "Haushaltsstrompreis",     einheit: "€/kWh", werte: [0.24, 0.27, 0.2855, 0.33, 0.36, 0.39, 0.43, 0.47] },
   { feld: "co2Faktor",  name: "CO₂-Preis (Faktor)",      einheit: "×",     werte: [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 2.5, 3.0] },
   { feld: "zins",       name: "Kalkulationszins",        einheit: "%",     werte: [0, 1, 2, 3, 4, 5, 6, 8] }
 ];
@@ -2164,6 +2183,11 @@ const nf0 = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 });
 const nf1 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const nf2 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const nf3 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+/* Strompreise mit bis zu zwei Nachkommastellen in Cent und bis zu vier in
+   Euro: 28,55 ct (0,2855 €/kWh) darf nicht gerundet als 28,5 oder 0,29
+   erscheinen. */
+const nfCt = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+const nfKwh = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 
 function eur(n)  { return nf0.format(Math.round(n)) + " €"; }
 function prz(n)  { return nf1.format(n) + " %"; }
@@ -2394,13 +2418,14 @@ function zeichne() {
     }
     if (e.paragraf14a === "Altregelung") {
       bem.push('<div class="note"><span class="tag">Die Altregelung endet ' +
-        "am 31.12.2028.</span> Sie zahlt 2,97 statt 8,46 ct Netzentgelt je " +
+        "am 31.12.2028.</span> Sie zahlt 3,09 statt 8,81 ct Netzentgelt je " +
         "Kilowattstunde und ist damit je kWh günstiger als Modul 2 " +
-        "(3,38 ct). Ab 01.01.2029 gilt das neue System; ein freiwilliger " +
+        "(3,52 ct). Ab 01.01.2029 gilt das neue System; ein freiwilliger " +
         "Wechsel ist jederzeit möglich, aber nicht umkehrbar. Vor einem " +
         "Wechsel bedenken: Modul 3 gilt für die ganze Marktlokation, also " +
-        "auch für den Haushaltsstrom — im Hochlastfenster 17:15 bis 19:15 " +
-        "Uhr kostet dort jede Kilowattstunde 10 Cent brutto mehr." +
+        "auch für den Haushaltsstrom — in den Hochlastfenstern 11:15 bis " +
+        "11:45 und 17:30 bis 19:15 Uhr kostet dort jede Kilowattstunde " +
+        "10 Cent brutto mehr." +
         "</div>");
     }
     if (!e.wpZaehlpunkt && e.paragraf14a === "Altregelung") {
@@ -2505,7 +2530,8 @@ function zeichne() {
       const a = x.k20.gas.amort;
       const jetzt = Math.abs(e[s.feld] - w) < 1e-9;
       return "<tr" + (jetzt ? ' class="hl"' : "") + '><th scope="row">' +
-        (typeof w === "number" ? nf2.format(w) : w) + " " + s.einheit +
+        (typeof w === "number" ? (s.feld === "strompreis" ? nfKwh : nf2).format(w) : w) +
+        " " + s.einheit +
         '</th><td class="num ' + (x.k20.gas.npv < 0 ? "neg" : "") + '">' +
         eur(x.k20.gas.npv) + '</td><td class="num">' +
         (a === null ? "–" : nf1.format(a) + " J.") + '</td><td class="num ' +

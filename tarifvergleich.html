@@ -429,7 +429,7 @@ header.site .wrap{position:relative}
     <a class="knopf-oben knopf-zurueck" href="https://bns-worms.github.io/rechner/" title="Zur Übersicht aller sechs Rechner des BürgerNetzwerkSolar Worms">← Zurück zur Rechnerübersicht</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Zu den Dokumenten →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/beratung.html" title="Beratung im Rathaus, Begleitung zu Hause, Infoabend in der VHS">Beratung &amp; Termine →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">← Zurück zu BNS-Webseite</a>
     <div class="headrow">
       <div class="headtxt">
-        <span class="badge">Stand 1. September 2026 · Netzgebiet Worms</span>
+        <span class="badge">Stand 13. Dezember 2026 · Netzgebiet Worms</span>
         <h1>BNS-Stromtarif-Vergleichsrechner</h1>
         <p class="lede">Lohnt sich ein dynamischer Stromtarif mit stündlich oder
         viertelstündlich wechselndem Preis für Ihren Haushalt — und wo liegt Ihre
@@ -672,6 +672,14 @@ header.site .wrap{position:relative}
 </div>
 <div class="tipbox" id="tip_kwp">Übliche Größe für diese Wohnfläche</div>
 <div class="feld feld-xl">
+<div class="labelrow"><label for="f_pvNeu">Neue Solaranlage ab 2027?</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_pvNeu" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Neue Solaranlage ab 2027?">?</button></div>
+<select id="f_pvNeu" data-feld="pvNeu">
+<option value="nein" selected>nein — Anlage bis Ende 2026 in Betrieb</option>
+<option value="ja">ja — speist erst ab 2027 ein</option>
+</select>
+</div>
+<div class="tipbox" id="tip_pvNeu">Nach dem neuen Gesetz sind digitaler Zähler und Steuergerät schon bei Solaranlagen über 2 Kilowatt Pflicht, bisher über 7 Kilowatt. Bei „ja" rechnet der Rechner dafür 50 Euro für den Zähler und 50 Euro für das Steuergerät, zusammen 100 Euro im Jahr (Anlagen bis 15 Kilowatt). Mit Wärmepumpe, Elektroauto oder Speicher setzt er diese 100 Euro schon heute an. Bei „nein" rechnet er mit der bisherigen Grenze. Stand 10. Dezember 2026 (vom Bundestag beschlossen; Bundesrat und Genehmigung der EU-Kommission stehen noch aus).</div>
+<div class="feld feld-xl">
 <div class="labelrow"><label for="f_speicher">Nutzbare Größe des Batteriespeichers</label>
 <button type="button" class="qmark" aria-expanded="false"
  aria-controls="tip_speicher" title="Erläuterung anzeigen"
@@ -793,11 +801,11 @@ header.site .wrap{position:relative}
 </div>
 <div class="tipbox" id="tip_m3steuer">Wärmepumpe und Auto, ganzes Jahr — Grundlage für Modul 2</div>
 <div class="feld">
-<div class="labelrow"><label for="f_m3nacht">Netzbezug nachts (0 bis 7 Uhr) im Winter</label>
+<div class="labelrow"><label for="f_m3nacht">Netzbezug nachts (23:45 bis 6:30 Uhr) im Winter</label>
 <button type="button" class="qmark" aria-expanded="false"
  aria-controls="tip_m3nacht" title="Erläuterung anzeigen"
- aria-label="Erläuterung zu: Netzbezug nachts (0 bis 7 Uhr) im Winter">?</button>
-<span class="modus" role="group" aria-label="Wert für Netzbezug nachts (0 bis 7 Uhr) im Winter festlegen">
+ aria-label="Erläuterung zu: Netzbezug nachts (23:45 bis 6:30 Uhr) im Winter">?</button>
+<span class="modus" role="group" aria-label="Wert für Netzbezug nachts (23:45 bis 6:30 Uhr) im Winter festlegen">
 <label><input type="radio" name="m_m3nacht" value="auto" data-modus="m3nacht" checked>auto</label>
 <label><input type="radio" name="m_m3nacht" value="hand" data-modus="m3nacht">eigen</label>
 </span></div>
@@ -810,11 +818,11 @@ header.site .wrap{position:relative}
 </div>
 <div class="tipbox" id="tip_m3nacht">Achtung, andere Bezugsgröße: der GESAMTE Netzbezug des Hausanschlusses im Winterhalbjahr, nicht nur der der steuerbaren Geräte. Modul 3 gilt für die ganze Marktlokation. Gleichmäßig über den Tag verteilt gerechnet</div>
 <div class="feld">
-<div class="labelrow"><label for="f_m3abend">Netzbezug abends (17:15 bis 19:15 Uhr) im Winter</label>
+<div class="labelrow"><label for="f_m3abend">Netzbezug zu den teuren Zeiten (17:30 bis 19:15 und 11:15 bis 11:45 Uhr) im Winter</label>
 <button type="button" class="qmark" aria-expanded="false"
  aria-controls="tip_m3abend" title="Erläuterung anzeigen"
- aria-label="Erläuterung zu: Netzbezug abends (17:15 bis 19:15 Uhr) im Winter">?</button>
-<span class="modus" role="group" aria-label="Wert für Netzbezug abends (17:15 bis 19:15 Uhr) im Winter festlegen">
+ aria-label="Erläuterung zu: Netzbezug zu den teuren Zeiten (17:30 bis 19:15 und 11:15 bis 11:45 Uhr) im Winter">?</button>
+<span class="modus" role="group" aria-label="Wert für Netzbezug zu den teuren Zeiten (17:30 bis 19:15 und 11:15 bis 11:45 Uhr) im Winter festlegen">
 <label><input type="radio" name="m_m3abend" value="auto" data-modus="m3abend" checked>auto</label>
 <label><input type="radio" name="m_m3abend" value="hand" data-modus="m3abend">eigen</label>
 </span></div>
@@ -912,23 +920,25 @@ header.site .wrap{position:relative}
       Arbeitspreise, Grundpreise und feste Jahreskosten</span>
       <span class="chev" aria-hidden="true">▾</span></summary>
     <div class="body">
-      <p>Alle Preise gelten für das Netzgebiet Worms, Stand September 2026, und
-      sind belegt. Sie müssen nichts davon ändern — für ein anderes Netzgebiet
+      <p>Alle Preise gelten für das Netzgebiet Worms und sind belegt: Steuern,
+      Abgaben, Netzentgelt und der feste Strompreis mit dem Stand 2027,
+      Börsenpreis und Gebühren nach Erhebungen aus dem Jahr 2026. Sie müssen
+      nichts davon ändern — für ein anderes Netzgebiet
       oder ein konkretes Angebot finden Sie hier die Stellschrauben.</p>
       <form id="form3" onsubmit="return false" autocomplete="off">
 <fieldset>
 <legend>Der feste Strompreistarif</legend>
-<p class="leghint">Der Vergleichsmaßstab: ein bonusfreier Neukundentarif. Er hat einen festen Arbeitspreis je Kilowattstunde und einen Grundpreis, der unabhängig vom Verbrauch anfällt. Beides zusammen ergibt die Jahreskosten. Ein Vorteil des festen Tarifs steht dabei auf der Kippe: Solange keine Pflicht zum digitalen Zähler besteht, genügt ihm die Messung, die schon in seinem Grundpreis steckt: 13,53 Euro im Jahr laut Preisblatt der EWR-Grundversorgung. Der dynamische Tarif braucht dagegen immer den digitalen Zähler. Der Gesetzentwurf vom 29. Juli 2026 senkt die Pflichtgrenze für Solaranlagen von 7 auf 2 Kilowatt — beschlossen ist er nicht. Einbauen müsste ihn ohnehin nicht Sie, sondern der Messstellenbetreiber; Sie stellen nur Platz und einen normgerechten Zählerplatz bereit. Käme er, hätte fast jedes Haus mit Solaranlage den Zähler ohnehin, und dieser Vorteil des festen Tarifs wäre weg. Der Rechner bildet das heute geltende Recht ab; wer die künftige Lage sehen will, stellt die Zählerkosten unten auf „eigen" und trägt bei beiden Tarifen denselben Betrag ein.</p>
+<p class="leghint">Der Vergleichsmaßstab: ein bonusfreier Neukundentarif. Er hat einen festen Arbeitspreis je Kilowattstunde und einen Grundpreis, der unabhängig vom Verbrauch anfällt. Beides zusammen ergibt die Jahreskosten. Ein Vorteil des festen Tarifs steht dabei auf der Kippe: Solange keine Pflicht zum digitalen Zähler besteht, genügt ihm die Messung, die schon in seinem Grundpreis steckt: 13,53 Euro im Jahr laut Preisblatt der EWR-Grundversorgung. Der dynamische Tarif braucht dagegen immer den digitalen Zähler. Das neue Gesetz senkt die Pflichtgrenze für Solaranlagen von 7 auf 2 Kilowatt, Stand 10. Dezember 2026 (vom Bundestag beschlossen; Bundesrat und Genehmigung der EU-Kommission stehen noch aus). Einbauen müssen den Zähler nicht Sie, sondern der Messstellenbetreiber; Sie stellen nur Platz und einen normgerechten Zählerplatz bereit. Bei einer neuen Anlage über 2 Kilowatt ist dieser Vorteil des festen Tarifs weg. Stellen Sie dafür bei „Photovoltaik und Speicher" die Frage „Neue Solaranlage ab 2027?" auf „ja".</p>
 <div class="reihe">
 <div class="feld">
 <div class="labelrow"><label for="f_festpreis">Arbeitspreis</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_festpreis" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Arbeitspreis">?</button></div>
 <div class="unitwrap">
 <input type="number" inputmode="decimal" id="f_festpreis" data-feld="festpreis"
- value="30.0" step="0.1" min="5" max="80">
+ value="28.55" step="0.01" min="5" max="80">
 <span class="unit" aria-hidden="true">ct</span>
 </div>
 </div>
-<div class="tipbox" id="tip_festpreis">Je Kilowattstunde. Im Wormser Markt liegen bonusfreie Neukundenangebote zwischen 29,7 und 31,0 Cent.</div>
+<div class="tipbox" id="tip_festpreis">Je Kilowattstunde, für 2027 gerechnet. Im August 2026 lagen die bonusfreien Wormser Neukundenangebote zwischen 29,65 und 30,97 Cent. 2027 sinken Steuern, Abgaben und Netzentgelt zusammen um 1,10 Cent je Kilowattstunde. Hier steht deshalb das günstigste Angebot, 29,65 Cent, abzüglich dieser 1,10 Cent.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_festGebuehr">Gebühr des Lieferanten im Jahr</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_festGebuehr" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Gebühr des Lieferanten im Jahr">?</button></div>
 <div class="unitwrap">
@@ -982,11 +992,11 @@ header.site .wrap{position:relative}
 <div class="labelrow"><label for="f_sockel">Steuern, Abgaben und Netzentgelt</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_sockel" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Steuern, Abgaben und Netzentgelt">?</button></div>
 <div class="unitwrap">
 <input type="number" inputmode="decimal" id="f_sockel" data-feld="sockel"
- value="17.90" step="0.01" min="0" max="40">
+ value="16.80" step="0.01" min="0" max="40">
 <span class="unit" aria-hidden="true">ct</span>
 </div>
 </div>
-<div class="tipbox" id="tip_sockel">Für das Netzgebiet Worms eine feste Größe: Netzentgelt 8,46 + Stromsteuer 2,05 + Paragraf-19-Umlage 1,56 + Konzessionsabgabe 1,59 + Offshore-Umlage 0,94 + KWKG-Umlage 0,45 Cent netto, dazu die Umsatzsteuer. Fällt auf jede zugekaufte Kilowattstunde an.</div>
+<div class="tipbox" id="tip_sockel">Für das Netzgebiet Worms eine feste Größe, Stand 2027: Netzentgelt 8,81 + Stromsteuer 0,10 + Aufschlag für besondere Netznutzung 2,03 + Konzessionsabgabe 1,59 + Offshore-Netzumlage 1,14 + KWKG-Umlage 0,45 Cent netto, dazu die Umsatzsteuer. Fällt auf jede zugekaufte Kilowattstunde an. Stromsteuer 0,10 Cent je Kilowattstunde – vom Bundestag bisher nur für 2027 beschlossen; wir rechnen damit weiter, bis das Gesetz geändert wird. Netzentgelt 2027 nach dem vorläufigen Preisblatt der EWR Netz. Ab 2029 plant die Bundesnetzagentur für Haushalte mit eigener Anlage einen Aufschlag auf den Netz-Grundpreis (Entwurf, noch nicht beschlossen).</div>
 <div class="feld">
 <div class="labelrow"><label for="f_normGebuehr">Gebühr des Anbieters im Jahr</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_normGebuehr" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Gebühr des Anbieters im Jahr">?</button></div>
 <div class="unitwrap">
@@ -1349,11 +1359,24 @@ header.site .wrap{position:relative}
         29 Prozent beim Laden am Abend – Methodikpapier des
         BNS-Batteriestudienpakets, Kapitel 7.</li>
         <li><strong>Steuern, Abgaben, Umlagen und Netzentgelt</strong> zusammen
-        17,90 Cent je Kilowattstunde: Netzentgelt und Konzessionsabgabe aus dem
-        Preisblatt der EWR Netz ab 1. Januar 2026 (Konzessionsabgabe für Gemeinden
-        bis 100.000 Einwohner), Steuern und Umlagen aus dem Preisblatt der
-        EWR-Grundversorgung ab 1. April 2026. Sie fallen auf jede aus dem öffentlichen Netz bezogene Kilowattstunde an,
-        unabhängig vom Börsenpreis.</li>
+        16,80 Cent je Kilowattstunde, Stand 2027: Netzentgelt und Konzessionsabgabe
+        aus dem vorläufigen Preisblatt der EWR Netz ab 1. Januar 2027 vom
+        15. Oktober 2026 (Konzessionsabgabe für Gemeinden bis 100.000 Einwohner),
+        Umlagen für 2027 nach der Veröffentlichung der Übertragungsnetzbetreiber
+        vom 26. Oktober 2026, Stromsteuer nach dem Beschluss des Bundestags vom
+        27. November 2026. Stromsteuer 0,10 Cent je Kilowattstunde – vom Bundestag
+        bisher nur für 2027 beschlossen; wir rechnen damit weiter, bis das Gesetz
+        geändert wird. Netzentgelt 2027 nach dem vorläufigen Preisblatt der EWR
+        Netz. Ab 2029 plant die Bundesnetzagentur für Haushalte mit eigener Anlage
+        einen Aufschlag auf den Netz-Grundpreis (Entwurf, noch nicht beschlossen).
+        Diese Beträge fallen auf jede aus dem öffentlichen Netz bezogene
+        Kilowattstunde an, unabhängig vom Börsenpreis. Aus demselben vorläufigen
+        Preisblatt stammen die Beträge und Zeitfenster des reduzierten
+        Netzentgelts nach § 14a.</li>
+        <li><strong>Fester Strompreis</strong> 28,55 Cent je Kilowattstunde, Stand
+        2027: der niedrigste Arbeitspreis der bonusfreien Wormser
+        Neukundenangebote vom 26. August 2026 (29,65 Cent), vermindert um die
+        1,10 Cent, um die Steuern, Abgaben und Netzentgelt 2027 sinken.</li>
         <li><strong>Börsenpreis</strong> 10,2 Cent je Kilowattstunde netto im Mittel
         Januar bis Juli 2026: SMARD, das Strommarktdaten-Portal der
         Bundesnetzagentur.</li>
@@ -1431,7 +1454,7 @@ header.site .wrap{position:relative}
   keine Kaufempfehlungen und ergreift nicht Partei für Anbieter oder Produkte; es
   übernimmt keinerlei Haftung für den Inhalt oder die Richtigkeit der darin
   getroffenen Aussagen.</p>
-  <p>Autor: Ralf Jacoby, BürgerNetzwerkSolar Worms · Stand 1. September 2026 ·
+  <p>Autor: Ralf Jacoby, BürgerNetzwerkSolar Worms · Stand 13. Dezember 2026 ·
   Worms, Rheinland-Pfalz</p>
   <p class="bns-rechtliches"><a href="https://bns-worms.github.io/rechner/impressum.html" target="_blank" rel="noopener" title="Öffnet in neuem Fenster">Impressum, Datenschutz und Haftungsausschluss</a> · Dieser Rechner setzt keine Cookies und speichert keine Eingaben.</p>
 </footer>
@@ -1454,7 +1477,7 @@ header.site .wrap{position:relative}
    Alle Zahlen sind belegt; die Herkunft steht jeweils im Kommentar.
    ===================================================================== */
 
-const STAND = "1. September 2026";
+const STAND = "13. Dezember 2026";
 
 /* ---------------------------------------------------------------------
    1. Gebaeudestandards
@@ -1575,18 +1598,30 @@ const HAUSHALT_OHNE_WW = { 1: 1800, 2: 2700, 3: 3500, 4: 3800, 5: 4500 };
 const HAUSHALT_MIT_WW  = { 1: 2100, 2: 3200, 3: 4100, 4: 4700, 5: 6000 };
 
 /* ---------------------------------------------------------------------
-   7. Tarifgroessen — Stand des BNS-Batteriestudienpakets 31.08.2026,
-      Boersendaten SMARD 01.09.2026, Preisblaetter der EWR.
+   7. Tarifgroessen — Steuern, Abgaben, Netzentgelt und fester Preis mit
+      Preisstand 2027; Boersendaten SMARD 01.09.2026.
 
-   Sockelkosten 17,90 ct je Kilowattstunde brutto (Netzentgelt 8,46 +
-   Stromsteuer 2,05 + Paragraf-19-Umlage 1,559 + Konzessionsabgabe 1,59 +
-   Offshore-Umlage 0,941 + KWKG-Umlage 0,446 = 15,046 ct netto zuzueglich
-   Umsatzsteuer). Sie fallen auf jede aus dem oeffentlichen Netz bezogene
-   Kilowattstunde an, unabhaengig vom Boersenpreis. Die Konzessionsabgabe
-   steht im Preisblatt 8 der EWR fuer Tarifkunden in Gemeinden bis 100.000
-   Einwohner; Worms liegt darunter.
+   Sockelkosten 16,80 ct je Kilowattstunde brutto (Netzentgelt 8,81 +
+   Stromsteuer 0,10 + Aufschlag fuer besondere Netznutzung 2,027 +
+   Konzessionsabgabe 1,59 + Offshore-Netzumlage 1,143 + KWKG-Umlage 0,451
+   = 14,121 ct netto zuzueglich Umsatzsteuer). Sie fallen auf jede aus dem
+   oeffentlichen Netz bezogene Kilowattstunde an, unabhaengig vom
+   Boersenpreis. Belege:
+     Netzentgelt   EWR Netz GmbH, vorlaeufiges Preisblatt 3 „Netzentgelte
+                   Strom ab 01.01.2027 (vorlaeufig zum 15.10.2026)",
+                   Niederspannung, Arbeitspreis. Das verbindliche Preisblatt
+                   erscheint zum 01.01.2027.
+     Konzession    Preisblatt 8 derselben Veroeffentlichung, Tarifkunden in
+                   Gemeinden bis 100.000 Einwohner; Worms liegt darunter.
+     Umlagen       Uebertragungsnetzbetreiber (netztransparenz.de), fuer 2027
+                   veroeffentlicht am 26.10.2026.
+     Stromsteuer   1 EUR je MWh nach § 16 Abs. 2 StromStG in der Fassung des
+                   Bundestagsbeschlusses vom 27.11.2026 (BT-Drs. 21/9408).
+                   Das Gesetz senkt sie nur fuer 2027; gerechnet wird damit
+                   weiter, bis das Gesetz geaendert wird.
 
-   Ungesteuerter Endpreis = Boersenmittel 10,2 ct netto x 1,19 + 17,90 ct.
+   Ungesteuerter Endpreis = Boersenmittel 10,2 ct netto x 1,19 + 16,80 ct
+   = 28,94 ct.
 
    Fixkosten: Beim NORMALEN dynamischen Tarif wie beim Komplettpaket fallen
    intelligentes Messsystem und Steuerbox an — sie haengen am Haushalt, nicht
@@ -1610,7 +1645,8 @@ const TARIF = {
      Am 03.09.2026 genau so passiert: Die Wechselersparnis aus der
      Grundversorgung wurde ohne den Netzanteil um rund 122 EUR zu hoch angegeben. Ein Kollege
      aus einem anderen Strang hat es beim Gegenrechnen gefunden, bevor die
-     Zahl in einen Vortrag ging.
+     Zahl in einen Vortrag ging. Rechenbeispiel mit beiden Preisen aus dem
+     Jahr 2026 (fuer die Grundversorgung 2027 liegt kein Preisblatt vor):
        Grundversorgung  3.500 kWh x 35,05 ct + 231,62 = 1.458,37 EUR
        Festpreis        3.500 kWh x 30,00 ct + 96,53 + 121,97 = 1.268,50 EUR
        Ersparnis        189,87 EUR — nicht 311,84.
@@ -1624,16 +1660,21 @@ const TARIF = {
      wesentlich verschieden — die urspruengliche Annahme des Studienpakets
      traegt im Kern. Verschieden ist allein die Messung.
      --------------------------------------------------------------- */
-  festpreis:   0.30,
+  /* Fester Arbeitspreis 28,55 ct brutto, Preisstand 2027: der niedrigste
+     Arbeitspreis der bonusfreien Wormser Neukundenangebote der Marktabfrage
+     vom 26.08.2026 (Band 29,65 bis 30,97 ct), vermindert um die Senkung des
+     Sockels von 17,905 auf 16,804 ct brutto: 29,65 - 1,101 = 28,549 ct. */
+  festpreis:   0.2855,
   /* Stuendlich wechselnder Preis: NICHT frei gesetzt, sondern gerechnet.
      Boersenmittel netto x 1,19 Umsatzsteuer + Sockel. Der Sockel ist fuer
-     das Netzgebiet Worms eine feste Groesse (Netzentgelt 8,46 + Stromsteuer
-     2,05 + Paragraf-19-Umlage 1,559 + Konzessionsabgabe 1,59 + Offshore-Umlage
-     0,941 + KWKG-Umlage 0,446 = 15,046 ct netto, mit Umsatzsteuer
-     17,90 ct). ★ Die Summanden stehen ungerundet, damit die Rechnung im
-     Text sichtbar aufgeht. */
+     das Netzgebiet Worms eine feste Groesse (Netzentgelt 8,81 + Stromsteuer
+     0,10 + Aufschlag fuer besondere Netznutzung 2,027 + Konzessionsabgabe
+     1,59 + Offshore-Netzumlage 1,143 + KWKG-Umlage 0,451 = 14,121 ct netto,
+     mit Umsatzsteuer 16,804 ct, gerundet 16,80 ct; Belege in Abschnitt 7
+     oben). ★ Die Summanden stehen ungerundet, damit die Rechnung im Text
+     sichtbar aufgeht. */
   boerse:      0.102,
-  sockel:      0.1790,
+  sockel:      0.1680,
   /* Aufschlag des Anbieters auf den Boersenpreis, je Kilowattstunde.
      Erhebung 02.09.2026, zwei von fuenf geprueften Anbietern erheben ihn:
        2,15 ct brutto — immer, als „weitere Beschaffungskosten" im
@@ -1751,8 +1792,10 @@ function vorteilJeKwh(autarkie) {
 /* =====================================================================
    § 14a EnWG — das reduzierte Netzentgelt fuer steuerbare Geraete
 
-   QUELLE: EWR Netz GmbH, „Netzentgelte Strom ab 01.01.2026, Preisblatt 3",
-   Seiten 3 bis 5. Alle Betraege NETTO — das Preisblatt sagt ausdruecklich
+   QUELLE: EWR Netz GmbH, „Vorlaeufige Netzentgelte Strom ab 01.01.2027
+   (vorlaeufig zum 15.10.2026)", Preisblatt 3, Seiten 4 bis 6. Die Werte
+   sind vorlaeufig; das verbindliche Preisblatt erscheint zum 01.01.2027.
+   Alle Betraege NETTO — das Preisblatt sagt ausdruecklich
    „zuzueglich Konzessionsabgabe, den aktuell gueltigen gesetzlichen Umlagen
    sowie der Umsatzsteuer". Der Rechner setzt sie mit 1,19 auf brutto.
 
@@ -1761,40 +1804,49 @@ function vorteilJeKwh(autarkie) {
    massgeblich ist das Preisblatt.
 
    DREI WEGE, und man muss sich entscheiden:
-     Modul 1  fester Abschlag              130,66 EUR/Jahr — Voreinstellung
-     Modul 2  niedrigerer Arbeitspreis     3,38 statt 8,46 ct/kWh
+     Modul 1  fester Abschlag              133,27 EUR/Jahr — Voreinstellung
+     Modul 2  niedrigerer Arbeitspreis     3,52 statt 8,81 ct/kWh
      Modul 3  zeitabhaengiges Netzentgelt  NUR zusaetzlich zu Modul 1
 
+   Zeitfenster des Moduls 3, nur im 1. und 4. Quartal (Preisblatt 3,
+   Seite 6):
+     Niedriglast   23:45 bis 06:30 Uhr                     3,52 ct
+     Hochlast      11:15 bis 11:45 und 17:30 bis 19:15 Uhr  17,61 ct
+     Standardlast  die uebrigen Stunden                    8,81 ct
+
    Modul 1 gegen Modul 2 ist reine Rechnerei: Die Schwelle liegt bei
-   130,66 / (0,0846 - 0,0338) = 2.572 kWh Bezug des steuerbaren Geraets.
+   133,27 / (0,0881 - 0,0352) = 2.519 kWh Bezug des steuerbaren Geraets.
    Darunter traegt Modul 1 mehr, darueber Modul 2. Wer Modul 2 waehlt,
    verzichtet damit auf Modul 3.
 
    ★ WICHTIG — zwei Fragen, die man nicht verwechseln darf:
    (a) „Lohnt es sich, Modul 3 zu buchen?" Verglichen wird gegen Modul 1
-       allein, also gegen den STANDARDpreis von 8,46 ct in allen Stunden.
+       allein, also gegen den STANDARDpreis von 8,81 ct in allen Stunden.
    (b) „Was bringt der Speicher, wenn Modul 3 schon gebucht ist?" Verglichen
-       wird gegen den HOCHLASTpreis von 16,91 ct.
+       wird gegen den HOCHLASTpreis von 17,61 ct.
    Beides sind richtige Zahlen zu verschiedenen Fragen, und (b) ist mehr als
    doppelt so gross wie (a). Der Rechner beantwortet (a) — das ist die
    Entscheidung, die ansteht.
    ===================================================================== */
 const NETZ14A = {
-  standard: 0.0846,   /* normales Netzentgelt, gilt auch ausserhalb Q1/Q4   */
-  hoch:     0.1691,   /* 17:15 bis 19:15 Uhr, nur 1. und 4. Quartal         */
-  niedrig:  0.0338,   /* 00:00 bis 07:00 Uhr, nur 1. und 4. Quartal         */
-  modul1:   130.66,   /* fester Abschlag je Jahr                            */
-  modul2:   0.0338,   /* reduzierter Arbeitspreis statt 8,46                */
+  standard: 0.0881,   /* normales Netzentgelt, gilt auch ausserhalb Q1/Q4   */
+  hoch:     0.1761,   /* 11:15-11:45 und 17:30-19:15 Uhr, nur Q1 und Q4     */
+  niedrig:  0.0352,   /* 23:45 bis 06:30 Uhr, nur 1. und 4. Quartal         */
+  modul1:   133.27,   /* fester Abschlag je Jahr                            */
+  modul2:   0.0352,   /* reduzierter Arbeitspreis statt 8,81                */
   /* Systemwirkungsgrad Wechselstrom-zu-Wechselstrom. Das Studienpaket
      verankert 78 % (200 W Standby) und 83 % (400 W), Studie A Kap. 5.7.1
      und 5.7.7. Hier der guenstigere Randwert; die Spanne aendert das
      Ergebnis nur um rund einen halben Cent. */
   eta:      0.83,
 };
-/* Anteil des Jahres, den die beiden Fenster ausmachen — nur zur Anzeige
-   und fuer den Vorschlagswert der Maske. Q1 und Q4 haben zusammen 182 von
-   365 Tagen: 31+28+31 = 90 und 31+30+31 = 92. */
-const M3_FENSTER = { nacht: 7 / 24, abend: 2 / 24, quartale: 182 / 365 };
+/* Anteil des Tages, den die beiden Fenster ausmachen — nur zur Anzeige
+   und fuer den Vorschlagswert der Maske. Niedriglast 23:45 bis 06:30 Uhr
+   sind 6,75 Stunden; Hochlast 11:15 bis 11:45 und 17:30 bis 19:15 Uhr sind
+   0,5 + 1,75 = 2,25 Stunden. Der Schluessel „abend" steht fuer das ganze
+   Hochlastfenster. Q1 und Q4 haben zusammen 182 von 365 Tagen:
+   31+28+31 = 90 und 31+30+31 = 92. */
+const M3_FENSTER = { nacht: 6.75 / 24, abend: 2.25 / 24, quartale: 182 / 365 };
 
 /* Was Modul 3 gegenueber Modul 1 allein einbringt, in EUR brutto je Jahr.
    Positiv = Modul 3 lohnt sich. Kann NEGATIV werden: Wer abends viel und
@@ -1871,7 +1923,7 @@ function netz14a(modul, steuerbar, nacht, abend, mitSpeicher) {
    ★ Der Sockelterm ist der Kern und wird gern uebersehen: Weil je nutzbarer
    Kilowattstunde 1/eta Kilowattstunden gekauft werden muessen, fallen die
    Sockelkosten anteilig ein zusaetzliches Mal an. Bei eta = 0,83 sind das
-   3,62 ct je Kilowattstunde — mehr als die halbe Marge eines typischen
+   3,44 ct je Kilowattstunde — fast die halbe Marge eines typischen
    Spreads. Herleitung: grenzkosten_ehda.py, Abschnitt 4.
    ===================================================================== */
 function optimiererSchwelle() {
@@ -1935,6 +1987,9 @@ function paketPreis() {
        ueber 100 kW                466,48 EUR
    Steuerungseinrichtung (Steuerbox, § 30 Abs. 2 Nr. 2): 50 EUR bei einer
    Vereinbarung nach § 14a EnWG oder einer Anlage ueber 7 kW.
+   NEUES RECHT (Auswahl „Neue Solaranlage ab 2027?", Ralf 13.12.2026): statt
+   7 kW gilt 2 kW fuer Pflicht, 50-EUR-Stufe und Steuerbox (§ 29 Abs. 1 Nr. 2
+   Buchst. b und § 30 Abs. 1 Nr. 4 MsbG, Drucksache 21/9691 S. 157).
 
    ★ DRITTER FALL, leicht zu uebersehen: § 30 Abs. 1 Nr. 4 MsbG nennt drei
      mit „oder" verbundene Alternativen — ueber 10.000 bis 20.000 kWh,
@@ -1956,33 +2011,29 @@ function stufeVerbrauch(kwh) {
   if (kwh > 6000) return 40;
   return 30;
 }
-function stufeLeistung(kw) {
+function stufeLeistung(kw, grenze) {
   if (kw > 100) return 466.48;
   if (kw > 25) return 140;
   if (kw > 15) return 110;
-  if (kw > 7) return 50;
+  if (kw > grenze) return 50;
   return 30;
 }
 
-function zaehlerKosten(gesamt, kwp, hat14a) {
+function zaehlerKosten(gesamt, kwp, hat14a, pvNeu) {
+  const grenze = pvNeu ? 2 : 7;
   const imsys = Math.max(stufeVerbrauch(gesamt),
-                         kwp > 0 ? stufeLeistung(kwp) : 0,
+                         kwp > 0 ? stufeLeistung(kwp, grenze) : 0,
                          hat14a ? 50 : 0);
-  const steuerbox = (hat14a || kwp > 7) ? 50 : 0;
+  const steuerbox = (hat14a || kwp > grenze) ? 50 : 0;
   /* Pflicht zum intelligenten Messsystem: ueber 6.000 kWh, ueber 7 kW Anlage
      oder bei einem steuerbaren Geraet nach § 14a. Sonst freiwillig — ein
      dynamischer Tarif setzt es aber voraus.
 
-     ACHTUNG, absehbare Aenderung: Der Regierungsentwurf zur EEG-Novelle vom
-     29.07.2026 ersetzt in § 29 Abs. 1 Nr. 2 Buchst. b MsbG die Angabe
-     „7 Kilowatt" durch „2 Kilowatt". Ab Inkrafttreten faellt damit fast jede
-     neue Anlage in den Pflichtrollout — und der feste Tarif verliert seinen
-     letzten Messkostenvorteil (25 EUR moderne Messeinrichtung statt 30 bis
-     140 EUR iMSys). Der Rechner bildet bewusst das GELTENDE Recht ab: Der
-     Entwurf ist am 01.09.2026 weder von Bundestag noch Bundesrat beschlossen,
-     und die EU-Beihilfegenehmigung steht aus. Wer die kuenftige Lage rechnen
-     will, traegt die Zaehlerkosten von Hand ein. */
-  const pflicht = gesamt > 6000 || kwp > 7 || hat14a;
+     Das neue Recht (Bundestag 10.12.2026; Bundesrat und Genehmigung der
+     EU-Kommission stehen noch aus) ersetzt die 7 durch 2 Kilowatt. Der
+     Wortlaut nennt keine Ausnahme fuer aeltere Anlagen; gerechnet wird es nur
+     bei der Auswahl „ja" (Ralf 13.12.2026). */
+  const pflicht = gesamt > 6000 || kwp > grenze || hat14a;
   return { imsys, steuerbox, summe: imsys + steuerbox, pflicht };
 }
 
@@ -2153,7 +2204,7 @@ function rechne(e) {
      ist hier NICHT geprueft — ein sehr kleiner Speicher koennte darunter
      liegen. Vor einer Aussage nach aussen im Wortlaut nachlesen. */
   const hat14a = wp > 0 || bev > 0 || speicher > 0;
-  const zk = zaehlerKosten(netz, kwp, hat14a);
+  const zk = zaehlerKosten(netz, kwp, hat14a, e.pvNeu === true);
   const zaehler = TARIF.zaehler > 0 ? TARIF.zaehler : zk.summe;
   const zaehlerPflicht = zk.pflicht;
   /* Ohne iMSys-Pflicht kommt der feste Tarif mit der Messung aus, die in
@@ -2202,15 +2253,17 @@ function rechne(e) {
   const m3laden = (e.m3laden || 'nein') === 'ja' && speicher > 0;
   const v14a = netz14a(m3modul, m3steuer, m3nacht, m3abend, m3laden);
   /* Das Gesamtentgelt einer Entnahmestelle kann nicht unter null fallen
-     (Preisblatt 3, Seite 4). Mehr als die Netzkosten kann § 14a also nie
-     erstatten; bei sehr kleinem Bezug wird die Entlastung gekappt. */
+     (Preisblatt 3, Seite 5). Mehr als die Netzkosten kann § 14a also nie
+     erstatten; bei sehr kleinem Bezug wird die Entlastung gekappt. Der
+     Netz-Grundpreis betraegt 102,50 EUR netto im Jahr (Preisblatt 3,
+     Seite 4). */
   const netzkosten = netz * NETZ14A.standard * 1.19 + 102.50 * 1.19;
   /* ★ OHNE STEUERBARES GERAET GIBT ES NICHTS ZU ENTLASTEN. § 14a EnWG
      knuepft die Netzentgeltreduzierung an die netzorientierte Steuerung
      einer steuerbaren Verbrauchseinrichtung — Waermepumpe, Ladepunkt,
      Speicher, Nachtstromspeicherheizung. Wer keine hat, kann kein Modul
      buchen. Ohne diese Sperre bekaeme ein Haushalt ohne Waermepumpe und
-     ohne Auto 155,49 € Entlastung, die es nicht gibt (gefunden 04.09.2026
+     ohne Auto 158,59 € Entlastung, die es nicht gibt (gefunden 04.09.2026
      beim Streichen der Option „nicht angemeldet"). */
   const entlastung = hat14a
     ? Math.min(Math.max(0, v14a.entlastung), netzkosten) : 0;
@@ -2390,14 +2443,14 @@ function umschalten() {
 const STEUERUNG = { selbst: 0.005, uhr: 0.013, garnicht: 0.013 };
 
 function tarifeUebernehmen() {
-  TARIF.festpreis = (zahl('festpreis') ?? 30) / 100;
+  TARIF.festpreis = (zahl('festpreis') ?? 28.55) / 100;
   TARIF.festGebuehr = zahl('festGebuehr') ?? 83;
   TARIF.zaehler = zahl('zaehler') ?? 0;
   TARIF.normGebuehr = zahl('normGebuehr') ?? 68;
   TARIF.paketAbo = zahl('paketAbo') ?? 180;
   TARIF.paketBox = zahl('paketBox') ?? 70;
   TARIF.boerse = (zahl('boerse') ?? 10.2) / 100;
-  TARIF.sockel = (zahl('sockel') ?? 17.90) / 100;
+  TARIF.sockel = (zahl('sockel') ?? 16.80) / 100;
   TARIF.aufschlag = (zahl('aufschlag') ?? 0) / 100;
   TARIF.vorteilHH = (zahl('vorteil') ?? 6) / 100;
   TARIF.vorteilWP = (zahl('vorteilWp') ?? 5) / 100;
@@ -2424,7 +2477,7 @@ function eingaben() {
     haushalt: zahl('haushalt'),
     km: zahl('km') || 0, jeHundert: zahl('jeHundert'), ladestrom: zahl('ladestrom'),
     lademodus: F('lademodus').value,
-    kwp: zahl('kwp'), speicher: zahl('speicher'),
+    kwp: zahl('kwp'), speicher: zahl('speicher'), pvNeu: F('pvNeu').value === 'ja',
     aHH: p('aHH'), dBev: p('dBev'), dWp: p('dWp'),
     vHH: zahl('vHH'), vBev: zahl('vBev'), vWp: zahl('vWp'),
     nurMitAutomatik: F('steuerungAlt').value === 'garnicht',
@@ -2558,7 +2611,7 @@ function aktualisieren() {
 
   /* Woraus die festen Kosten je Tarif bestehen — sonst steht dort nur eine
      Summe, und die Einmalkosten des Steuergeraets bleiben unsichtbar. */
-  const zTxt = eur(r.zaehler) + ' Zähler und Steuergerät';
+  const zTxt = eur(r.zaehler) + (r.zaehlerBox > 0 ? ' Zähler und Steuergerät' : ' digitaler Zähler');
   $('fixaufbau').innerHTML =
     '<strong>Woraus die festen Kosten bestehen:</strong> Fester Strompreis '
     + eur(r.fixFest) + ' = ' + (r.zaehlerPflicht ? zTxt + ' + ' : '')
@@ -2631,7 +2684,7 @@ function aktualisieren() {
       + '<span class="klein">Modul 1 + Modul 3</span></th><td class="num">'
       + eur(v.m1 + v.m3) + gewaehlt('m13') + best('m13')
       + '</td><td>Davon ' + eur(v.m3) + ' aus den Zeitfenstern'
-      + (r.m3laden ? ', weil Ihr Speicher den Abend aus Nachtstrom deckt'
+      + (r.m3laden ? ', weil Ihr Speicher die teuren Zeiten aus Nachtstrom deckt'
                    : '')
       + '. Nur mit intelligentem Messsystem, nur im Winterhalbjahr.</td></tr>'
     + '</tbody>';
@@ -2647,14 +2700,14 @@ function aktualisieren() {
     : (v.m3 < 0
       ? 'Achtung: Das zeitabhängige Netzentgelt geht bei Ihrer Lastverteilung '
         + 'NEGATIV aus. Jede Kilowattstunde nachts bringt ' + jeNacht
-        + ' ct, jede abends kostet ' + jeAbend + ' ct extra &mdash; Sie '
+        + ' ct, jede zu den teuren Zeiten kostet ' + jeAbend + ' ct extra &mdash; Sie '
         + 'bräuchten '
-        + nf1.format(v.ausgleich) + ' kWh nachts für jede kWh abends, um auf '
+        + nf1.format(v.ausgleich) + ' kWh nachts für jede kWh zu den teuren Zeiten, um auf '
         + 'null zu kommen.'
       : 'Je Kilowattstunde nachts sparen Sie ' + jeNacht
-        + ' ct, jede Kilowattstunde abends kostet ' + jeAbend
+        + ' ct, jede Kilowattstunde zu den teuren Zeiten kostet ' + jeAbend
         + ' ct extra. Es braucht also ' + nf1.format(v.ausgleich)
-        + ' kWh nachts für jede kWh abends, damit es aufgeht. '
+        + ' kWh nachts für jede kWh zu den teuren Zeiten, damit es aufgeht. '
         + '<strong>Die beiden Mengen sind Vorschlagswerte aus einer '
         + 'gleichmäßigen Tagesverteilung &mdash; keine Messung.</strong> Wer '
         + 'ein intelligentes Messsystem hat, findet die echten Werte im Portal '
