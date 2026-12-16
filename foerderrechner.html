@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Förderrechner Wärmepumpe und Photovoltaik – KfW 458, 358 und 270</title>
-<meta name="description" content="Barrierefreier Rechner: BEG-Zuschuss nach KfW 458, Ergänzungskredit KfW 358 und PV-Kredit KfW 270 für Wärmepumpe, Photovoltaik und Batteriespeicher – mit Zinsvorteil und Zeitpunktvergleich.">
+<title>Förderrechner Wärmepumpe und Photovoltaik – KfW 458, 358, 270 und ISB 505</title>
+<meta name="description" content="Barrierefreier Rechner: BEG-Zuschuss nach KfW 458, Ergänzungskredit KfW 358 und PV-Kredit KfW 270 für Wärmepumpe, Photovoltaik und Batteriespeicher – mit Zinsvorteil, Zeitpunktvergleich und Vergleich mit dem Landesdarlehen ISB 505.">
 <style>
 /* =====================================================================
    Gemeinsames Stylesheet für Rechner und Studie
@@ -441,8 +441,20 @@ ol.num li{margin-bottom:.5rem}
   #zone-result .subline{font-size:8.5pt}
   #zone-result h3{margin:.3rem 0 .2rem}
   /* Eingaben · Ergebnis · Wann investieren · Kompendium: je eigene Seiten */
-  #zone-input,#zone-result,#zone-zeit{break-after:page}
+  #zone-input,#zone-result,#zone-isb,#zone-zeit{break-after:page}
+  #zone-isb .result{padding:.5rem .7rem}
+  #zone-isb .cards{margin:.4rem 0;gap:.5rem;grid-template-columns:repeat(2,1fr)}
+  #zone-isb .card{padding:.45rem .6rem}
+  #zone-isb th,#zone-isb td{padding:.15rem .5rem}
+  #zone-isb .notes .note{padding:.25rem .45rem;margin:.2rem 0;font-size:8pt}
   #zone-kompendium{break-before:page}
+  /* Knopf „Nur diese Ausfüllhilfe drucken“ */
+  body.druck-hilfe .zone:not(#zone-kompendium),body.druck-hilfe footer,
+  body.druck-hilfe #zone-kompendium>*:not(#info-isb-antrag){display:none!important}
+  body.druck-hilfe #zone-kompendium{break-before:auto}
+  body.druck-hilfe #info-isb-antrag{break-inside:auto}
+  #info-isb-antrag tr,.brief{break-inside:avoid}
+  #info-isb-antrag caption,#info-isb-antrag h3{break-after:avoid}
 }
 @media (forced-colors:active){
   .segb,.splitbar div{forced-color-adjust:none}
@@ -526,6 +538,24 @@ details.fein .body{padding:0 1rem 1.1rem}
 /* Kompendium: nachgeschaltet, optisch ruhiger */
 #zone-kompendium{border-top:2px solid var(--line);padding-top:1.6rem}
 
+/* Vergleich mit dem Landesdarlehen: Die Tabellen passen auch auf schmale
+   Bildschirme, weil ihre Beschriftungen umbrechen dürfen. */
+#zone-isb table,#info-isb-antrag table{min-width:0}
+#zone-isb thead th,#zone-isb tbody th,#info-isb thead th,#info-isb tbody th,
+#info-isb-antrag thead th,#info-isb-antrag tbody th{white-space:normal}
+#zone-isb .card .big{font-size:1.6rem}
+.isb-person{border-top:1px solid var(--line);margin-top:.9rem;padding-top:.9rem}
+.isb-zahlt{max-width:none;margin-top:.5rem}
+.isb-kreuze{display:flex;flex-wrap:wrap;gap:.1rem 1.4rem}
+.isb-zahlt-titel{display:flex;align-items:center;gap:.35rem;font-weight:700;font-size:.97rem;color:var(--pine-deep)}
+.isb-zahlt label{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-weight:400;margin:0;cursor:pointer}
+.isb-zahlt input{width:1.25rem;height:1.25rem;min-height:0;margin:0;flex:none;accent-color:var(--pine)}
+@media (max-width:480px){
+  #zone-isb .result{padding-left:.8rem;padding-right:.8rem}
+  #zone-isb th,#zone-isb td{padding:.42rem .35rem;font-size:.84rem;hyphens:auto}
+  #zone-isb caption{padding:.6rem .35rem}
+}
+
 /* Variante „nur Wärmepumpe“ blendet die Solarteile aus */
 body.modus-wp .nur-pv{display:none!important}
 /* Laufzeit-Schalter: Wer 0 kWp einträgt, will den reinen Wärmepumpenfall;
@@ -575,6 +605,18 @@ header.site .wrap{position:relative}
   .knopfzeile-oben{position:static;margin-top:.9rem;justify-content:flex-start}
 }
 
+/* Ausfüllhilfe zum Antrag ISB 505 */
+#info-isb-antrag tbody th{width:34%;vertical-align:top}
+#info-isb-antrag th,#info-isb-antrag td{overflow-wrap:anywhere;hyphens:auto}
+#tbl-hilfe-zahlen td.num{overflow-wrap:normal;white-space:nowrap}
+#tbl-hilfe-zahlen td[colspan]{white-space:normal}
+@media (max-width:480px){#info-isb-antrag th,#info-isb-antrag td{padding:.45rem .5rem;font-size:.86rem}}
+ul.haken{list-style:none;padding:0;margin:.6rem 0}
+ul.haken li{padding-left:1.9rem;position:relative;margin-bottom:.5rem}
+ul.haken li::before{content:"☐";position:absolute;left:.3rem;color:var(--pine-deep);font-size:1.15em;line-height:1.2}
+.brief{margin:.8rem 0;padding:.8rem 1rem;border:1px solid var(--line);border-left:4px solid var(--pine);border-radius:8px;background:#fff}
+.brief p{margin:.5rem 0}
+
 </style>
 <style>/* Button „Zurück zur Rechnerübersicht“ (06.11.2026) */.knopf-oben.knopf-zurueck{position:static;display:inline-block;margin:0 0 1.1rem;text-decoration:none;color:#fff}@media print{.knopf-zurueck{display:none!important}}</style>
 <style>/* Verweis Impressum/Datenschutz */@media print{.bns-rechtliches{display:none!important}}</style>
@@ -590,7 +632,7 @@ header.site .wrap{position:relative}
       <div class="headtxt">
         <span class="badge">GModG-Stand 10.07.2026 · EEG-Stand 10.12.2026 (vom Bundestag beschlossen)</span>
         <h1>Förderrechner Wärmepumpe und Photovoltaik</h1>
-        <p class="lede">Was bringt die Förderung, wenn Wärmepumpe, Photovoltaik und Speicher gemeinsam geplant werden? Der Rechner verbindet den Heizungszuschuss (KfW&nbsp;458) mit dem Ergänzungskredit&nbsp;358 und dem PV-Kredit&nbsp;270 – und rechnet mit 0&nbsp;kWp genauso für den reinen Heizungstausch.</p>
+        <p class="lede">Was bringt die Förderung, wenn Wärmepumpe, Photovoltaik und Speicher gemeinsam geplant werden? Der Rechner verbindet den Heizungszuschuss (KfW&nbsp;458) mit dem Ergänzungskredit&nbsp;358 und dem PV-Kredit&nbsp;270 – und rechnet mit 0&nbsp;kWp genauso für den reinen Heizungstausch. Für Rheinland-Pfalz vergleicht er die KfW-Kredite mit dem Landesdarlehen ISB&nbsp;505 für kleine und mittlere Einkommen.</p>
         <a class="crosslink" href="#zone-kompendium">Zum Kompendium: Erläuterungen, Tabellen und Quellen &nbsp;↓</a>
       </div>
       <div class="brand"><a href="https://bns.worms.de" target="_blank" rel="noopener" title="Webseite des Bürgernetzwerks öffnen"><img src="data:image/jpeg;base64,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" alt="Logo BürgerNetzwerkSolar Worms" width="180" height="123"></a></div>
@@ -752,7 +794,7 @@ header.site .wrap{position:relative}
           <p class="hint" id="kond-270">–</p>
         </div>
       </div>
-      <div class="tipbox" id="tip-v358">Die tilgungsfreien Anlaufjahre sind <b>nicht frei wählbar</b>, sondern gehören zur Variante: 5&nbsp;Jahre Laufzeit haben 1 Anlaufjahr, 10&nbsp;Jahre haben 2, 25&nbsp;Jahre haben 3, 35&nbsp;Jahre haben 5. In den Anlaufjahren zahlen Sie nur Zinsen &ndash; die Anfangsrate sinkt spürbar, die gesamte Zinssumme steigt. <b>Die kurze Variante ist die billigste:</b> 5&nbsp;Jahre kosten derzeit 0,01&nbsp;% &ndash; praktisch zinsfrei &ndash;, 35&nbsp;Jahre 2,27&nbsp;%. Wer die Rate stemmen kann, spart mit der kurzen Laufzeit am meisten. Die endfällige Variante zahlt die ganze Summe erst am Schluss auf einmal zurück; dafür braucht es eine gesicherte Rücklage.</div>
+      <div class="tipbox" id="tip-v358">Die tilgungsfreien Anlaufjahre sind <b>nicht frei wählbar</b>, sondern gehören zur Variante: 5&nbsp;Jahre Laufzeit haben 1 Anlaufjahr, 10&nbsp;Jahre haben 2, 25&nbsp;Jahre haben 3, 35&nbsp;Jahre haben 5. In den Anlaufjahren zahlen Sie nur Zinsen &ndash; die Anfangsrate sinkt spürbar, die gesamte Zinssumme steigt. <b>Die kurze Variante ist die billigste:</b> 5&nbsp;Jahre kosten derzeit 0,01&nbsp;% &ndash; praktisch zinsfrei &ndash;, 35&nbsp;Jahre 2,71&nbsp;%. Wer die Rate stemmen kann, spart mit der kurzen Laufzeit am meisten. Die endfällige Variante zahlt die ganze Summe erst am Schluss auf einmal zurück; dafür braucht es eine gesicherte Rücklage.</div>
       <div class="tipbox nur-pv" id="tip-v270">Der 270er hat ein <b>anderes Konditionsblatt</b> als der Heizungskredit &ndash; andere Laufzeiten, andere Anlaufjahre, andere Zinsen. Hinterlegt ist die Sonderkondition &bdquo;PV-Aufdach&ldquo; in der besten Preisklasse&nbsp;A. Die KfW staffelt diesen Kredit nach Bonität und Besicherung in neun Klassen von A bis I; die Einstufung nimmt Ihre Hausbank vor. Mit Klasse&nbsp;B liegt der Zins rund 0,4&nbsp;Prozentpunkte höher, mit Klasse&nbsp;C rund 0,7. Fragen Sie Ihre Bank nach der Einstufung, bevor Sie mit dem Ergebnis rechnen.</div>
       <div class="tipbox" id="tip-anlage">Was Ihr Geld bringen würde, wenn es nicht im Projekt steckt &ndash; nach Steuern und Kosten. Das ist die entscheidende Vergleichsgrösse. Tagesgeld liegt oft bei 1&ndash;2&nbsp;%, ein breit gestreutes Wertpapierdepot langfristig eher bei 4&ndash;6&nbsp;%, bringt aber Schwankungsrisiko mit. Voreingestellt sind vorsichtige 2,5&nbsp;%. Wer hier einen hohen Wert wählt, sollte ehrlich sein: Die Rendite ist unsicher, die Zinsersparnis ist es nicht.</div>
       <div class="tipbox" id="tip-em">Eigenmittel sind <b>kein kostenloses Geld</b>: Was im Projekt steckt, kann nicht angelegt werden. Jeder Euro lohnt sich genau dann, wenn der Zins der damit vermiedenen Schuld <b>über</b> Ihrer Anlagerendite liegt. Der Button setzt genau den Betrag ein, der sich rechnet.</div>
@@ -789,6 +831,85 @@ header.site .wrap{position:relative}
           <p class="knopfzeile"><button type="button" id="reset" class="knopf">Alle Werte zurücksetzen</button></p>
         </div>
       </details>
+    </fieldset>
+
+    <fieldset>
+      <legend>Landesdarlehen ISB&nbsp;505 (Rheinland-Pfalz)</legend>
+      <p class="leghint">Nur für selbst bewohnte Häuser in Rheinland-Pfalz, also auch in Worms. Diese Angaben entscheiden über Ihre Stufe: In <b>Stufe&nbsp;1</b> erlässt das Land 15&nbsp;% des Darlehens, in <b>Stufe&nbsp;2</b> 5&nbsp;%. Stufe&nbsp;2 rechnet dieser Rechner nur für Photovoltaik. Das Ergebnis steht in Abschnitt&nbsp;3.</p>
+      <div class="reihe">
+        <div class="feld feld-s">
+          <label for="isbErwachsene">Erwachsene <button type="button" class="qmark" aria-expanded="false" aria-controls="tip-isb-erw" data-tip="tip-isb-erw"><span aria-hidden="true">?</span><span class="visually-hidden">Erläuterung zu den Erwachsenen im Haushalt</span></button></label>
+          <div class="unitwrap"><input type="number" id="isbErwachsene" inputmode="numeric" min="1" max="7" step="1"><span class="unit" aria-hidden="true">Pers.</span></div>
+          <p class="hint">im Haushalt</p>
+        </div>
+        <div class="feld feld-s">
+          <label for="isbKinder">Kinder <button type="button" class="qmark" aria-expanded="false" aria-controls="tip-isb-kinder" data-tip="tip-isb-kinder"><span aria-hidden="true">?</span><span class="visually-hidden">Erläuterung zu den Kindern im Haushalt</span></button></label>
+          <div class="unitwrap"><input type="number" id="isbKinder" inputmode="numeric" min="0" max="6" step="1"><span class="unit" aria-hidden="true">Pers.</span></div>
+          <p class="hint">mit Kindergeld</p>
+        </div>
+        <div class="feld feld-m">
+          <label for="isbFrei">Mit Behinderung <button type="button" class="qmark" aria-expanded="false" aria-controls="tip-isb-frei" data-tip="tip-isb-frei"><span aria-hidden="true">?</span><span class="visually-hidden">Erläuterung zum Freibetrag bei Behinderung oder Pflege</span></button></label>
+          <div class="unitwrap"><input type="number" id="isbFrei" inputmode="numeric" min="0" max="7" step="1"><span class="unit" aria-hidden="true">Pers.</span></div>
+          <p class="hint">oder Pflegegrad</p>
+        </div>
+        <div class="feld feld-m nur-pv">
+          <label for="einspeisungNetz">Strom ins Netz <button type="button" class="qmark" aria-expanded="false" aria-controls="tip-isb-netz" data-tip="tip-isb-netz"><span aria-hidden="true">?</span><span class="visually-hidden">Erläuterung zum eingespeisten Strom</span></button></label>
+          <div class="unitwrap"><input type="number" id="einspeisungNetz" inputmode="numeric" min="0" max="20000" step="100"><span class="unit" aria-hidden="true">kWh</span></div>
+          <p class="hint" id="hint-isb-netz">–</p>
+        </div>
+      </div>
+      <div class="tipbox" id="tip-isb-erw">Alle Erwachsenen, die dauerhaft in Ihrem Haushalt wohnen. Je mehr Personen, desto höher die Einkommensgrenze. Ab acht Personen rechnet dieser Rechner mit den Grenzen für sieben.</div>
+      <div class="tipbox" id="tip-isb-kinder">Kinder, für die jemand im Haushalt Kindergeld bekommt. Anders als bei der KfW zählt hier jedes Kind.</div>
+      <div class="tipbox" id="tip-isb-frei">Personen im Haushalt mit einem Grad der Behinderung ab&nbsp;50 oder ab Pflegegrad&nbsp;2. Für jede zieht das Land 4.500&nbsp;€ vom angerechneten Einkommen ab.</div>
+      <div class="tipbox nur-pv" id="tip-isb-netz">Strom, den Ihre Anlage im ersten Jahr ins Netz gibt. Er zählt nur für den Vergleich mit dem Landesdarlehen, weil dort die <b>Einspeisevergütung entfällt</b>. Der Richtwert folgt den Auslegungen der BNS-PV-Auswahlhilfe mit 3.500&nbsp;kWh Haushaltsstrom, dazu der Strom der Wärmepumpe. Steht in Ihrem Angebot ein eigener Wert, tragen Sie ihn ein.</div>
+      <div class="isb-person" id="isb-person1">
+        <div class="reihe">
+          <div class="feld feld-m">
+            <label for="isbBrutto1">Brutto Person&nbsp;1 <button type="button" class="qmark" aria-expanded="false" aria-controls="tip-isb-brutto1" data-tip="tip-isb-brutto1"><span aria-hidden="true">?</span><span class="visually-hidden">Erläuterung zum Bruttoeinkommen von Person 1</span></button></label>
+            <div class="unitwrap"><input type="number" id="isbBrutto1" inputmode="numeric" min="0" max="500000" step="1000"><span class="unit" aria-hidden="true">€</span></div>
+            <p class="hint" id="hint-isb-brutto1">–</p>
+          </div>
+          <div class="feld feld-ml">
+            <label for="isbArt1">Einkommensart Person&nbsp;1</label>
+            <select id="isbArt1"></select>
+            <p class="hint" id="hint-isb-art1">–</p>
+          </div>
+        </div>
+        <div class="feld isb-zahlt" role="group" aria-labelledby="isb-zahlt1">
+          <span class="isb-zahlt-titel" id="isb-zahlt1">Person&nbsp;1 zahlt <button type="button" class="qmark" aria-expanded="false" aria-controls="tip-isb-zahlt1" data-tip="tip-isb-zahlt1"><span aria-hidden="true">?</span><span class="visually-hidden">Erläuterung zu den drei Kriterien bei Person 1</span></button></span>
+          <div class="isb-kreuze">
+          <label><input type="checkbox" id="isbSteuer1"> Steuern</label>
+          <label><input type="checkbox" id="isbKv1"> Kranken- und Pflegeversicherung</label>
+          <label><input type="checkbox" id="isbRv1"> Rentenversicherung</label>
+          </div>
+        </div>
+        <div class="tipbox" id="tip-isb-brutto1">Jahresbrutto dieser Person. Der Vorschlag ist aus Ihrem zu versteuernden Einkommen hochgerechnet und nur grob – <b>tragen Sie den echten Wert ein</b>. Davon gehen Werbungskosten ab: bei Arbeitslohn und Beamtenbezügen 1.230&nbsp;€, bei Rente und Pension 102&nbsp;€. Sind Ihre Werbungskosten höher, tragen Sie das Brutto um den Mehrbetrag niedriger ein.</div>
+        <div class="tipbox" id="tip-isb-zahlt1">Jedes erfüllte Kriterium senkt das angerechnete Einkommen um <b>10&nbsp;%</b>, alle drei zusammen um 30&nbsp;%. Maßgeblich ist, was wirklich gezahlt wird: <b>Steuern</b> auf das Einkommen, Beiträge zur <b>Kranken- und Pflegeversicherung</b>, Beiträge zur <b>Rentenversicherung</b>. Eigene laufende Beiträge zu einer privaten Versicherung mit demselben Zweck zählen genauso. Wer beitragsfrei abgesichert ist, bekommt den Abzug nicht – zum Beispiel Beamte bei der Altersversorgung.</div>
+      </div>
+      <div class="isb-person" id="isb-person2">
+        <div class="reihe">
+          <div class="feld feld-m">
+            <label for="isbBrutto2">Brutto Person&nbsp;2 <button type="button" class="qmark" aria-expanded="false" aria-controls="tip-isb-brutto2" data-tip="tip-isb-brutto2"><span aria-hidden="true">?</span><span class="visually-hidden">Erläuterung zum Bruttoeinkommen von Person 2</span></button></label>
+            <div class="unitwrap"><input type="number" id="isbBrutto2" inputmode="numeric" min="0" max="500000" step="1000"><span class="unit" aria-hidden="true">€</span></div>
+            <p class="hint" id="hint-isb-brutto2">0 = kein zweites Einkommen</p>
+          </div>
+          <div class="feld feld-ml">
+            <label for="isbArt2">Einkommensart Person&nbsp;2</label>
+            <select id="isbArt2"></select>
+            <p class="hint" id="hint-isb-art2">–</p>
+          </div>
+        </div>
+        <div class="feld isb-zahlt" role="group" aria-labelledby="isb-zahlt2">
+          <span class="isb-zahlt-titel" id="isb-zahlt2">Person&nbsp;2 zahlt <button type="button" class="qmark" aria-expanded="false" aria-controls="tip-isb-zahlt2" data-tip="tip-isb-zahlt2"><span aria-hidden="true">?</span><span class="visually-hidden">Erläuterung zu den drei Kriterien bei Person 2</span></button></span>
+          <div class="isb-kreuze">
+          <label><input type="checkbox" id="isbSteuer2"> Steuern</label>
+          <label><input type="checkbox" id="isbKv2"> Kranken- und Pflegeversicherung</label>
+          <label><input type="checkbox" id="isbRv2"> Rentenversicherung</label>
+          </div>
+        </div>
+        <div class="tipbox" id="tip-isb-brutto2">Jahresbrutto der zweiten Person. Tragen Sie zwei Einkommen <b>getrennt</b> ein, weil die Abzüge für jede Person einzeln gelten. 0, wenn es kein zweites Einkommen gibt. Verdienen noch weitere Haushaltsmitglieder, zählen auch sie; rechnen Sie deren Brutto hier dazu.</div>
+        <div class="tipbox" id="tip-isb-zahlt2">Jedes erfüllte Kriterium senkt das angerechnete Einkommen um <b>10&nbsp;%</b>, alle drei zusammen um 30&nbsp;%. Maßgeblich ist, was wirklich gezahlt wird: <b>Steuern</b> auf das Einkommen, Beiträge zur <b>Kranken- und Pflegeversicherung</b>, Beiträge zur <b>Rentenversicherung</b>. Eigene laufende Beiträge zu einer privaten Versicherung mit demselben Zweck zählen genauso. Wer beitragsfrei abgesichert ist, bekommt den Abzug nicht – zum Beispiel Beamte bei der Altersversorgung.</div>
+      </div>
     </fieldset>
 
   </form>
@@ -881,9 +1002,53 @@ header.site .wrap{position:relative}
   </div>
 </section>
 
+<!-- ================= KFW ODER ISB 505 ================= -->
+<section class="zone" id="zone-isb" aria-labelledby="h-isb">
+  <div class="eyebrow"><span class="step">3</span> <span id="h-isb">KfW oder Landesdarlehen ISB 505?</span></div>
+  <h2>KfW oder Landesdarlehen ISB&nbsp;505?</h2>
+  <p class="intro">Wer in Rheinland-Pfalz im eigenen Haus wohnt, kann statt eines KfW-Kredits das Landesdarlehen <b>ISB&nbsp;505</b> nehmen: <span class="isb-soll">–</span>&nbsp;% Zins, 20&nbsp;Jahre fest, und je nach Einkommen erlässt das Land 15&nbsp;% (Stufe&nbsp;1) oder 5&nbsp;% (Stufe&nbsp;2) des Darlehens. Dafür kommen Bearbeitungsentgelt, Notar und Grundbuch dazu. Hier steht, was am Ende günstiger ist – für Wärmepumpe (nur Stufe&nbsp;1) und Photovoltaik (beide Stufen) getrennt. Stand der ISB-Bedingungen: <span id="isb-stand">–</span>.</p>
+
+  <div class="result" aria-live="polite" aria-atomic="false">
+    <p class="toplabel" id="isb-stufe">–</p>
+    <p class="subline" id="isb-stufe-exp">–</p>
+    <div class="cards">
+      <div class="card accent nur-wp">
+        <p class="cap">Wärmepumpe</p>
+        <p class="big" id="isb-wp-urteil">–</p>
+        <p class="exp" id="isb-wp-exp">–</p>
+      </div>
+      <div class="card accent nur-pv">
+        <p class="cap">Photovoltaik und Speicher</p>
+        <p class="big" id="isb-pv-urteil">–</p>
+        <p class="exp" id="isb-pv-exp">–</p>
+      </div>
+    </div>
+    <div class="nur-wp" id="isb-wp-tabelle">
+      <div class="tablewrap">
+        <table>
+          <caption>Wärmepumpe: was am Ende zusammenkommt</caption>
+          <thead><tr><th scope="col">Posten</th><th class="num" scope="col" id="isb-wp-kopf">KfW 458 und 358</th><th class="num" scope="col">KfW 458 und ISB 505</th></tr></thead>
+          <tbody id="tbl-isb-wp"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="nur-pv" id="isb-pv-tabelle">
+      <div class="tablewrap">
+        <table>
+          <caption>Photovoltaik und Speicher: was am Ende zusammenkommt</caption>
+          <thead><tr><th scope="col">Posten</th><th class="num" scope="col">KfW 270</th><th class="num" scope="col">ISB 505</th></tr></thead>
+          <tbody id="tbl-isb-pv"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="notes" id="isb-notes"></div>
+    <p class="knopfzeile"><button type="button" id="zurHilfe" class="knopf">Ausfüllhilfe für den Antrag öffnen</button></p>
+  </div>
+</section>
+
 <!-- ================= ZONE 4 : ZEITPUNKTVERGLEICH ================= -->
 <section class="zone" id="zone-zeit" aria-labelledby="h-zeit">
-  <div class="eyebrow"><span class="step">3</span> <span id="h-zeit">Wann investieren?</span></div>
+  <div class="eyebrow"><span class="step">4</span> <span id="h-zeit">Wann investieren?</span></div>
   <h2>Wann investieren?</h2>
   <p class="intro">Dieselbe Anlage, dieselben Einkommensverhältnisse – nur der Antragszeitpunkt ändert sich. Die Tabelle rechnet Ihre aktuellen Eingaben für alle Halbjahre durch. Die letzte Spalte zeigt, um wie viel Ihr Eigenanteil gegenüber dem günstigsten Zeitpunkt steigt. Gerechnet wird in konstanten Preisen – wie sich ein realer Preisrückgang auswirkt, steuern Sie über das Feld „reale Preisentwicklung“.</p>
   <div class="tablewrap">
@@ -907,10 +1072,10 @@ header.site .wrap{position:relative}
 
 <!-- ================= KOMPENDIUM (nachgeschaltet) ================= -->
 <section class="zone" id="zone-kompendium" aria-labelledby="h-info">
-  <div class="eyebrow"><span class="step">4</span> <span id="h-info">Kompendium – zum Nachschlagen</span></div>
+  <div class="eyebrow"><span class="step">5</span> <span id="h-info">Kompendium – zum Nachschlagen</span></div>
   <h2>Kompendium</h2>
 
-  <p class="intro">Wer Wärmepumpe und Photovoltaik gemeinsam plant, hat es mit <strong>drei getrennten Fördertöpfen</strong> zu tun. Sie greifen ineinander, folgen aber unterschiedlichen Regeln – und sie werden ab 2027 Halbjahr für Halbjahr schlechter. Tippen Sie auf ein Thema, um es aufzuklappen.</p>
+  <p class="intro">Wer Wärmepumpe und Photovoltaik gemeinsam plant, hat es mit <strong>drei getrennten Fördertöpfen</strong> der KfW zu tun. Sie greifen ineinander, folgen aber unterschiedlichen Regeln – und der Heizungszuschuss wird ab 2027 Halbjahr für Halbjahr schlechter. In Rheinland-Pfalz kommt das <strong>Landesdarlehen ISB&nbsp;505</strong> dazu. Tippen Sie auf ein Thema, um es aufzuklappen.</p>
 
   <div class="factgrid">
     <div class="fact"><b>30&nbsp;%</b><span>Grundförderung für die Wärmepumpe – unabhängig vom Einkommen</span></div>
@@ -920,7 +1085,7 @@ header.site .wrap{position:relative}
   </div>
 
   <details class="info">
-    <summary><span class="ttl">Die drei Bausteine: Zuschuss 458, Ergänzungskredit 358, PV-Kredit 270</span><span class="chev" aria-hidden="true">▾</span></summary>
+    <summary><span class="ttl">Die Bausteine: Zuschuss 458, Ergänzungskredit 358, PV-Kredit 270, Landesdarlehen ISB 505</span><span class="chev" aria-hidden="true">▾</span></summary>
     <div class="body">
       <p>Das ist der wichtigste Punkt für die gemeinsame Planung von Wärmepumpe und Photovoltaik – und die häufigste Fehlannahme:</p>
       <div class="tablewrap">
@@ -928,16 +1093,254 @@ header.site .wrap{position:relative}
           <caption>Welcher Topf zahlt was?</caption>
           <thead><tr><th scope="col">Programm</th><th scope="col">Art</th><th scope="col">Wofür</th><th scope="col">Grenze</th></tr></thead>
           <tbody>
-            <tr><th scope="row">KfW&nbsp;458</th><td>Zuschuss (geschenkt)</td><td>Wärmepumpe inkl. Einbau und Umfeldmaßnahmen</td><td>28.000&nbsp;€ förderfähige Kosten, sinkend</td></tr>
-            <tr><th scope="row">KfW&nbsp;358</th><td>zinsverbilligter Kredit</td><td>der <b>Eigenanteil an der Wärmepumpe</b> – setzt eine Zuschusszusage voraus</td><td>120.000&nbsp;€ je Wohneinheit; Zinsverbilligung nur bis 90.000&nbsp;€ Einkommen</td></tr>
+            <tr><th scope="row"><a href="https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/" target="_blank" rel="noopener" title="Öffnet die Seite der KfW in neuem Fenster">KfW&nbsp;458</a></th><td>Zuschuss (geschenkt)</td><td>Wärmepumpe inkl. Einbau und Umfeldmaßnahmen</td><td>28.000&nbsp;€ förderfähige Kosten, sinkend</td></tr>
+            <tr><th scope="row"><a href="https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Einzelma%C3%9Fnahmen-Erg%C3%A4nzungskredit-Wohngeb%C3%A4ude-(358-359)/" target="_blank" rel="noopener" title="Öffnet die Seite der KfW in neuem Fenster">KfW&nbsp;358</a></th><td>zinsverbilligter Kredit</td><td>der <b>Eigenanteil an der Wärmepumpe</b> – setzt eine Zuschusszusage voraus</td><td>120.000&nbsp;€ je Wohneinheit; Zinsverbilligung nur bis 90.000&nbsp;€ Einkommen</td></tr>
             <tr><th scope="row">KfW&nbsp;270</th><td>Förderkredit</td><td>Photovoltaik und Batteriespeicher</td><td>bis 100&nbsp;% der Investitionskosten</td></tr>
+            <tr><th scope="row">ISB&nbsp;505</th><td>Darlehen des Landes, je nach Einkommen werden 15&nbsp;% oder 5&nbsp;% erlassen</td><td>Wärmepumpe oder Photovoltaik im selbst bewohnten Haus in Rheinland-Pfalz; Photovoltaik nur für den <b>eigenen Bedarf, ohne Einspeisevergütung</b></td><td>100.000&nbsp;€ bis vier Personen; nur unterhalb der Einkommensgrenzen des Landes</td></tr>
           </tbody>
         </table>
       </div>
       <p><b>Photovoltaik und Batteriespeicher sind im Ergänzungskredit&nbsp;358 nicht förderfähig.</b> Der 358er finanziert ausschließlich die Kosten der bezuschussten Heizungsmaßnahme. Für den Solarteil steht der KfW-Kredit&nbsp;270 offen – er ist nicht zinsverbilligt und deutlich teurer als der zinsverbilligte 358er. Vergleichen Sie ihn mit dem Angebot Ihrer Hausbank. Dieser Rechner teilt Ihren Eigenanteil deshalb automatisch korrekt auf beide Programme auf.</p>
-      <p>Eine Photovoltaikanlage bringt also <em>keinen zusätzlichen Zuschuss</em>.</p>
+      <p>Eine Photovoltaikanlage bringt bei der KfW also <em>keinen zusätzlichen Zuschuss</em>. Einen Nachlass gibt es nur über das Landesdarlehen ISB&nbsp;505 – mit Bedingungen, siehe die beiden folgenden Themen.</p>
       <p><b>Steht die Anlage auf einem Betriebsgebäude?</b> Dieser Rechner bildet den Privatfall ab – ein Wohngebäude, das Ihnen gehört. Für ein Betriebsgebäude (die KfW nennt es <em>Nichtwohngebäude</em>) gelten bei der <b>Heizung</b> andere Programme: An die Stelle des Zuschusses&nbsp;458 tritt <b>KfW&nbsp;522</b> mit fest 30&nbsp;% – ohne Einkommensbonus, ohne Klimageschwindigkeitsbonus –, und an die Stelle des Ergänzungskredits&nbsp;358 tritt <b>KfW&nbsp;523</b> zu gewöhnlichen Marktzinsen statt zu 0,01&nbsp;%. Beides zusammen macht den Betriebsfall spürbar teurer, nicht günstiger.</p>
       <p><b>Für die Photovoltaik ändert sich dagegen nichts.</b> Der KfW-Kredit&nbsp;270 fördert nach seinem Merkblatt „Unternehmen jeder Größe“ und nennt landwirtschaftliche Betriebe ausdrücklich – ein Winzer oder Handwerksbetrieb bekommt dieselbe Sonderkondition „PV-Aufdach“ und dieselben Preisklassen wie eine Privatperson. Eine Staffelung nach Betriebsgröße gibt es dort nicht. Auch steuerlich ändert sich im Bereich dieses Rechners nichts: Der Nullsteuersatz auf Photovoltaik gilt bis 30&nbsp;kWp unabhängig davon, auf welchem Gebäude die Anlage sitzt.</p>
+    </div>
+  </details>
+
+  <details class="info" id="info-isb">
+    <summary><span class="ttl">Landesdarlehen ISB 505 – für wen es sich lohnt und warum</span><span class="chev" aria-hidden="true">▾</span></summary>
+    <div class="body">
+      <p>Das Land Rheinland-Pfalz hilft Haushalten mit kleinem und mittlerem Einkommen über seine Förderbank, die ISB. Das Programm&nbsp;505 „Modernisierung selbst genutzter Wohnraum“ ist ein <b>Darlehen</b>. Einen Teil davon erlässt das Land, den Tilgungszuschuss: <b>15&nbsp;% in Stufe&nbsp;1</b>, <b>5&nbsp;% in Stufe&nbsp;2</b>. Stufe&nbsp;2 rechnet dieser Rechner nur für Photovoltaik. Bei der Wärmepumpe bleiben Sie in Stufe&nbsp;2 in der Regel bei KfW&nbsp;458 und&nbsp;358.</p>
+      <h3>Welche Stufe gilt für Sie?</h3>
+      <p>Entscheidend ist nicht das Brutto, sondern das <b>angerechnete Einkommen</b> des ganzen Haushalts. So wird es für jede Person berechnet:</p>
+      <ol class="num">
+        <li><b>Werbungskosten abziehen:</b> 1.230&nbsp;€ bei Arbeitslohn und Beamtenbezügen, 102&nbsp;€ bei Rente und Pension; höhere, wenn sie nachgewiesen sind.</li>
+        <li><b>Drei Kriterien prüfen:</b> Zahlt die Person Steuern? Zahlt sie Kranken- und Pflegeversicherung? Zahlt sie Rentenversicherung? Für jedes Ja gehen 10&nbsp;% ab, höchstens 30&nbsp;%.</li>
+        <li><b>Alles zusammenzählen</b> und 4.500&nbsp;€ je Person mit einem Grad der Behinderung ab&nbsp;50 oder ab Pflegegrad&nbsp;2 abziehen.</li>
+      </ol>
+      <div class="tablewrap">
+        <table>
+          <caption>Grenzen 2026 bei einem Einkommen im Haushalt: höchstes Jahresbrutto</caption>
+          <thead><tr><th scope="col">Haushalt</th><th scope="col">Stufe</th><th class="num" scope="col">Angerechnet höchstens</th><th class="num" scope="col">Arbeitslohn, drei Kriterien</th><th class="num" scope="col">Rente mit Steuer, zwei Kriterien</th><th class="num" scope="col">Rente ohne Steuer, ein Kriterium</th></tr></thead>
+          <tbody id="tbl-isb-grenzen"></tbody>
+        </table>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <caption>Zwei Erwachsene mit zwei Einkommen: höchstes gemeinsames Jahresbrutto</caption>
+          <thead><tr><th scope="col">Person&nbsp;1 und Person&nbsp;2</th><th scope="col">Abzug</th><th class="num" scope="col">Stufe&nbsp;1 bis</th><th class="num" scope="col">Stufe&nbsp;2 bis</th></tr></thead>
+          <tbody id="tbl-isb-paare"></tbody>
+        </table>
+      </div>
+      <p>Bei gemischten Einkommen ist für den Arbeitslohn 28.000&nbsp;€ angesetzt; mit einem anderen Betrag verschiebt sich die Grenze etwas. Die verbindliche Einstufung macht die Stadtverwaltung.</p>
+      <h3>Für wen lohnt es sich?</h3>
+      <ul class="tick">
+        <li><b>Photovoltaik mit Speicher, kleines Einkommen, wenig Erspartes: ja.</b> Der PV-Kredit KfW&nbsp;270 kostet rund 6&nbsp;% Zins und kennt keinen Nachlass. Das Landesdarlehen kostet <span class="isb-soll">–</span>&nbsp;%, und 15&nbsp;% der Summe zahlen Sie nicht zurück. Bis etwa 10&nbsp;kWp, mit Speicher und bei 20&nbsp;Jahren Laufzeit wiegt das mehr als die Einspeisevergütung, auf die Sie dafür ganz verzichten.</li>
+        <li><b>Photovoltaik mit Speicher, mittleres Einkommen (Stufe&nbsp;2): nur bei wenig Überschuss.</b> Das gilt für kleine Anlagen oder wenn eine Wärmepumpe viel Solarstrom verbraucht. Bei 10&nbsp;Jahren Laufzeit oder ohne Anerkennung des Speichers ist meist die KfW günstiger.</li>
+        <li><b>Wärmepumpe, Familie mit Kindern: oft ja, bei langer Laufzeit.</b> Wer von der KfW nur rund 50&nbsp;% oder weniger Zuschuss bekommt, wegen der Kinder aber noch in Stufe&nbsp;1 fällt, kann mit dem Landesdarlehen günstiger liegen als mit dem Kredit&nbsp;358.</li>
+      </ul>
+      <h3>Für wen lohnt es sich nicht?</h3>
+      <ul class="tick">
+        <li><b>Wärmepumpe, kleines Einkommen (KfW-Zuschuss 70 oder 80&nbsp;%).</b> Zuschuss und Tilgungszuschuss dürfen zusammen höchstens 60&nbsp;% der geförderten Kosten ausmachen; gekürzt wird der KfW-Zuschuss. Sie verlören mehr, als das Land erlässt. Bleiben Sie bei KfW&nbsp;458 und&nbsp;358.</li>
+        <li><b>Wärmepumpe in Stufe&nbsp;2.</b> Nur 5&nbsp;% Nachlass, dazu Bearbeitungsentgelt, Notar und Grundbuch: Der Kredit&nbsp;358 ist bis 25&nbsp;Jahre Laufzeit gleich gut oder günstiger. Ausnahmen sind 35&nbsp;Jahre Laufzeit, die endfällige Variante und zu versteuernde Einkommen über 90.000&nbsp;€, für die es nur den teureren Kredit&nbsp;359 gibt. Dann lohnt ein zweites Angebot.</li>
+        <li><b>Photovoltaik mit viel Überschuss:</b> ab etwa 10&nbsp;kWp ohne Speicher und ab etwa 15&nbsp;kWp auch mit Speicher. Dann kostet der Verzicht auf die Vergütung mehr, als Zins und Nachlass bringen.</li>
+        <li><b>Wer Photovoltaik und Speicher aus eigenem Geld bezahlen kann.</b> Wer bar zahlt, spart die Zinsen und behält die Einspeisevergütung. Beides zusammen ist mehr wert als der Nachlass des Landes. Das Landesdarlehen lohnt sich nur anstelle eines teureren Kredits.</li>
+      </ul>
+      <div class="tablewrap">
+        <table>
+          <caption id="isb-beispiel-caption">Beispiele</caption>
+          <thead><tr><th scope="col">Haushalt, Jahresbrutto</th><th class="num" scope="col">Zuschuss KfW&nbsp;458</th><th class="num" scope="col">Nachlass ISB&nbsp;505</th><th scope="col">Wärmepumpe</th><th scope="col">Photovoltaik und Speicher</th></tr></thead>
+          <tbody id="tbl-isb-beispiele"></tbody>
+        </table>
+      </div>
+      <p>Auch Dämmung, neue Fenster und ein barrierefreies Bad fördert das Programm. Dafür rechnet dieser Rechner nicht.</p>
+      <h3>So rechnet der Vergleich</h3>
+      <ul class="tick">
+        <li><b>Gleiche Laufzeit.</b> Beide Wege laufen so lange wie der gewählte KfW-Kredit, das ISB-Darlehen mindestens zehn Jahre. Ziehen Sie vorher aus oder lösen es ab, müssen Sie den Tilgungszuschuss anteilig zurückzahlen.</li>
+        <li><b>Freiwillig mehr tilgen.</b> Regulär verlangt die ISB 1,55&nbsp;% Tilgung im Jahr; das Darlehen liefe dann rund 33&nbsp;Jahre. Ab 55&nbsp;Jahren kann sie im Einzelfall eine höhere Tilgung verlangen. Für die kürzere Laufzeit zahlen Sie mehr. Erlaubt sind 10&nbsp;% der Darlehenssumme im Jahr zusätzlich.</li>
+        <li><b>Nebenkosten der ISB.</b> Bearbeitungsentgelt 1&nbsp;%, mindestens 250&nbsp;€. Ab 16.000&nbsp;€ Darlehen kommt eine Grundschuld mit Notar und Grundbuch dazu, bei 20.000&nbsp;€ rund 290&nbsp;€. Darunter genügt eine notarielle Urkunde für rund 110 bis 140&nbsp;€.</li>
+        <li><b>Zins nach der Zinsbindung.</b> Beim Kredit&nbsp;358 endet die Verbilligung meist nach zehn Jahren; danach rechnet der Vergleich mit dem heutigen Satz ohne Verbilligung. Die ISB bindet den Zins 20&nbsp;Jahre, danach ist 1&nbsp;Prozentpunkt mehr angesetzt. Abschnitt&nbsp;2 rechnet einfacher, mit gleichem Zins über die ganze Laufzeit; die Zinssumme dort ist deshalb kleiner.</li>
+        <li><b>Photovoltaik ohne Einspeisevergütung.</b> Die ISB bewilligt nur ohne Vergütung. Deshalb steht auf dem ISB-Weg immer 0&nbsp;€ Vergütung, auf dem KfW-Weg die volle. Die entgangene Vergütung zählt als Kosten der ISB, und zwar auch nach dem Ende des Darlehens: Wer erst ab 2031 zum ersten Mal einspeist, bekommt keine feste Vergütung mehr, nur den niedrigeren Marktwert. Bei Inbetriebnahme bis Ende 2026 zählt der Verzicht nur, solange das Darlehen läuft. Gebühren einer Stromcloud sind nicht eingerechnet.</li>
+        <li><b>Günstiger heißt: mindestens 500&nbsp;€.</b> Darunter gelten beide Wege als gleich teuer – geprüft in Euro und in heutiger Kaufkraft.</li>
+        <li><b>Nicht enthalten</b> sind Bereitstellungszinsen bei später Auszahlung (ISB 0,25&nbsp;% im Monat ab dem sechsten Monat, KfW 0,15&nbsp;%), die spätere Löschung der Grundschuld und Sicherheiten, die eine Bank für den KfW-Kredit verlangt.</li>
+      </ul>
+      <h3>Bedingung für Photovoltaik</h3>
+      <p><b>Pflicht ist der Verzicht auf die Einspeisevergütung.</b> Die Einspeisung auf null zu stellen, ist nur ein Weg, das zu erfüllen. Welche Wege die ISB zulässt, zeigt die Ausfüllhilfe unter Punkt&nbsp;5, mit einem fertigen Begleitschreiben.</p>
+      <p style="font-size:.92rem;color:var(--muted)">Quellen: ISB, Programm&nbsp;505 mit Konditionenübersicht (Zins gültig ab 25.08.2026) und Einkommensgrenzen 2026; Landeswohnraumförderungsgesetz §§&nbsp;13 bis 16, Wohngeldgesetz §§&nbsp;14 bis 16, Einkommensteuergesetz §&nbsp;9a; Verwaltungsvorschriften des Landes „Modernisierung selbst genutzter Wohnraum“ und „Tilgungszuschüsse“; Förderrichtlinie BEG EM vom 17.08.2026, Nummer 8.6, mit den Antworten des Bundes zur Kumulierung (Frage 1.35); Gerichts- und Notarkostengesetz, Anlagen 1 und 2; abgerufen 16.12.2026. Einspeisemenge: BNS-PV-Auswahlhilfe.</p>
+    </div>
+  </details>
+
+  <details class="info" id="info-isb-antrag">
+    <summary><span class="ttl">Ausfüllhilfe: Antrag ISB 505 Schritt für Schritt</span><span class="chev" aria-hidden="true">▾</span></summary>
+    <div class="body">
+      <p>Diese Hilfe folgt dem Formular „Förderantrag ISB-Darlehen Modernisierung“ (Stand 10.&nbsp;November&nbsp;2026, 18&nbsp;Seiten) Seite für Seite. Das Formular steht auf der <a href="https://isb.rlp.de/foerderung/505.html" target="_blank" rel="noopener" title="Öffnet in neuem Fenster">Programmseite der ISB</a>. Speichern Sie es zuerst auf Ihrem Gerät und füllen Sie es dann aus.</p>
+      <p class="knopfzeile"><button type="button" id="druckenHilfe" class="knopf">Nur diese Ausfüllhilfe drucken</button></p>
+
+      <h3>1. So läuft es ab</h3>
+      <ol class="num">
+        <li><b>Kostenvoranschlag holen.</b> Vom Fachbetrieb, aber noch keinen festen Auftrag erteilen.</li>
+        <li><b>Unterlagen sammeln.</b> Die Liste steht unter Punkt&nbsp;4.</li>
+        <li><b>Antrag bei der Stadtverwaltung Worms abgeben</b>, nicht bei der Bank: Rathaus, Marktplatz&nbsp;2, 67547&nbsp;Worms, Wohnungsbauförderung, Telefon 06241&nbsp;853-5301. Wohnen Sie woanders in Rheinland-Pfalz, ist Ihre Kreis- oder Stadtverwaltung zuständig.</li>
+        <li><b>Die Stadt prüft Ihr Einkommen</b> und gibt die Förderbestätigung. Dann geht der Antrag an die ISB.</li>
+        <li><b>Die ISB prüft, ob Sie die Rate tragen können</b>, und schickt Förderzusage und Darlehensvertrag.</li>
+        <li><b>Erst jetzt den Auftrag vergeben.</b> Ein bindender Vertrag vor Förderbestätigung und Förderzusage schließt die Förderung aus. Wer früher unterschreiben muss, braucht im Vertrag eine Bedingung, die ihn an die Förderzusage knüpft; die Musterformulierung steht bei der ISB im Bereich Downloads.</li>
+      </ol>
+      <p>Ausnahme bei einem dringenden Fall, etwa einem Heizungsschaden: Die Stadt kann eine Befreiung erteilen. Der Antrag muss dann innerhalb von zwei Monaten bei ihr sein.</p>
+
+      <h3>2. Ihre Zahlen für den Antrag</h3>
+      <p id="hilfe-zahlen-text">Diese Beträge ergeben sich aus Ihren Eingaben oben.</p>
+      <div class="tablewrap" id="hilfe-zahlen">
+        <table>
+          <caption>Aus Ihren Eingaben berechnet</caption>
+          <thead><tr><th scope="col">Feld im Formular</th><th class="num" scope="col">Photovoltaik</th><th class="num" scope="col">Wärmepumpe</th></tr></thead>
+          <tbody id="tbl-hilfe-zahlen"></tbody>
+        </table>
+      </div>
+      <p>Für beides zusammen genügt ein Antrag. Zählen Sie dann Kosten, Darlehen, Fremdmittel und Eigenkapital zusammen; der Höchstbetrag bleibt gleich.</p>
+
+      <h3>3. Das Formular Seite für Seite</h3>
+      <div class="tablewrap">
+        <table>
+          <caption>Seite 1 und 2: Wer stellt den Antrag?</caption>
+          <thead><tr><th scope="col">Feld</th><th scope="col">Das tragen Sie ein</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Kooperationspartner, GP-Nummer</th><td>frei lassen</td></tr>
+            <tr><th scope="row">Antragsteller 1 und 2</th><td>Name, Anschrift, Geburtsdatum und Geburtsort, Staatsangehörigkeit, Familienstand</td></tr>
+            <tr><th scope="row">Steueridentifikationsnummer</th><td>elf Ziffern, stehen auf dem Steuerbescheid und der Lohnsteuerbescheinigung</td></tr>
+            <tr><th scope="row">Beruf, Arbeitgeber, Erwerbsstatus</th><td>bei Rente: „Rentner“ ankreuzen, bei Pension „Pensionär“</td></tr>
+            <tr><th scope="row">Kinder</th><td>Geburtsdaten, dazu die Zahl der Kinder mit Kindergeld</td></tr>
+            <tr><th scope="row">Schwerbehinderung oder Pflegegrad</th><td>Name und Grad. Ab Grad&nbsp;50 oder Pflegegrad&nbsp;2 werden 4.500&nbsp;€ vom Einkommen abgezogen.</td></tr>
+            <tr><th scope="row">Frühere Förderung durch Land oder ISB</th><td>Ja oder Nein. Hat die ISB den Kauf des Hauses in den letzten 18&nbsp;Monaten gefördert, gibt es kein Darlehen.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <caption>Seite 3: Ihr Haus</caption>
+          <thead><tr><th scope="col">Feld</th><th scope="col">Das tragen Sie ein</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Grundbuch von, Blatt, Flurstück</th><td>aus dem Grundbuchauszug abschreiben</td></tr>
+            <tr><th scope="row">Baujahr, letzte energetische Sanierung</th><td>Jahreszahlen</td></tr>
+            <tr><th scope="row">Wohnräume und Wohnfläche</th><td>der selbst bewohnten Wohnung; eine zweite Wohnung getrennt angeben</td></tr>
+            <tr><th scope="row">Mit Maßnahmen bereits begonnen?</th><td><b>Nein.</b> Wer schon angefangen hat, bekommt keine Förderung.</td></tr>
+            <tr><th scope="row">Verträge bereits geschlossen?</th><td><b>Nein</b> – oder Ja mit Bedingung im Vertrag. Bei Ja ohne Bedingung sofort die ISB anrufen.</td></tr>
+            <tr><th scope="row">Elementarversicherung</th><td>Ja oder Nein, bei Ja den Nachweis beilegen</td></tr>
+            <tr><th scope="row">Heizung mit fossilen Brennstoffen geplant?</th><td><b>Nein.</b> Eine neue Heizung, die auch nur teilweise mit Gas oder Öl läuft, fördert die ISB nicht.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <caption>Seite 4: Das Darlehen</caption>
+          <thead><tr><th scope="col">Feld</th><th scope="col">Das tragen Sie ein</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Modernisierungskosten</th><td>Summe aus den Kostenvoranschlägen. Kosten einer Einliegerwohnung zählen nicht mit.</td></tr>
+            <tr><th scope="row">Mögliches ISB-Darlehen</th><td>auf volle Tausend Euro, nicht mehr als die Kosten</td></tr>
+            <tr><th scope="row">Tilgungszuschuss</th><td><b>Ja</b> ankreuzen – sonst gibt es keinen Nachlass</td></tr>
+            <tr><th scope="row">Maßnahme</th><td><b>„Einsparungen von Energie und Wasser“</b> – für Photovoltaik und für die Wärmepumpe. Ein eigenes Kreuz dafür gibt es nicht. Was genau geplant ist, tragen Sie in Anlage&nbsp;3 ein.</td></tr>
+            <tr><th scope="row">Effizienzhausstandard</th><td><b>„kein EH Standard“</b>, wenn Sie nur Photovoltaik oder Heizung erneuern</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <caption>Seite 5: Kosten und Finanzierung</caption>
+          <thead><tr><th scope="col">Feld</th><th scope="col">Das tragen Sie ein</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Linke Seite: Kosten</th><td>Kosten der Modernisierung</td></tr>
+            <tr><th scope="row">Rechte Seite: Finanzierung</th><td>ISB-Darlehen und Eigenkapital. Bei der Wärmepumpe kommt der Zuschuss KfW&nbsp;458 unter „Sonstige Fremdmittel“ dazu.</td></tr>
+            <tr><th scope="row">Summen</th><td><b>Beide Seiten müssen gleich hoch sein.</b></td></tr>
+            <tr><th scope="row">Darlehen für das Förderobjekt</th><td>alle Kredite, die schon auf dem Haus liegen, und das neue ISB-Darlehen. Steht eine Bank mit Vorrang im Grundbuch, muss sie eine Erklärung abgeben (Einmalvalutierungserklärung). Fragen Sie dort früh.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <caption>Seite 6 bis 11: Vermögen, Erklärungen, Unterschrift</caption>
+          <thead><tr><th scope="col">Feld</th><th scope="col">Das tragen Sie ein</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Seite 6: Vermögen und Verpflichtungen</th><td>Guthaben, laufende Kredite mit Monatsrate, Leasing, Unterhalt, Bürgschaften – jeweils mit Nachweis. Ohne Einträge „Nein, keine“ ankreuzen.</td></tr>
+            <tr><th scope="row">Seite 7: Wirtschaftlich Berechtigte</th><td>Pflicht für alle Antragsteller. Privatpersonen: Ziffer&nbsp;1 mit Name, Anschrift und Steueridentifikationsnummer; Ziffer&nbsp;2 bis&nbsp;4 frei lassen; bei Ziffer&nbsp;5 sich selbst eintragen; Ziffer&nbsp;6 und&nbsp;7 (wichtiges öffentliches Amt) Ja oder Nein; bei Ziffer&nbsp;9 alle, die über das Konto verfügen dürfen.</td></tr>
+            <tr><th scope="row">Seite 8 und 9</th><td>nur lesen</td></tr>
+            <tr><th scope="row">Seite 10</th><td>Ort, Datum, <b>Unterschrift beider Antragsteller</b>, Telefon und E-Mail</td></tr>
+            <tr><th scope="row">Seite 11</th><td>ankreuzen, welche Unterlagen beiliegen</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <caption>Seite 12 bis 18: Die Anlagen</caption>
+          <thead><tr><th scope="col">Anlage</th><th scope="col">Das tragen Sie ein</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Anlage&nbsp;1: Einkommen (Seite&nbsp;12)</th><td><b>Brutto und Netto der letzten zwölf Monate</b> für jede Person, Renten und andere Einnahmen in der eigenen Zeile. Werbungskosten nur, wenn sie über 1.230&nbsp;€ liegen. Dann die <b>drei Kreuze „Gezahlt werden“</b>: Steuern, Rentenversicherung, Kranken- und Pflegeversicherung. <b>Jedes Kreuz senkt das angerechnete Einkommen um 10&nbsp;%.</b> Wer privat versichert ist, trägt die Beiträge in die Zeile darunter ein. Beide unterschreiben.</td></tr>
+            <tr><th scope="row">Anlage&nbsp;2: Lastschrift (Seite&nbsp;13)</th><td>Kontodaten, Unterschrift. Mandatsreferenz und Partnernummer füllt die ISB aus.</td></tr>
+            <tr><th scope="row">Anlage&nbsp;3: Kostenaufstellung (Seite&nbsp;14)</th><td><b>Pflicht.</b> Jetzt nur die linke Hälfte: jede Maßnahme mit Datum und Betrag des Kostenvoranschlags. Photovoltaik und Speicher in <b>zwei getrennte Zeilen</b>. Unterschreiben. Die rechte Hälfte folgt nach dem Einbau.</td></tr>
+            <tr><th scope="row">Anlage&nbsp;4 (Seite&nbsp;15)</th><td>leer lassen; sie gilt nur für ein ganzes Effizienzhaus</td></tr>
+            <tr><th scope="row">Seite 16 bis 18</th><td>Datenschutz, behalten Sie für sich</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4. Das legen Sie bei</h3>
+      <ul class="haken">
+        <li>Einkommensnachweise; ab 55&nbsp;Jahren auch die letzte Renteninformation</li>
+        <li>Haushalts- oder Meldebescheinigung</li>
+        <li>Kontoumsätze der letzten drei Monate, nur Kopien</li>
+        <li>Nachweise zu Eigenkapital, Vermögen, Krediten und anderen Zahlungen</li>
+        <li>Grundbuchauszug, unbeglaubigt, mit allen Abteilungen</li>
+        <li>Lageplan mit eingezeichneten Gebäuden (geoportal.rlp.de oder Katasteramt)</li>
+        <li>Kostenvoranschläge der Fachbetriebe und Anlage&nbsp;3</li>
+        <li>Anlage&nbsp;1 und Anlage&nbsp;2, unterschrieben</li>
+        <li>Wenn vorhanden oder nötig: Schwerbehindertenausweis oder Nachweis des Pflegegrades, Attest über eine Schwangerschaft, Beitragsnachweise der privaten Versicherung, Nachweis der Elementarversicherung, Energieausweis, Kaufvertrag bei Kauf in den letzten fünf Jahren, Angebot einer mitfinanzierenden Bank</li>
+        <li>Bei Photovoltaik: das Begleitschreiben aus Punkt&nbsp;5</li>
+        <li>Bei Wärmepumpen mit Grundwasser: wasserrechtliche Genehmigung</li>
+      </ul>
+
+      <h3>5. Photovoltaik: das müssen Sie wissen</h3>
+      <p><b>Pflicht ist der Verzicht auf die Einspeisevergütung.</b> Die Einspeisung auf null zu stellen, ist nur ein Weg, das zu erfüllen. Es kommt darauf an, was mit dem Überschuss geschieht:</p>
+      <div class="tablewrap"><table>
+        <caption>Was geschieht mit dem Strom, den Sie nicht selbst verbrauchen?</caption>
+        <thead><tr><th scope="col">Ihr Weg</th><th scope="col">Was sagt die ISB?</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nichts einspeisen (Anlage auf 0&nbsp;kW eingestellt)</th><td><b>Erlaubt.</b> Der sicherste Weg.</td></tr>
+          <tr><th scope="row">Tarif „Stromcloud“: Anbieter nimmt den Strom und liefert ihn später zurück, ohne Vergütung</th><td><b>Erlaubt.</b> Wegen hoher Grundgebühren lohnt er sich laut Verbraucherzentrale oft nicht.</td></tr>
+          <tr><th scope="row">Einspeisen und dem Netzbetreiber schenken („unentgeltliche Abnahme“)</th><td><b>Nicht geregelt.</b> Vorher schriftlich bestätigen lassen. Dafür spricht: Das Gesetz zählt das nicht als Förderung.</td></tr>
+          <tr><th scope="row">Einspeisen mit Vergütung</th><td><b>Nicht erlaubt.</b></td></tr>
+        </tbody>
+      </table></div>
+      <ul class="tick">
+        <li><b>Nachweis bei 0&nbsp;kW.</b> Ein Formular gibt es nicht. Lassen Sie in Kostenvoranschlag und Rechnung schreiben: „Die Anlage wird so eingestellt, dass kein Strom ins öffentliche Netz fließt (Einspeisung 0&nbsp;kW).“</li>
+        <li><b>Speicher mit beantragen.</b> Die ISB nennt ihn nicht, schließt ihn aber auch nicht aus. Er passt zum Zweck, denn erst mit Speicher verbrauchen Sie viel Strom selbst. Weisen Sie ihn im Kostenvoranschlag getrennt aus. <span id="hilfe-speicher"></span></li>
+        <li><b>Dauer.</b> Der Förderzeitraum ist die Laufzeit des Darlehens. Ist es ganz zurückgezahlt, endet er. Geschieht das in den ersten zehn Jahren, müssen Sie den Tilgungszuschuss anteilig erstatten, danach nicht mehr. Maßgeblich ist Ihre Förderzusage.</li>
+      </ul>
+      <p>Legen Sie dem Antrag dieses Schreiben bei. Dann haben Sie die Antwort schriftlich, bevor Sie einen Auftrag erteilen:</p>
+      <blockquote class="brief">
+        <p>Betreff: Antrag ISB-Darlehen Modernisierung (505), Photovoltaik ohne Einspeisevergütung</p>
+        <p>Sehr geehrte Damen und Herren,</p>
+        <p>ich beantrage das Darlehen für eine Photovoltaikanlage mit Batteriespeicher. Der Strom ist für meinen eigenen Bedarf. Auf eine Einspeisevergütung verzichte ich, solange das Darlehen läuft.</p>
+        <p>Bitte bestätigen Sie mir schriftlich:</p>
+        <p>1. Darf ich Überschuss ohne Vergütung an den Netzbetreiber abgeben (unentgeltliche Abnahme nach §&nbsp;21 Absatz&nbsp;1 Satz&nbsp;1 Nummer&nbsp;2 des Erneuerbare-Energien-Gesetzes)?<br>2. Falls nicht: Genügt als Nachweis die Angabe „Einspeisung 0&nbsp;kW“ in Kostenvoranschlag und Rechnung?<br>3. Ist der Batteriespeicher im Darlehen enthalten?</p>
+        <p>Mit freundlichen Grüßen</p>
+      </blockquote>
+      <p>Auskunft gibt auch die ISB, Beratung Wohnraumförderung: Telefon 06131&nbsp;6172-1991, wohnraum@isb.rlp.de.</p>
+
+      <h3>6. Wärmepumpe: Zuschuss und Kredit der KfW</h3>
+      <p>Den Zuschuss&nbsp;458 beantragen Sie gesondert bei der KfW. Die KfW erklärt Antrag, Unterlagen und Ablauf selbst und hält ihre Seiten aktuell:</p>
+      <ul class="tick">
+        <li><a href="https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/" target="_blank" rel="noopener" title="Öffnet die Seite der KfW in neuem Fenster"><b>KfW&nbsp;458</b> – Zuschuss für die Heizung</a></li>
+        <li><a href="https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Einzelma%C3%9Fnahmen-Erg%C3%A4nzungskredit-Wohngeb%C3%A4ude-(358-359)/" target="_blank" rel="noopener" title="Öffnet die Seite der KfW in neuem Fenster"><b>KfW&nbsp;358 und 359</b> – Ergänzungskredit für den Rest</a></li>
+      </ul>
+      <p>Nehmen Sie für die Wärmepumpe das Landesdarlehen statt des Kredits&nbsp;358, beachten Sie zwei Dinge: Der Vertrag mit dem Fachbetrieb muss von <b>beiden Zusagen</b> abhängen, von der KfW und von der ISB. Und die KfW muss wissen, dass der Nachlass des Landes dazukommt.</p>
+
+      <h3>7. Die häufigsten Stolpersteine</h3>
+      <ul class="tick">
+        <li>Auftrag vor der Zusage unterschrieben – die Förderung ist verloren.</li>
+        <li>Kreuz beim Tilgungszuschuss vergessen.</li>
+        <li>Die drei Kreuze in Anlage&nbsp;1 vergessen – das Einkommen wird zu hoch angerechnet.</li>
+        <li>Kosten und Finanzierung auf Seite&nbsp;5 sind nicht gleich hoch.</li>
+        <li>Anlage&nbsp;3 fehlt oder eine Unterschrift fehlt. Nur ein vollständiger Antrag sichert den aktuellen Zinssatz.</li>
+      </ul>
+      <p style="font-size:.92rem;color:var(--muted)">Quellen: ISB, „Antrag ISB-Darlehen Modernisierung“, Stand 10.11.2026, und Programmseite&nbsp;505; Verwaltungsvorschrift „Modernisierung selbst genutzter Wohnraum“, Nummern 2, 4, 5, 7 und 8, und „Tilgungszuschüsse Wohnraumförderung“, Nummer&nbsp;4.5; Landeswohnraumförderungsgesetz §&nbsp;20 Absatz&nbsp;5; Erneuerbare-Energien-Gesetz §&nbsp;21 und §&nbsp;80a; Stadt Worms, Dienstleistung „Wohnungsbauförderung“; KfW-Merkblätter&nbsp;458 und&nbsp;270; Verbraucherzentrale NRW, „Photovoltaik: Was bei der Planung einer Solaranlage wichtig ist“; abgerufen 16.12.2026. Die Punkte zu Nachweis und Speicher sind unsere Einschätzung, keine Zusage. Stadt und ISB können weitere Unterlagen verlangen.</p>
     </div>
   </details>
 
@@ -1205,6 +1608,7 @@ header.site .wrap{position:relative}
         <li>Jedes Darlehen wird monatsgenau als Annuitätendarlehen mit tilgungsfreien Anlaufjahren gerechnet; aus dem effektiven Jahreszins folgt der Monatszins über die zwölfte Wurzel.</li>
         <li>Der <b>Vorteil gegenüber Barzahlung</b> ist die Differenz zwischen der Kreditsumme und dem mit Ihrer Inflationsrate abgezinsten Barwert aller Raten.</li>
         <li>Der <b>Vorteil gegenüber einem Konsumentenkredit</b> ist die Differenz der Zinssummen bei gleicher Kreditsumme, gleicher Laufzeit und gleicher Tilgungsstruktur.</li>
+        <li>Der <b>Vergleich mit dem Landesdarlehen ISB&nbsp;505</b> zählt für beide Wege alles zusammen: Kosten, Zuschüsse, Zinsen bis zur letzten Rate, Bearbeitungsentgelt, Notar, Grundbuch und bei Photovoltaik die entgangene Einspeisevergütung.</li>
         <li>Der <b>Zeitpunktvergleich</b> rechnet dieselben Eingaben für jedes Halbjahr und zeigt, um wie viel der Eigenanteil gegenüber dem günstigsten Zeitpunkt steigt.</li>
       </ol>
     </div>
@@ -1217,7 +1621,7 @@ header.site .wrap{position:relative}
 
 <footer>
   <p><b>Förderrechner Wärmepumpe und Photovoltaik</b> · BürgerNetzwerkSolar Worms</p>
-  <p>KfW&nbsp;458 (Heizungszuschuss) · KfW&nbsp;358/359 (Ergänzungskredit) · KfW&nbsp;270 (Photovoltaik) · GModG&nbsp;2026 · EEG-Novelle&nbsp;2027 · Alle Angaben ohne Gewähr</p>
+  <p>KfW&nbsp;458 (Heizungszuschuss) · KfW&nbsp;358/359 (Ergänzungskredit) · KfW&nbsp;270 (Photovoltaik) · ISB&nbsp;505 (Landesdarlehen) · GModG&nbsp;2026 · EEG-Novelle&nbsp;2027 · Alle Angaben ohne Gewähr</p>
   <p><b>So geht es weiter:</b> Persönliche Beratung – kostenlos, ehrenamtlich und unabhängig: im Rathaus, zu Hause oder beim Infoabend in der VHS. <a href="https://bns-worms.github.io/beratung" title="Beratung im Rathaus, Begleitung zu Hause, Infoabend in der VHS">Beratung &amp; Termine</a>. Passende Unterlagen (PDF, neues Fenster): <a href="https://bns-worms.github.io/dokumente/tipp-waermepumpen-foerderung-vertragsgestaltung.pdf" target="_blank" rel="noopener" title="PDF öffnen (neues Fenster)">Heizungsförderung: Vertrag vor der Förderzusage</a>, <a href="https://bns-worms.github.io/dokumente/tipp-waermepumpe-kurz-checkliste.pdf" target="_blank" rel="noopener" title="PDF öffnen (neues Fenster)">Wärmepumpe: Kurz-Checkliste</a>, <a href="https://bns-worms.github.io/dokumente/tipp-faktenpapier-eeg.pdf" target="_blank" rel="noopener" title="PDF öffnen (neues Fenster)">Faktenpapier: Was gilt heute – was ändert sich ab 2027?</a> – <a href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">alle Dokumente</a>.</p>
   <p><b>Die sechs Rechner des Netzwerks:</b> <b>Dieser hier</b> beantwortet, was Förderung und Finanzierung aus einer Investition machen – und was es an Förderung kostet, mit dem Tausch einer noch laufenden Heizung zu warten. Wer ohnehin tauschen muss und wissen will, ob die Wärmepumpe gegenüber einer <b>neuen</b> Gas- oder Ölheizung günstiger ist, nimmt den <a href="https://bns-worms.github.io/rechner/waermepumpe" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><b>BNS-Wirtschaftlichkeitsrechner Wärmepumpe</b></a> (Vollkostenvergleich über 20 und 30 Jahre). Ob ein PV-Angebot preislich in Ordnung ist, prüft der <a href="https://bns-worms.github.io/rechner/pv-preisrechner" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><b>BNS-PV-Preisrechner</b></a>. Ob sich ein Tarif mit stündlich wechselndem Preis lohnt, rechnet der <a href="https://bns-worms.github.io/rechner/tarifvergleich" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><b>BNS-Tarif-Vergleichsrechner</b></a>. Welche Anlagengröße zum eigenen Verbrauch passt, zeigt die <a href="https://bns-worms.github.io/rechner/pv-auswahlhilfe" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><b>BNS-PV-Auswahlhilfe</b></a>. Ob sich das Elektroauto als Stromspeicher für Haus oder Netz lohnt, rechnet der <a href="https://bns-worms.github.io/rechner/rechner-bidirektionales-laden" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><b>BNS-Rechner Bidirektionales Laden</b></a>. Alle sechs finden Sie beim BürgerNetzwerkSolar Worms: <a href="https://bns.worms.de" target="_blank" rel="noopener" title="Webseite des Bürgernetzwerks öffnen">bns.worms.de</a>.</p>
 
@@ -1552,6 +1956,15 @@ const DEFAULTS = {
   /* Förderung */
   zve: 45000, kinder: false, selbst: true, heizung: "oel", periode: 1,
   herkunft: "eu",   // "eu" = Wertschöpfung überwiegend in der EU, sonst "welt"
+
+  /* Landesdarlehen ISB 505 (Abschnitt 5a). Brutto und Einspeisung sind
+     Richtwerte aus bruttoAusZve() und einspeisungRichtwert(); der Rechner
+     führt sie mit, bis der Nutzer eigene Werte einträgt. */
+  isbErwachsene: 2, isbKinder: 0,   // Personen im Haushalt
+  isbBrutto1: 58000, isbArt1: "arbeit", isbSteuer1: true, isbKv1: true, isbRv1: true,
+  isbBrutto2: 0, isbArt2: "arbeit", isbSteuer2: true, isbKv2: true, isbRv2: true,
+  isbFrei: 0,                       // Personen mit GdB ab 50 oder ab Pflegegrad 2
+  einspeisungNetz: 5500,            // kWh im ersten Jahr (10 kWp, 10 kWh, 8 kW)
 
   /* Finanzierung */
   eigenmittel: 0,
@@ -1988,6 +2401,331 @@ function darlehen(betrag, zinsProzent, jahre, tilgungsfreiJahre, endfaellig) {
 }
 
 /* =====================================================================
+   5a. Landesdarlehen ISB 505 (Rheinland-Pfalz) gegen KfW 358 und KfW 270
+
+   Programm 505 „Modernisierung selbst genutzter Wohnraum“ der Investitions-
+   und Strukturbank Rheinland-Pfalz (ISB). Grundlagen, alle im Wortlaut
+   gelesen am 16.12.2026:
+     Programmseite isb.rlp.de/foerderung/505.html; Antragsformular, Stand
+     10.11.2026; Verwaltungsvorschriften „Modernisierung selbst genutzter
+     Wohnraum“ und „Tilgungszuschüsse“; Einkommensübersicht 2026 der ISB;
+     Förderrichtlinie BEG EM (BAnz AT 27.08.2026 B1) Nummer 8.6 und die
+     Antworten des Bundes zur Förderung, Frage 1.35 (Kumulierungsgrenze);
+     Gerichts- und Notarkostengesetz (GNotKG), Anlagen 1 und 2;
+     Landeswohnraumförderungsgesetz (LWoFG) §§ 13 bis 16, Wohngeldgesetz
+     (WoGG) §§ 14 bis 16, Einkommensteuergesetz § 9a.
+
+   Regeln, die das Ergebnis bestimmen:
+   · Stufe 1: Tilgungszuschuss 15 %, Einkommen bis 10 % über der Grenze des
+     § 13 Abs. 2 LWoFG – für Wärmepumpe und Photovoltaik. Stufe 2: 5 %, bis
+     60 % darüber – hier nur für Photovoltaik; die Wärmepumpe läuft dann
+     über KfW 358 (Vorgabe des Auftraggebers, 16.12.2026). Er wird zu Beginn der Rückzahlung vom Darlehen
+     abgezogen. Endet die Selbstnutzung oder das Darlehen vor Ablauf von
+     zehn Jahren, ist er anteilig zurückzuzahlen – deshalb läuft das
+     ISB-Darlehen hier mindestens zehn Jahre.
+   · Einkommen je Person: Brutto minus Werbungskosten (Arbeitslohn und
+     Beamtenbezüge 1.230 €, Rente und Pension 102 €), davon je 10 % ab für
+     jedes erfüllte Kriterium: zahlt Steuern, zahlt Kranken- und
+     Pflegeversicherung, zahlt Rentenversicherung (§ 16 WoGG; die drei
+     Kreuze „Gezahlt werden“ in Anlage 1 des Antrags). Laufende eigene
+     Beiträge zu privaten Versicherungen mit demselben Zweck zählen wie
+     Pflichtbeiträge. Vom Haushaltseinkommen gehen 4.500 € je Person mit
+     Grad der Behinderung ab 50 oder ab Pflegegrad 2 ab (§ 15 LWoFG).
+   · Wer für dieselben Kosten den KfW-Zuschuss 458 und das ISB-Darlehen
+     nutzt, bekommt aus Zuschuss und Tilgungszuschuss zusammen höchstens
+     60 % der geförderten Kosten; gekürzt wird der KfW-Zuschuss. Der
+     Tilgungszuschuss zählt dabei anteilig, soweit er auf Kosten bis zum
+     Förderdeckel entfällt (Rechenbeispiele des Bundes).
+   · Photovoltaik ist nur förderfähig, wenn der Strom ausschließlich den
+     Eigenbedarf deckt und keine Einspeisevergütung gezahlt wird. Dem
+     ISB-Weg wird deshalb die entgangene Vergütung angerechnet, solange
+     das Darlehen läuft (Förderzeitraum = Darlehenslaufzeit), höchstens
+     20 Jahre.
+   · Persönlicher Aufwand wird nicht beziffert (Vorgabe des Auftraggebers,
+     16.12.2026). Gerechnet wird nur, was Geld kostet.
+   · Beide Wege laufen gleich lang. Regulär tilgt das ISB-Darlehen nur
+     1,55 % im Jahr; die kürzere Laufzeit entsteht durch Sondertilgung
+     (bis 10 % der Darlehenssumme im Jahr erlaubt).
+   · Nach dem Ende der Zinsbindung gilt der heutige Zins ohne staatliche
+     Verbilligung: KfW 358 → Satz des Programms 359, ISB → 1 Prozentpunkt
+     mehr (so hoch ist die Verbilligung des Landes), KfW 270 → unverändert.
+   ===================================================================== */
+const ISB_STAND = "16. Dezember 2026";
+const ISB505 = {
+  soll: 3.70,               // % Sollzins, 20 Jahre fest (gültig ab 25.08.2026)
+  bindung: 20,              // Jahre Zinsbindung
+  verbilligung: 1,          // Prozentpunkte, nur während der ersten Zinsbindung
+  tilgung: 1.55,            // % Anfangstilgung im Jahr
+  sondertilgung: 10,        // % der Darlehenssumme je Kalenderjahr
+  entgeltSatz: 1,           // % Bearbeitungsentgelt …
+  entgeltMin: 250,          // … mindestens 250 €
+  hoechst: 100000,          // € bis vier Personen
+  jeWeiterePerson: 5000,    // € je weitere Person
+  grundschuldAb: 16000,     // € – darunter genügt eine notarielle Urkunde
+  mindestJahre: 10,         // Bindung des Tilgungszuschusses
+  kumulierung: 60,          // % Höchstgrenze zusammen mit dem KfW-Zuschuss 458
+  satz: [0, 15, 5],         // % Tilgungszuschuss: keine Stufe, Stufe 1, Stufe 2
+  freibetrag: 4500,         // € je Person mit Schwerbehinderung oder Pflegegrad
+  schwelle: 500             // € – darunter gelten beide Wege als gleich teuer
+};
+
+/* Anrechenbares Jahreseinkommen des Haushalts, höchstens [Stufe 1, Stufe 2]
+   (Übersicht der ISB, gültig ab 01.01.2026, Spalten „Einkommensgrenze“ bis
+   10 % und bis 60 % über § 13 LWoFG), je Personenzahl und darin enthaltener
+   Kinderzahl. */
+const ISB_GRENZEN = {
+  1: [[22000, 32000]],
+  2: [[31570, 45920], [33000, 48000]],
+  3: [[38940, 56640], [40370, 58720], [41800, 60800]],
+  4: [[46200, 67200], [47740, 69440], [49170, 71520], [50600, 73600]],
+  5: [[53570, 77920], [55000, 80000], [56540, 82240], [57970, 84320], [59400, 86400]],
+  6: [[60940, 88640], [62370, 90720], [63800, 92800], [65340, 95040], [66770, 97120], [68200, 99200]],
+  7: [[68200, 99200], [69740, 101440], [71170, 103520], [72600, 105600], [74140, 107840], [75570, 109920], [77000, 112000]]
+};
+
+/* Einkommensarten: Werbungskosten-Pauschbetrag (§ 9a EStG) und die drei
+   Kriterien als Vorschlag [Steuern, Kranken-/Pflegevers., Rentenvers.]. */
+const ISB_ARTEN = {
+  arbeit: { label: "Arbeitslohn", pauschale: 1230, zahlt: [true, true, true] },
+  beamte: { label: "Beamtenbezüge", pauschale: 1230, zahlt: [true, true, false] },
+  rente: { label: "Rente, Pension", pauschale: 102, zahlt: [false, true, false] }
+};
+
+/* Einkommen einer Person: p = { brutto, art, zahlt: [Steuer, KV, RV] } */
+function isbPerson(p) {
+  const kriterien = p.zahlt.filter(Boolean).length;
+  const pauschale = ISB_ARTEN[p.art].pauschale;
+  const vorher = Math.max(0, (p.brutto || 0) - pauschale);
+  return { brutto: p.brutto || 0, pauschale, kriterien, abzug: kriterien * 10, angerechnet: vorher * (10 - kriterien) / 10 };
+}
+
+/* Höchstes Brutto einer Person, wenn vom Haushalt noch „frei“ Euro
+   anrechenbares Einkommen übrig sind (ungerundet) */
+function isbHoechstBrutto(frei, art, kriterien) {
+  return Math.max(0, frei) * 10 / (10 - kriterien) + ISB_ARTEN[art].pauschale;
+}
+
+function isbEinkommen(e) {
+  const erw = Math.max(1, Math.round(e.isbErwachsene || 1));
+  const personen = Math.min(7, erw + Math.max(0, Math.round(e.isbKinder || 0)));
+  const kinder = Math.min(Math.max(0, Math.round(e.isbKinder || 0)), personen - 1);
+  const [grenze1, grenze2] = ISB_GRENZEN[personen][kinder];
+  const einkommen = [isbPerson({ brutto: e.isbBrutto1, art: e.isbArt1, zahlt: [e.isbSteuer1, e.isbKv1, e.isbRv1] })];
+  if (erw > 1) einkommen.push(isbPerson({ brutto: e.isbBrutto2, art: e.isbArt2, zahlt: [e.isbSteuer2, e.isbKv2, e.isbRv2] }));
+  const freibetrag = Math.min(personen, Math.max(0, Math.round(e.isbFrei || 0))) * ISB505.freibetrag;
+  const angerechnet = Math.max(0, Math.round(einkommen.reduce((s, p) => s + p.angerechnet, 0) - freibetrag));
+  const stufe = angerechnet <= grenze1 ? 1 : angerechnet <= grenze2 ? 2 : 0;
+  return {
+    personen, kinder, grenze1, grenze2, einkommen, freibetrag, angerechnet, stufe, satz: ISB505.satz[stufe],
+    brutto: einkommen.reduce((s, p) => s + p.brutto, 0)
+  };
+}
+
+/* Richtwert für das Jahresbrutto aus dem zu versteuernden Einkommen:
+   Arbeitnehmer-Pauschbetrag plus rund 20 % abziehbare Sozialbeiträge.
+   Nur ein Vorschlag für das Eingabefeld. */
+function bruttoAusZve(zve) { return Math.round((zve + 1300) / 0.8 / 1000) * 1000; }
+function zveAusBrutto(brutto) { return Math.max(0, Math.round(brutto * 0.8 - 1300)); }
+
+/* Gebühr nach Tabelle B des GNotKG (Anlage 2, Stand BGBl. 2025 I Nr. 109) */
+const GNOTKG_B = [[500, 15], [1000, 19], [1500, 23], [2000, 27], [3000, 33], [4000, 39], [5000, 45], [6000, 51],
+  [7000, 57], [8000, 63], [9000, 69], [10000, 75], [13000, 83], [16000, 91], [19000, 99], [22000, 107], [25000, 115],
+  [30000, 125], [35000, 135], [40000, 145], [45000, 155], [50000, 165], [65000, 192], [80000, 219], [95000, 246],
+  [110000, 273], [125000, 300], [140000, 327]];
+
+/* Notar und Grundbuch für das ISB-Darlehen. Ab 16.000 €: Grundschuld mit
+   Beurkundung (KV 21200, 1,0 Gebühr, mindestens 60 €), elektronischem
+   Vollzug (KV 22114, 0,2 Gebühr), Auslagen und 19 % Umsatzsteuer, dazu die
+   Eintragung im Grundbuch (KV 14121, 1,0 Gebühr ohne Umsatzsteuer).
+   Darunter: nur die notarielle Urkunde über die Unterwerfung unter die
+   sofortige Zwangsvollstreckung. Auslagen: Pauschale nach KV 32005 (20 %,
+   höchstens 20 €) plus rund 5 € für Kopien. */
+function grundschuldKosten(darlehensbetrag) {
+  if (!(darlehensbetrag > 0)) return { grundschuld: false, notar: 0, grundbuch: 0, summe: 0 };
+  const gebuehr = (GNOTKG_B.find(z => darlehensbetrag <= z[0]) || GNOTKG_B[GNOTKG_B.length - 1])[1];
+  const grundschuld = darlehensbetrag >= ISB505.grundschuldAb;
+  const beurkundung = Math.max(60, gebuehr);
+  const vollzug = grundschuld ? Math.max(15, 0.2 * gebuehr) : 0;
+  const auslagen = Math.min(20, 0.2 * (beurkundung + vollzug)) + 5;
+  const notar = Math.round((beurkundung + vollzug + auslagen) * 1.19);
+  const grundbuch = grundschuld ? gebuehr : 0;
+  return { grundschuld, notar, grundbuch, summe: notar + grundbuch };
+}
+
+/* Zahlungsplan Monat für Monat mit Zinswechsel nach der Zinsbindung: erst
+   tilgungsfreie Monate, dann gleichbleibende Rate; mit dem neuen Zins wird
+   die Rate für die Restlaufzeit neu berechnet. */
+function zahlungsplan(betrag, zinsMonat, bindungJahre, zinsMonatDanach, laufzeitJahre, tilgungsfreiJahre, endfaellig) {
+  const n = Math.round(laufzeitJahre * 12), bindung = Math.round(bindungJahre * 12);
+  const frei = Math.min(Math.round(tilgungsfreiJahre * 12), n);
+  const zahlungen = [];
+  let rest = Math.max(0, betrag), zinsen = 0, rate = 0, gerechnetFuer = -1;
+  for (let m = 1; m <= n; m++) {
+    const i = m <= bindung ? zinsMonat : zinsMonatDanach;
+    const zins = rest * i;
+    let zahlung;
+    if (endfaellig) zahlung = m === n ? rest + zins : zins;
+    else if (m <= frei) zahlung = zins;
+    else {
+      if (gerechnetFuer !== i) {
+        const offen = n - m + 1;
+        rate = i > 0 ? rest * i / (1 - Math.pow(1 + i, -offen)) : rest / offen;
+        gerechnetFuer = i;
+      }
+      zahlung = rate;
+    }
+    zinsen += zins;
+    rest -= zahlung - zins;
+    zahlungen.push(zahlung);
+  }
+  return {
+    zinsen, rest, rate: zahlungen.length ? zahlungen[Math.min(frei, n - 1)] : 0,
+    barwert: diskont => zahlungen.reduce((s, z, k) => s + z / Math.pow(1 + diskont / 100, (k + 1) / 12), 0)
+  };
+}
+
+/* Strom, der im ersten Jahr ins Netz geht (kWh). Näherung an die 377
+   Sunny-Design-Läufe der BNS-PV-Auswahlhilfe (Süd- und Ost-West-Dächer,
+   2.500 bis 6.000 kWh Haushaltsstrom, mit und ohne Wärmepumpe, 0 bis
+   21 kWh Speicher): Streuung der Einspeisung rund 4 %. Auf 100 kWh
+   gerundet – ein Vorschlag für das Eingabefeld. */
+function einspeisungRichtwert(e) {
+  const ertrag = e.pvKwp * e.ertragProKwp;
+  if (!(ertrag > 0)) return 0;
+  const wp = e.wpKw > 0 ? e.wpKw * e.vollbenutzung / e.jaz : 0;
+  const verbrauch = e.haushaltsstrom + wp;
+  const x = ertrag / verbrauch, b = e.spKwh / (verbrauch / 1000), w = wp / verbrauch;
+  const ohne = 0.4802 * (1 - Math.exp(-1.746 * x)) * (1 - 0.3782 * w);
+  const speicher = (1 - ohne) * 0.8743 * (1 - Math.exp(-1.474 * b)) * (1 - Math.exp(-0.7356 * x)) * (1 - 0.7118 * w);
+  return Math.round(Math.max(0, ertrag - (ohne + speicher) * verbrauch) / 100) * 100;
+}
+
+const monatszinsEffektiv = p => Math.pow(1 + p / 100, 1 / 12) - 1;
+const monatszinsNominal = p => p / 1200;
+
+/* ISB-Darlehen über einen Betrag: auf volle Tausend Euro abgerundet, der
+   Rest kommt aus eigenem Geld. */
+function isbDarlehen(betrag, satz, hoechst, jahre) {
+  const summe = Math.floor(Math.min(Math.max(0, betrag), hoechst) / 1000) * 1000;
+  const tilgungszuschuss = summe * satz / 100;
+  const entgelt = summe > 0 ? Math.max(ISB505.entgeltMin, summe * ISB505.entgeltSatz / 100) : 0;
+  const sicherheit = grundschuldKosten(summe);
+  const schuld = summe - tilgungszuschuss;
+  const plan = zahlungsplan(schuld, monatszinsNominal(ISB505.soll), ISB505.bindung,
+    monatszinsNominal(ISB505.soll + ISB505.verbilligung), jahre, 0, false);
+  return {
+    darlehen: summe, rest: betrag - summe, tilgungszuschuss, entgelt, sicherheit, jahre, plan,
+    zinsen: plan.zinsen, rate: plan.rate, nebenkosten: entgelt + sicherheit.summe,
+    /* Pflichtrate ohne Sondertilgung: Zins plus 1,55 % Tilgung */
+    pflichtrate: schuld * (ISB505.soll + ISB505.tilgung) / 1200
+  };
+}
+
+/* Unterschied beider Wege: negativ = ISB günstiger. Ein Vorteil zählt nur,
+   wenn er in der Summe UND in heutiger Kaufkraft die Schwelle erreicht. */
+function urteil(kfw, isb) {
+  const diff = isb.summe - kfw.summe, diffReal = isb.real - kfw.real, s = ISB505.schwelle;
+  const guenstiger = diff >= s && diffReal >= s ? "kfw" : diff <= -s && diffReal <= -s ? "isb" : "gleich";
+  return { kfw, isb, diff, diffReal, guenstiger };
+}
+
+function berechneISB(e, f, fin) {
+  const einkommen = isbEinkommen(e);
+  const hoechst = ISB505.hoechst + Math.max(0, einkommen.personen - 4) * ISB505.jeWeiterePerson;
+  const satz = e.selbst ? einkommen.satz : 0;
+  const erg = { einkommen, hoechst, satz, moeglich: satz > 0, wp: null, pv: null };
+  if (!erg.moeglich) return erg;
+
+  /* --- Wärmepumpe: Zuschuss 458 + Kredit 358/359 gegen Zuschuss 458
+         (höchstens 60 % zusammen) + ISB 505, nur in Stufe 1 -------------- */
+  if (einkommen.stufe === 1 && f.heizungsmassnahme && fin.kredit358 > 0) {
+    const v = fin.v358, jahre = Math.max(ISB505.mindestJahre, v.lz), em = fin.emAuf358;
+    const planKfw = zahlungsplan(fin.kredit358, monatszinsEffektiv(fin.zins358), v.zb,
+      monatszinsEffektiv(v.eff359), v.lz, v.tf, v.endfaellig);
+    const kfw = {
+      zuschuss: f.zuschuss, darlehen: fin.kredit358, tilgungszuschuss: 0, zinsen: planKfw.zinsen,
+      rate: planKfw.rate, jahre: v.lz, tilgungsfrei: v.endfaellig ? 0 : v.tf, entgelt: 0, sicherung: 0, rest: 0,
+      summe: e.kostenWP - f.zuschuss + planKfw.zinsen,
+      real: em + planKfw.barwert(e.inflation)
+    };
+    /* Zuschuss, Darlehen und Tilgungszuschuss hängen voneinander ab:
+       einige Durchläufe genügen, bis sich nichts mehr ändert. */
+    let zuschuss = f.zuschuss, d;
+    for (let k = 0; k < 25; k++) {
+      d = isbDarlehen(e.kostenWP - zuschuss - em, satz, hoechst, jahre);
+      const anteil = d.tilgungszuschuss * f.foerderfaehig / e.kostenWP;
+      const neu = Math.max(0, Math.min(f.zuschuss, Math.round(f.foerderfaehig * ISB505.kumulierung / 100 - anteil)));
+      if (neu === zuschuss) break;
+      zuschuss = neu;
+    }
+    const isb = {
+      zuschuss, darlehen: d.darlehen, tilgungszuschuss: d.tilgungszuschuss, zinsen: d.zinsen, rate: d.rate, jahre,
+      entgelt: d.entgelt, sicherung: d.sicherheit.summe, grundschuld: d.sicherheit.grundschuld, rest: d.rest,
+      pflichtrate: d.pflichtrate,
+      summe: e.kostenWP - zuschuss - d.tilgungszuschuss + d.zinsen + d.nebenkosten,
+      real: em + d.rest + d.nebenkosten + d.plan.barwert(e.inflation)
+    };
+    erg.wp = Object.assign(urteil(kfw, isb), { kuerzung: f.zuschuss - zuschuss });
+  }
+
+  /* --- Photovoltaik und Speicher: KfW 270 mit Einspeisevergütung gegen
+         ISB 505 ohne ------------------------------------------------------ */
+  if (e.pvKwp > 0 && fin.kredit270 > 0) {
+    const v = fin.v270, jahre = Math.max(ISB505.mindestJahre, v.lz), em = fin.emAuf270, p = f.periode;
+    const planKfw = zahlungsplan(fin.kredit270, monatszinsEffektiv(v.eff), v.zb, monatszinsEffektiv(v.eff), v.lz, v.tf, false);
+    const kfw = {
+      zuschuss: 0, darlehen: fin.kredit270, tilgungszuschuss: 0, zinsen: planKfw.zinsen, rate: planKfw.rate,
+      jahre: v.lz, tilgungsfrei: v.tf, entgelt: 0, sicherung: 0, rest: 0, verguetung: 0,
+      summe: fin.kostenPV + planKfw.zinsen,
+      real: em + planKfw.barwert(e.inflation)
+    };
+    const ertrag = e.pvKwp * e.ertragProKwp;
+    const einspeisung = Math.min(Math.max(0, e.einspeisungNetz), ertrag);
+    const plan = einspeisePlan(p, e, { ertrag, einspeisung, abregelung: 0 });
+    /* Was der Verzicht kostet: Erlös auf dem KfW-Weg minus Erlös auf dem
+       ISB-Weg. Solange das Darlehen läuft, gibt es auf dem ISB-Weg nichts.
+       Danach darf eingespeist werden. Bei Inbetriebnahme bis 2026 läuft die
+       restliche feste Vergütung dann weiter. Ab 2027 zählt die erste
+       Einspeisung; sie liegt hier immer nach 2030, also bleibt nur der
+       Jahresmarktwert vom Netzbetreiber. Verglichen wird bis zum Ende der
+       Förderung (20 Jahre plus § 51a), bei längerem Darlehen bis zu dessen Ende. */
+    const verzichtJahre = p.pvModus === "fest" ? Math.max(Math.ceil(p.pvMonate / 12 + plan.verlaengerung), jahre) : jahre;
+    let verguetung = 0, verguetungReal = 0;
+    for (let j = 1; j <= verzichtJahre; j++) {
+      const menge = einspeisung * Math.pow(1 - e.degradation / 100, j - 1);
+      const spaeter = j > jahre ? menge * Math.max(0, marktwertSolar(p.jahr + j - 1) - plan.nbAbzug) / 100 : 0;
+      const erloes = einspeiseErloes(p, j, menge, e.pvKwp, plan) - spaeter;
+      verguetung += erloes;
+      verguetungReal += erloes / Math.pow(1 + e.inflation / 100, j);
+    }
+    const d = isbDarlehen(fin.kredit270, satz, hoechst, jahre);
+    const isb = {
+      zuschuss: 0, darlehen: d.darlehen, tilgungszuschuss: d.tilgungszuschuss, zinsen: d.zinsen, rate: d.rate, jahre,
+      entgelt: d.entgelt, sicherung: d.sicherheit.summe, grundschuld: d.sicherheit.grundschuld, rest: d.rest,
+      pflichtrate: d.pflichtrate, verguetung, verzichtJahre,
+      summe: fin.kostenPV - d.tilgungszuschuss + d.zinsen + d.nebenkosten + verguetung,
+      real: em + d.rest + d.nebenkosten + d.plan.barwert(e.inflation) + verguetungReal
+    };
+    erg.pv = Object.assign(urteil(kfw, isb), { einspeisung, ohneSpeicher: null });
+
+    /* Vorsichtsrechnung: Die ISB erkennt den Speicher nicht an. Der KfW-Kredit
+       270 scheidet ohne Einspeisung aus, weil er eine Teileinspeisung verlangt
+       (Merkblatt 270, Antragsberechtigte). Also: Photovoltaik über die ISB,
+       Speicher über einen Bankkredit mit gleicher Laufzeit. */
+    const bedarf = Math.min(fin.kredit270, e.kostenPV);
+    if (e.kostenSP > 0 && bedarf > 0) {
+      const z = monatszinsEffektiv(e.zinsKonsum);
+      const b = zahlungsplan(fin.kredit270 - bedarf, z, v.lz, z, v.lz, 0, false);
+      const o = isbDarlehen(bedarf, satz, hoechst, jahre);
+      erg.pv.ohneSpeicher = urteil(kfw, {
+        summe: fin.kostenPV - o.tilgungszuschuss + o.zinsen + o.nebenkosten + b.zinsen + verguetung,
+        real: em + o.rest + o.nebenkosten + o.plan.barwert(e.inflation) + b.barwert(e.inflation) + verguetungReal });
+    }
+  }
+  return erg;
+}
+
+/* =====================================================================
    6. Energiebilanz PV + Speicher + Wärmepumpe
 
    Die Eigenverbrauchsquote folgt einer in der Praxis gebräuchlichen
@@ -2401,11 +3139,12 @@ function rechne(eingabe) {
 
   const f = berechneFoerderung(e);
   const fin = berechneFinanzierung(e, f);
+  const isb = berechneISB(e, f, fin);
   const en = berechneEnergie(Object.assign({}, e, {
     einspeiseKappung: f.periode.einspeiseKappung
   }));
   const bil = berechneBilanz(e, f, fin, en);
-  return { e, f, fin, en, bil };
+  return { e, f, fin, isb, en, bil };
 }
 
 /* Bequemer Einstieg: Baukasten-Auswahl in ein Eingabeobjekt übersetzen */
@@ -2435,7 +3174,30 @@ var $ = function(id){ return document.getElementById(id); };
 var state = Object.assign({}, DEFAULTS, ausBaukasten(8, MIT_PV ? 10 : 0, MIT_PV ? 10 : 0, {}));
 
 var ZAHLENFELDER = ["kostenWP","kostenPV","kostenSP","wpKw","pvKwp","spKwh","zve","eigenmittel","anlagezins",
-  "zinsKonsum","inflation","realePreisentwicklung"];
+  "zinsKonsum","inflation","realePreisentwicklung","isbErwachsene","isbKinder","isbFrei","isbBrutto1","isbBrutto2","einspeisungNetz"];
+
+/* Landesdarlehen ISB 505: Diese drei Felder folgen den übrigen Eingaben als
+   Vorschlag, bis der Nutzer einen eigenen Wert einträgt. */
+var ISB_VORSCHLAG = {
+  isbBrutto1: function(){ return Math.max(0, bruttoAusZve(state.zve) - (state.isbErwachsene > 1 ? state.isbBrutto2 : 0)); },
+  isbKinder: function(){ return state.kinder ? 1 : 0; },
+  einspeisungNetz: function(){ return einspeisungRichtwert(state); }
+};
+var isbEigen = {};
+function fuehreVorschlaegeMit(){
+  Object.keys(ISB_VORSCHLAG).forEach(function(k){
+    if(isbEigen[k]) return;
+    state[k] = ISB_VORSCHLAG[k]();
+    if($(k)) $(k).value = state[k];
+  });
+  txt("hint-isb-brutto1", isbEigen.isbBrutto1 ? "Ihr Wert, im Jahr" : "grober Vorschlag – bitte prüfen");
+  $("isb-person2").style.display = state.isbErwachsene > 1 ? "" : "none";
+  [1, 2].forEach(function(n){
+    var k = [state["isbSteuer" + n], state["isbKv" + n], state["isbRv" + n]].filter(Boolean).length;
+    txt("hint-isb-art" + n, "Abzug " + eur(ISB_ARTEN[state["isbArt" + n]].pauschale) + " und " + k * 10 + " %");
+  });
+  txt("hint-isb-netz", isbEigen.einspeisungNetz ? "Ihr Wert, erstes Jahr" : "Richtwert, erstes Jahr");
+}
 
 /* Auswahllisten aus dem Baukasten aufbauen */
 function fuelleSelect(id, liste, wert, feld, einheit){
@@ -2457,6 +3219,25 @@ PERIODEN.forEach(function(p){
 $("periode").value = String(state.periode);
 $("heizung").value = state.heizung;
 if($("eigenmittelVerwendung")) $("eigenmittelVerwendung").value = state.eigenmittelVerwendung;
+
+/* Landesdarlehen: Einkommensart und die drei Kriterien je Person. Eine andere
+   Art setzt die Kriterien auf den üblichen Fall; danach frei änderbar. */
+var ISB_KRITERIEN = ["isbSteuer", "isbKv", "isbRv"];
+[1, 2].forEach(function(n){
+  var s = $("isbArt" + n);
+  Object.keys(ISB_ARTEN).forEach(function(k){
+    var o = document.createElement("option");
+    o.value = k; o.textContent = ISB_ARTEN[k].label; s.appendChild(o);
+  });
+  s.addEventListener("change", function(){
+    state["isbArt" + n] = this.value;
+    ISB_KRITERIEN.forEach(function(k, i){ state[k + n] = ISB_ARTEN[s.value].zahlt[i]; });
+    schreibeFelder(); update();
+  });
+  ISB_KRITERIEN.forEach(function(k){
+    $(k + n).addEventListener("change", function(){ state[k + n] = this.checked; update(); });
+  });
+});
 
 /* --- KfW-Laufzeitvarianten -------------------------------------------
    Laufzeit, tilgungsfreie Jahre und Zins sind im Konditionsblatt fest
@@ -2547,6 +3328,10 @@ function schreibeFelder(){
   $("kinder-nein").checked = !state.kinder;
   $("selbst-ja").checked = state.selbst;
   $("selbst-nein").checked = !state.selbst;
+  [1, 2].forEach(function(n){
+    $("isbArt" + n).value = state["isbArt" + n];
+    ISB_KRITERIEN.forEach(function(k){ $(k + n).checked = state[k + n]; });
+  });
 }
 
 ZAHLENFELDER.forEach(function(k){
@@ -2565,6 +3350,7 @@ ZAHLENFELDER.forEach(function(k){
     /* Nach dem Verlassen des Feldes den tatsächlich verwendeten Wert
        zurückschreiben, damit Anzeige und Rechnung nicht auseinanderfallen. */
     if(korrigieren === true && String(v) !== String(el.value)) el.value = v;
+    if(k in ISB_VORSCHLAG) isbEigen[k] = true;
     state[k] = v;
     update();
   };
@@ -2643,6 +3429,7 @@ function druckAufraeumen(){
 window.addEventListener("beforeprint", druckVorbereiten);
 window.addEventListener("afterprint", druckAufraeumen);
 $("reset").addEventListener("click", function(){
+  isbEigen = {};
   state = Object.assign({}, DEFAULTS, ausBaukasten(8, MIT_PV ? 10 : 0, MIT_PV ? 10 : 0, {}));
   schreibeFelder(); update();
   /* Kein Sprung zur Ergebniszone – die Seite bleibt stehen (wie beim
@@ -2753,6 +3540,7 @@ function update(){
      entspricht das der Herkunft "eu" (ab 2027: 15 % Grundförderung + 15 %
      Bonus); ausgewiesen wird die Summe als Grundförderung. */
   state.herkunft = "eu";
+  fuehreVorschlaegeMit();
   var r = rechne(state);
   var f = r.f, fin = r.fin, e = r.e;
   var grundGesamt = f.grund + f.wsb;
@@ -3035,8 +3823,233 @@ function update(){
     nb.appendChild(d);
   });
 
+  isbVergleich(r);
+  isbHilfe(r);
   zeitvergleich();
 }
+
+/* ===== KfW oder Landesdarlehen ISB 505 ===== */
+$("isb-stand").textContent = ISB_STAND;
+Array.prototype.forEach.call(document.querySelectorAll(".isb-soll"), function(s){ s.textContent = nf2.format(ISB505.soll); });
+
+/* Einkommensgrenzen und Beispielhaushalte im Kompendium – aus dem Modell, damit sie nicht veralten */
+(function(){
+  [["1 Person", 1, 0], ["2 Personen", 2, 0], ["3 Personen, davon 1 Kind", 3, 1], ["4 Personen, davon 2 Kinder", 4, 2],
+   ["5 Personen, davon 3 Kinder", 5, 3], ["6 Personen, davon 4 Kinder", 6, 4]].forEach(function(z){
+    var tr = document.createElement("tr"), g = ISB_GRENZEN[z[1]][z[2]];
+    g.forEach(function(w, i){
+      if(i) tr = document.createElement("tr");
+      tr.innerHTML = (i ? "" : '<th scope="row" rowspan="2">' + z[0] + '</th>') + "<td>" + (i + 1) + '</td><td class="num">' + eur(w) +
+        '</td><td class="num">' + eur(isbHoechstBrutto(w, "arbeit", 3)) + '</td><td class="num">' + eur(isbHoechstBrutto(w, "rente", 2)) +
+        '</td><td class="num">' + eur(isbHoechstBrutto(w, "rente", 1)) + '</td>';
+      $("tbl-isb-grenzen").appendChild(tr);
+    });
+  });
+  /* Zwei Erwachsene ohne Kinder: gleiche Art bei beiden → beliebig aufteilbar; sonst Person 2 mit 28.000 € Arbeitslohn */
+  var lohn = 28000, lohnAngerechnet = isbPerson({ brutto: lohn, art: "arbeit", zahlt: [true, true, true] }).angerechnet;
+  [["Arbeitslohn und Arbeitslohn", "arbeit", 3, true], ["Rente mit Steuer und Arbeitslohn", "rente", 2, false],
+   ["Beamtenbezüge, eigene Krankenversicherung, und Arbeitslohn", "beamte", 2, false],
+   ["Beamtenbezüge, nur Steuern, und Arbeitslohn", "beamte", 1, false], ["Rente ohne Steuer und Arbeitslohn", "rente", 1, false],
+   ["Rente und Rente, beide mit Steuer", "rente", 2, true], ["Rente und Rente, beide ohne Steuer", "rente", 1, true]].forEach(function(z){
+    var tr = document.createElement("tr"), p = eur(ISB_ARTEN[z[1]].pauschale) + " und " + z[2] * 10 + " %";
+    tr.innerHTML = '<th scope="row">' + z[0] + '</th><td>' + (z[3] ? "je " + p : p + "; Arbeitslohn 1.230 € und 30 %") + '</td>' +
+      ISB_GRENZEN[2][0].map(function(g){
+        return '<td class="num">' + eur(Math.floor((z[3] ? isbHoechstBrutto(g, z[1], z[2]) + ISB_ARTEN[z[1]].pauschale : isbHoechstBrutto(g - lohnAngerechnet, z[1], z[2]) + lohn) + 1e-6)) + "</td>";
+      }).join("");
+    $("tbl-isb-paare").appendChild(tr);
+  });
+  var v = variante("ergaenzung", DEFAULTS.variante358), w = variante("pv270", DEFAULTS.variante270);
+  $("isb-beispiel-caption").textContent = "Beispiele: Wärmepumpe 8 kW, Photovoltaik 10 kWp, Speicher 10 kWh, alte Ölheizung, Antrag " +
+    PERIODEN[DEFAULTS.periode].label + ", kein eigenes Geld, " + v.lz + " Jahre Heizungskredit, " + w.lz + " Jahre PV-Kredit";
+  function wort(x, kfw){
+    if(x.guenstiger === "gleich") return "etwa gleich teuer";
+    return (x.guenstiger === "isb" ? "<b>ISB 505</b>" : "<b>" + kfw + "</b>") + " rund " + nf.format(Math.round(Math.abs(x.diff) / 100) * 100) + " € günstiger";
+  }
+  var rente = { isbArt1: "rente", isbSteuer1: false, isbRv1: false, isbArt2: "rente", isbSteuer2: false, isbRv2: false };
+  [["Paar, ein Arbeitslohn, 33.000 €", 0, 33000, 0, 25000], ["Paar, zwei Arbeitslöhne, 45.000 €", 0, 25000, 20000, 33500],
+   ["Rentnerpaar ohne Steuer, 35.000 €", 0, 20000, 15000, 22000, rente], ["Familie mit zwei Kindern, ein Arbeitslohn, 70.000 €", 2, 70000, 0, 54700],
+   ["Familie mit drei Kindern, zwei Arbeitslöhne, 85.000 €", 3, 50000, 35000, 65500],
+   ["Paar, zwei Arbeitslöhne, 60.000 €", 0, 35000, 25000, 45500]].forEach(function(b){
+    var ein = ausBaukasten(8, 10, 10, Object.assign({ isbKinder: b[1], kinder: b[1] > 0, isbBrutto1: b[2], isbBrutto2: b[3], zve: b[4] }, b[5] || {}));
+    ein.einspeisungNetz = einspeisungRichtwert(Object.assign({}, DEFAULTS, ein));
+    var r = rechne(ein), tr = document.createElement("tr");
+    tr.innerHTML = '<th scope="row">' + b[0] + '</th><td class="num">' + prz(r.f.satz) + '</td><td class="num">' + prz(r.isb.satz) +
+      '</td><td>' + (r.isb.wp ? wort(r.isb.wp, "KfW 358") : "KfW 358 (Stufe 2)") + '</td><td>' + wort(r.isb.pv, "KfW 270") + '</td>';
+    $("tbl-isb-beispiele").appendChild(tr);
+  });
+})();
+
+function isbTabelle(id, name, kosten, x, mitZuschuss){
+  var minus = function(n){ return n > 0 ? "−" + eur(n) : "–"; };
+  var plus = function(n){ return n > 0 ? eur(n) : "–"; };
+  var k = x.kfw, i = x.isb;
+  var zeilen = [[name, eur(kosten), eur(kosten)]];
+  if(mitZuschuss) zeilen.push(["Zuschuss KfW 458", minus(k.zuschuss), minus(i.zuschuss)]);
+  zeilen.push(["Tilgungszuschuss des Landes", "–", minus(i.tilgungszuschuss)]);
+  zeilen.push([k.jahre === i.jahre ? "Zinsen über " + jahre(k.jahre) : "Zinsen (KfW " + jahre(k.jahre) + ", ISB " + jahre(i.jahre) + ")",
+    plus(k.zinsen), plus(i.zinsen)]);
+  zeilen.push(["Bearbeitungsentgelt", "–", plus(i.entgelt)]);
+  zeilen.push([i.grundschuld ? "Notar und Grundbuch" : "Notar (keine Grundschuld nötig)", "–", plus(i.sicherung)]);
+  if(!mitZuschuss) zeilen.push(["Entgangene Einspeisevergütung über " + i.verzichtJahre + " Jahre", "–", plus(i.verguetung)]);
+  zeilen.push(["Unterm Strich", eur(k.summe), eur(i.summe), "sum"]);
+  zeilen.push(["In heutiger Kaufkraft", eur(k.real), eur(i.real)]);
+  zeilen.push(["Darlehen", eur(k.darlehen), eur(i.darlehen)]);
+  zeilen.push(["Monatsrate" + (k.tilgungsfrei > 0 ? " (KfW: nach " + jahre(k.tilgungsfrei).replace(/Jahre$/, "Jahren") + " ohne Tilgung)" : ""), eur(k.rate), eur(i.rate)]);
+  $(id).innerHTML = zeilen.map(function(z){
+    return '<tr' + (z[3] ? ' class="' + z[3] + '"' : "") + '><th scope="row">' + z[0] + '</th><td class="num">' + z[1] + '</td><td class="num">' + z[2] + '</td></tr>';
+  }).join("");
+}
+
+function isbVergleich(r){
+  var x = r.isb, e = r.e, fin = r.fin, h = x.einkommen;
+  var heizung = fin.plus ? "KfW 358" : "KfW 359";
+  txt("isb-wp-kopf", "KfW 458 und " + (fin.plus ? "358" : "359"));
+  txt("isb-stufe", !e.selbst ? "ISB 505: nur für selbst bewohnte Häuser"
+    : h.stufe ? "Ihre Stufe bei der ISB: Stufe " + h.stufe + ", " + x.satz + " % Nachlass" + (h.stufe === 2 ? " – nur für Photovoltaik" : "")
+    : "ISB 505: Ihr Einkommen liegt über der Grenze");
+  var teile = h.einkommen.filter(function(p){ return p.brutto > 0; }).map(function(p){
+    return eur(p.brutto) + " brutto minus " + eur(p.pauschale) + (p.abzug ? " und " + p.abzug + " %" : "") + " = " + eur(p.angerechnet);
+  });
+  txt("isb-stufe-exp", "Haushalt mit " + (h.personen === 1 ? "1 Person" : h.personen + " Personen") +
+    (h.kinder > 0 ? ", davon " + (h.kinder === 1 ? "1 Kind" : h.kinder + " Kinder") : "") + ". " +
+    (teile.length ? teile.join("; ") + ". " : "") + (h.freibetrag ? "Freibetrag " + eur(h.freibetrag) + ". " : "") +
+    "Angerechnet werden " + eur(h.angerechnet) + ". Stufe 1 gilt bis " + eur(h.grenze1) + ", Stufe 2 bis " + eur(h.grenze2) + ".");
+
+  var notes = [];
+  function karte(art, y, kfwName, grund){
+    var tab = $("isb-" + art + "-tabelle");
+    tab.style.display = y ? "" : "none";
+    if(!y){
+      if(art === "wp" && x.moeglich && h.stufe === 2 && fin.kredit358 > 0){
+        var klar = fin.plus && fin.v358.lz <= 25 && !fin.v358.endfaellig;
+        txt("isb-wp-urteil", klar ? "KfW 358 nehmen" : "nur KfW gerechnet");
+        txt("isb-wp-exp", klar
+          ? "In Stufe 2 erlässt das Land nur 5 %, dazu kommen Bearbeitungsentgelt, Notar und Grundbuch. Für die Wärmepumpe ist der Kredit 358 gleich gut oder günstiger."
+          : "Stufe 2 rechnet dieser Rechner nur für Photovoltaik. Mit Ihrem Kredit (" + kfwName + ", " + fin.v358.lz + " Jahre" + (fin.v358.endfaellig ? ", endfällig" : "") +
+            ") kann das Landesdarlehen aber günstiger sein. Lassen Sie sich beide Angebote ausrechnen.");
+        return;
+      }
+      txt("isb-" + art + "-urteil", x.moeglich ? "kein Vergleich nötig" : "nur KfW möglich");
+      txt("isb-" + art + "-exp", x.moeglich ? "Hier brauchen Sie nach Ihren Eingaben keinen Kredit."
+        : e.selbst ? "Mit diesem Einkommen gibt es kein Landesdarlehen." : "Vermietete Häuser fördert dieses Programm nicht.");
+      return;
+    }
+    var betrag = eur(Math.abs(y.diff)), kauf = eur(Math.abs(y.diffReal));
+    if(y.guenstiger === "gleich"){
+      txt("isb-" + art + "-urteil", "etwa gleich teuer");
+      txt("isb-" + art + "-exp", "Unterm Strich liegt " + (y.diff < 0 ? "die ISB" : "die KfW") + " um " + betrag + " vorn, in heutiger Kaufkraft " +
+        (y.diffReal < 0 ? "die ISB" : "die KfW") + " um " + kauf + ". Das ist zu wenig für eine klare Empfehlung – dann nehmen Sie den einfacheren Antrag bei der KfW.");
+      return;
+    }
+    txt("isb-" + art + "-urteil", (y.guenstiger === "isb" ? "ISB 505" : kfwName) + " günstiger");
+    txt("isb-" + art + "-exp", "Unterm Strich " + betrag + " weniger, in heutiger Kaufkraft " + kauf + ". " + grund(y));
+  }
+
+  karte("wp", x.wp, heizung, function(y){
+    if(y.guenstiger === "isb")
+      return "Grund: Das Land erlässt " + eur(y.isb.tilgungszuschuss) + " des Darlehens, und der Zins von " + nf2.format(ISB505.soll) + " % gilt 20 Jahre." +
+        (fin.v358.zb < fin.v358.lz ? " Beim Kredit " + (fin.plus ? "358" : "359") + " ist er nur " + fin.v358.zb + " Jahre sicher, danach sind " + nf2.format(fin.v358.eff359) + " % angesetzt." : "");
+    if(y.kuerzung > y.isb.tilgungszuschuss)
+      return "Grund: Mit dem Landesdarlehen sinkt Ihr Heizungszuschuss um " + eur(y.kuerzung) + ". Zuschuss und Nachlass dürfen zusammen höchstens " + ISB505.kumulierung + " % der geförderten Kosten ausmachen.";
+    return "Grund: Der Kredit " + (fin.plus ? "358" : "359") + " kostet " + nf2.format(fin.zins358) + " % Zins, das Landesdarlehen " + nf2.format(ISB505.soll) +
+      " % und Nebenkosten. Der Nachlass von " + eur(y.isb.tilgungszuschuss) + " gleicht das nicht aus.";
+  });
+  karte("pv", x.pv, "KfW 270", function(y){
+    return y.guenstiger === "isb"
+      ? "Grund: " + nf2.format(ISB505.soll) + " % statt " + nf2.format(fin.zins270) + " % Zins und " + eur(y.isb.tilgungszuschuss) + " Nachlass wiegen mehr als " + eur(y.isb.verguetung) + " entgangene Einspeisevergütung."
+      : "Grund: Die entgangene Einspeisevergütung von " + eur(y.isb.verguetung) + " wiegt mehr als der niedrigere Zins und der Nachlass von " + eur(y.isb.tilgungszuschuss) + ".";
+  });
+  if(x.wp) isbTabelle("tbl-isb-wp", "Wärmepumpe", e.kostenWP, x.wp, true);
+  if(x.pv) isbTabelle("tbl-isb-pv", "Photovoltaik und Speicher", fin.kostenPV, x.pv, false);
+
+  var wpIsb = x.wp && x.wp.guenstiger === "isb", pvIsb = x.pv && x.pv.guenstiger === "isb";
+  if(wpIsb && pvIsb && x.wp.isb.darlehen + x.pv.isb.darlehen <= x.hoechst){
+    var summe = x.wp.isb.darlehen + x.pv.isb.darlehen;
+    var einzeln = x.wp.isb.entgelt + x.wp.isb.sicherung + x.pv.isb.entgelt + x.pv.isb.sicherung;
+    var zusammen = Math.max(ISB505.entgeltMin, summe * ISB505.entgeltSatz / 100) + grundschuldKosten(summe).summe;
+    notes.push({ t: "Beides über die ISB geht mit einem Antrag. Bearbeitungsentgelt, Notar und Grundbuch fallen dann nur einmal an – rund " +
+      eur(Math.round((einzeln - zusammen) / 10) * 10) + " weniger als oben getrennt gerechnet.", g: 1 });
+  } else if(pvIsb && fin.kredit358 > 0 && !wpIsb){
+    notes.push({ t: "Die günstigste Mischung für Sie: Wärmepumpe über die KfW (458 und " + (fin.plus ? "358" : "359") + "), Photovoltaik und Speicher über die ISB. Das sind getrennte Kosten, deshalb bleibt Ihr Heizungszuschuss ungekürzt.", g: 1 });
+  } else if(wpIsb && x.pv && !pvIsb){
+    notes.push({ t: "Die günstigste Mischung für Sie: Wärmepumpe mit KfW 458 und Landesdarlehen, Photovoltaik über den KfW-Kredit 270 mit Einspeisevergütung.", g: 1 });
+  }
+  if(x.pv)
+    notes.push({ t: "Bedingung der ISB: keine Einspeisevergütung, solange das Darlehen läuft. Entweder speisen Sie nichts ein, oder ein Stromanbieter nimmt den Überschuss ohne Vergütung und liefert ihn bei Bedarf zurück. Die Ausfüllhilfe enthält ein Begleitschreiben dazu.", g: 0 });
+  if(x.pv)
+    notes.push({ t: "Haben Sie das Geld selbst? Dann ist Barzahlen um " + eur(x.pv.isb.summe - r.fin.kostenPV) + " günstiger als das Landesdarlehen: keine Zinsen, und die Einspeisevergütung bleibt Ihnen. Zinsen, die Ihr Geld sonst brächte, sind nicht gegengerechnet.", g: 0 });
+  if(x.pv && x.pv.ohneSpeicher)
+    notes.push({ t: isbOhneSpeicher(x.pv), g: 0 });
+  if(e.selbst && h.stufe !== 1)
+    notes.push({ t: "So kann " + (h.stufe === 2 ? "Stufe 1" : "eine Stufe") + " noch gelingen: höhere Werbungskosten als die Pauschale nachweisen, zum Beispiel für einen weiten Arbeitsweg; prüfen, ob alle drei Kriterien richtig angekreuzt sind; eine Behinderung ab Grad 50 oder einen Pflegegrad ab 2 angeben. Die verbindliche Einstufung macht die Stadtverwaltung.", g: 0 });
+  if(x.wp || x.pv){
+    var pflicht = (x.wp ? x.wp.isb.pflichtrate : 0) + (x.pv ? x.pv.isb.pflichtrate : 0);
+    notes.push({ t: "Die ISB verlangt nur 1,55 % Tilgung im Jahr – " + (x.wp && x.pv ? "für beide Teile zusammen " : "") + eur(pflicht) +
+      " im Monat. So liefe das Darlehen aber rund 33 Jahre und kostete mehr Zinsen. Gerechnet ist hier mit höheren Raten bis zum Ende der angegebenen Laufzeit; das ist erlaubt. Ab 55 Jahren kann die ISB eine höhere Tilgung verlangen.", g: 0 });
+    notes.push({ t: "Ohne Zusage kein Auftrag: Ein fester Vertrag vor Förderbestätigung der Stadt und Förderzusage der ISB schließt die Förderung aus. Was in den Antrag muss, steht in der Ausfüllhilfe.", g: 0 });
+  }
+  var nb = $("isb-notes"); nb.innerHTML = "";
+  notes.forEach(function(n){
+    var d = document.createElement("div");
+    d.className = "note" + (n.g === 1 ? " good" : "");
+    d.textContent = n.t;
+    nb.appendChild(d);
+  });
+}
+
+/* ===== Ausfüllhilfe zum Antrag ISB 505 ===== */
+function isbOhneSpeicher(pv){
+  var o = pv.ohneSpeicher, b = eur(Math.abs(o.diff)), vorher = pv.guenstiger === "isb";
+  return "Gerechnet ist mit dem Speicher im Landesdarlehen. Lehnt die ISB ihn ab und Sie brauchen dafür einen Bankkredit, " +
+    (o.guenstiger === "isb" ? (vorher ? "sinkt Ihr Vorteil von " + eur(-pv.diff) + " auf " + b : "ist die ISB um " + b + " günstiger")
+      : o.guenstiger === "kfw" ? "ist der KfW-Weg um " + b + " günstiger" : "sind beide Wege etwa gleich teuer") + ".";
+}
+function isbHilfe(r){
+  var x = r.isb, e = r.e, fin = r.fin, h = x.einkommen, tb = $("tbl-hilfe-zahlen");
+  tb.innerHTML = "";
+  $("hilfe-zahlen").style.display = x.wp || x.pv ? "" : "none";
+  txt("hilfe-zahlen-text", x.wp || x.pv
+    ? "Diese Beträge ergeben sich aus Ihren Eingaben oben. Maßgeblich sind später die Kostenvoranschläge." +
+      (h.stufe === 2 ? " In Stufe 2 rechnet dieser Rechner das Landesdarlehen nur für Photovoltaik." : "") +
+      (x.wp && x.wp.guenstiger !== "isb" ? " Für die Wärmepumpe ist in Ihrem Fall der Kredit der KfW " + (x.wp.guenstiger === "kfw" ? "günstiger." : "gleich gut und einfacher.") : "")
+    : "Mit Ihren Eingaben oben ergibt sich hier kein Landesdarlehen. Die folgenden Punkte gelten trotzdem für jeden Antrag.");
+  txt("hilfe-speicher", x.pv && x.pv.ohneSpeicher ? isbOhneSpeicher(x.pv) : "");
+  function spalte(y, kosten){
+    if(!y) return null;
+    return { kosten: kosten, zuschuss: y.isb.zuschuss, darlehen: y.isb.darlehen, eigen: kosten - y.isb.zuschuss - y.isb.darlehen };
+  }
+  var pv = spalte(x.pv, fin.kostenPV), wp = spalte(x.wp, e.kostenWP);
+  function zeile(name, f){
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<th scope="row">' + name + "</th>" + [pv, wp].map(function(s){ return '<td class="num">' + (s ? f(s) : "–") + "</td>"; }).join("");
+    tb.appendChild(tr);
+  }
+  zeile("Seite 4: Modernisierungskosten", function(s){ return eur(s.kosten); });
+  zeile("Seite 4: Darlehenshöchstbetrag nach der Haushaltsgröße", function(){ return eur(x.hoechst); });
+  zeile("Seite 4: beantragtes ISB-Darlehen", function(s){ return "<b>" + eur(s.darlehen) + "</b>"; });
+  zeile("Seite 5: Sonstige Fremdmittel (Zuschuss KfW 458)", function(s){ return s.zuschuss ? eur(s.zuschuss) : "–"; });
+  zeile("Seite 5: Eigenkapital", function(s){ return eur(s.eigen); });
+  zeile("Seite 5: Gesamtkosten = Gesamtfinanzierung", function(s){ return eur(s.kosten); });
+  h.einkommen.forEach(function(p, i){
+    if(!(p.brutto > 0)) return;
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<th scope="row">Anlage 1: Person ' + (i + 1) + '</th><td colspan="2">' + eur(p.brutto) + " brutto im Jahr, " +
+      (p.abzug ? p.abzug / 10 + (p.abzug === 10 ? " Kreuz" : " Kreuze") : "kein Kreuz") + " bei „Gezahlt werden“</td>";
+    tb.appendChild(tr);
+  });
+}
+$("zurHilfe").addEventListener("click", function(){
+  var d = $("info-isb-antrag");
+  d.open = true; zustandMerken(d);
+  d.scrollIntoView({ block: "start" });
+  d.querySelector("summary").focus({ preventScroll: true });
+});
+/* Nur die Ausfüllhilfe drucken: Die Klasse blendet im Druck alles andere aus. */
+$("druckenHilfe").addEventListener("click", function(){
+  document.body.classList.add("druck-hilfe");
+  window.print();
+});
+window.addEventListener("afterprint", function(){ document.body.classList.remove("druck-hilfe"); });
 
 /* ===== Zeitpunktvergleich ===== */
 function zeitvergleich(){
@@ -3096,6 +4109,7 @@ function zeitvergleich(){
 }
 
 function werkseinstellung() {
+  isbEigen = {};
   state = Object.assign({}, DEFAULTS, ausBaukasten(8, MIT_PV ? 10 : 0, MIT_PV ? 10 : 0, {}));
   schreibeFelder();
 }
