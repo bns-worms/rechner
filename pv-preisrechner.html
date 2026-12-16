@@ -280,10 +280,10 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <a class="skip" href="#ergebnis">Zum Ergebnis springen</a>
 <header class="site">
   <div class="wrap">
-    <a class="knopf-oben knopf-zurueck" href="https://bns-worms.github.io/rechner/" title="Zur Übersicht aller sechs Rechner des BürgerNetzwerkSolar Worms">← Zurück zur Rechnerübersicht</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Zu den Dokumenten →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/beratung.html" title="Beratung im Rathaus, Begleitung zu Hause, Infoabend in der VHS">Beratung &amp; Termine →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">← Zurück zu BNS-Webseite</a>
+    <a class="knopf-oben knopf-zurueck" href="https://bns-worms.github.io/rechner/" title="Zur Übersicht aller sechs Rechner des BürgerNetzwerkSolar Worms">← Zurück zur Rechnerübersicht</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/" title="Übersicht mit Quiz, Beratung, Rechnern und Dokumenten">Zur BNS-Übersicht →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Zu den Dokumenten →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/beratung" title="Beratung im Rathaus, Begleitung zu Hause, Infoabend in der VHS">Beratung &amp; Termine →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">← Zurück zu BNS-Webseite</a>
     <div class="headrow">
       <div class="headtxt">
-        <span class="badge">Marktpreise · Stand 24. August 2026</span>
+        <span class="badge">Marktpreise · Stand 15. Dezember 2026</span>
         <h1>BNS-PV-Preisrechner</h1>
         <p class="lede">Marktpreise 2026 für Photovoltaik, Speicher und Wallbox – Angebote einordnen. Endpreise für private
         Wohngebäude-Anlagen – der Nullsteuersatz nach § 12 Abs. 3 UStG gilt
@@ -479,6 +479,11 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <div class="infofeld" id="f_kleinmaterial">immer enthalten</div>
 </div>
 <div class="tipbox" id="tip_kleinmaterial">Überspannungsschutz, Stecker, Beschriftung</div>
+<div class="feld">
+<div class="labelrow"><label for="f_planung">Planung, Anfahrt und Baustelle</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_planung" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Planung, Anfahrt und Baustelle">?</button></div>
+<div class="infofeld" id="f_planung">immer enthalten</div>
+</div>
+<div class="tipbox" id="tip_planung">fester Betrag je Baustelle: Standard und Hochwertig 1.500 €; Minimal = 0 €, weil sehr knapp gerechnete Angebote ihn nicht ausweisen</div>
 </div></fieldset>
 <fieldset>
 <legend>E&nbsp;&nbsp;Angebots-Check</legend>
@@ -549,23 +554,26 @@ der Anstieg zum Erliegen. Dieser Anstieg ist in den Stützpunkten enthalten.</p>
 <p><b>Systempreise:</b> Das Fraunhofer ISE nennt für eine Aufdachanlage mit
 10&nbsp;kWp 900 bis 1.500&nbsp;€/kWp (Photovoltaics Report vom 14.07.2026,
 Stand Ende 2025); das Marktband für 10-kWp-Anlagen ohne Speicher liegt 2026
-bei etwa 1000 bis 1500&nbsp;€/kWp. Am 24.08.2026 wurden die Stützpunkte
-zusätzlich an realen Komplettangeboten kalibriert: 10&nbsp;kWp mit
-10&nbsp;kWh Speicher kosten 2026 schlüsselfertig 13.000 bis 18.000&nbsp;€,
-die Marktmitte liegt bei 15.000 bis 16.000&nbsp;€ (ohne Wallbox).</p>
+bei etwa 1000 bis 1500&nbsp;€/kWp. Am 15.12.2026 wurde der Rechner erneut
+mit realen Komplettangeboten aus 2026 abgeglichen: 10&nbsp;kWp mit
+10&nbsp;kWh Speicher kosten schlüsselfertig meist 15.500 bis 21.000&nbsp;€,
+die Marktmitte liegt bei rund 17.500&nbsp;€ (ohne Wallbox). Deshalb enthält
+der Rechner jetzt einen festen Posten für Planung, Anfahrt und Baustelle.</p>
 <p><b>Speicher:</b> Größenkurve und additives Systempreismodell der
 BNS-Batteriestudie vom Juli 2026 (über drei Schichten validiert:
 Preissuchmaschine, sechs Fachhändler-Shops, Marktübersichten). Der
 Standard-Anker folgt den Handelspreisen der Markengeräte: BYD HVS 10.2 ab
 3.069&nbsp;€ (300&nbsp;€/kWh), Sungrow SBR096 ab 2.949&nbsp;€
 (307&nbsp;€/kWh), Huawei LUNA ~370&nbsp;€/kWh – Anker 330&nbsp;€/kWh bei
-10&nbsp;kWh. Die Marktlage vom August 2026 (installiert 270 bis
+10&nbsp;kWh. Der Hochwertig-Anker liegt seit 15.12.2026 bei 450&nbsp;€/kWh.
+Die Marktlage vom August 2026 (installiert 270 bis
 420&nbsp;€/kWh im Mittel, Premium bis 750) bestätigt die Klassen.</p>
 <p><b>Wallbox:</b> Hersteller-Listenpreise August 2026 (Heidelberg Energy
 Control 499&nbsp;€, go-e Charger 576–649&nbsp;€, KEBA P40 ab ~940&nbsp;€;
 22&nbsp;kW: go-e Gemini flex 569–699&nbsp;€). <b>Not- und Ersatzstrom:</b>
 Notstromsteckdose 200–500&nbsp;€ nach BNS-Kompendium, Ersatzstrom 1.000–1.500&nbsp;€ nach Angaben des Netzwerks.
-<b>Elektro-Pauschalen:</b> BNS-Marktrecherche April 2026.</p>
+<b>Elektro-Pauschalen:</b> BNS-Marktrecherche April 2026. <b>Planung,
+Anfahrt und Baustelle:</b> Abgleich mit Angeboten, Dezember 2026.</p>
 <p>Alle Beträge sind <b>Endpreise</b>: Für private Wohngebäude-Anlagen gilt
 der Nullsteuersatz nach §&nbsp;12 Abs.&nbsp;3 UStG unbefristet – es kommt
 keine Umsatzsteuer hinzu.</p></div></details>
@@ -657,7 +665,7 @@ hilft das BürgerNetzwerkSolar kostenlos.</p></div></details>
     <summary><span class="ttl">So geht es weiter: Beratung und passende Unterlagen</span>
       <span class="chev" aria-hidden="true">▾</span></summary>
     <div class="body">
-      <p>Persönliche Beratung – kostenlos, ehrenamtlich und unabhängig: im Rathaus, zu Hause oder beim Infoabend in der VHS. <a href="https://bns-worms.github.io/beratung.html" title="Beratung im Rathaus, Begleitung zu Hause, Infoabend in der VHS">Beratung &amp; Termine</a></p>
+      <p>Persönliche Beratung – kostenlos, ehrenamtlich und unabhängig: im Rathaus, zu Hause oder beim Infoabend in der VHS. <a href="https://bns-worms.github.io/beratung" title="Beratung im Rathaus, Begleitung zu Hause, Infoabend in der VHS">Beratung &amp; Termine</a></p>
       <p>Passende Unterlagen des BürgerNetzwerkSolar (PDF, neues Fenster) – <a href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">alle Dokumente</a>:</p>
       <ul class="tick">
         <li><a href="https://bns-worms.github.io/dokumente/checkliste-pv-anfrage.pdf" target="_blank" rel="noopener" title="PDF öffnen (neues Fenster)">PV-Anfrage: Serienbrief-Vorlage</a></li>
@@ -673,12 +681,12 @@ hilft das BürgerNetzwerkSolar kostenlos.</p></div></details>
       <span class="chev" aria-hidden="true">▾</span></summary>
     <div class="body">
       <ul class="tick">
-        <li><a href="https://bns-worms.github.io/rechner/waermepumpe.html" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-Wirtschaftlichkeitsrechner Wärmepumpe</strong></a> – ich muss die Heizung tauschen: Wärmepumpe oder neue Gas- beziehungsweise Ölheizung?</li>
-        <li><a href="https://bns-worms.github.io/rechner/foerderrechner.html" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-Förderrechner Wärmepumpe und Photovoltaik</strong></a> – meine Heizung läuft noch: soll ich sie ersetzen? Zuschuss, Kredit, Zeitpunkt.</li>
-        <li><a href="https://bns-worms.github.io/rechner/pv-auswahlhilfe.html" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-PV-Auswahlhilfe</strong></a> – welche Anlagengröße passt zu meinem Verbrauch? Autarkie, Eigenverbrauch und Preis im Vergleich.</li>
+        <li><a href="https://bns-worms.github.io/rechner/waermepumpe" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-Wirtschaftlichkeitsrechner Wärmepumpe</strong></a> – ich muss die Heizung tauschen: Wärmepumpe oder neue Gas- beziehungsweise Ölheizung?</li>
+        <li><a href="https://bns-worms.github.io/rechner/foerderrechner" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-Förderrechner Wärmepumpe und Photovoltaik</strong></a> – meine Heizung läuft noch: soll ich sie ersetzen? Zuschuss, Kredit, Zeitpunkt.</li>
+        <li><a href="https://bns-worms.github.io/rechner/pv-auswahlhilfe" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-PV-Auswahlhilfe</strong></a> – welche Anlagengröße passt zu meinem Verbrauch? Autarkie, Eigenverbrauch und Preis im Vergleich.</li>
         <li><strong>BNS-PV-Preisrechner</strong> (dieser Rechner) – ist ein Angebot für eine Solaranlage preislich in Ordnung?</li>
-        <li><a href="https://bns-worms.github.io/rechner/tarifvergleich.html" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-Tarif-Vergleichsrechner</strong></a> – lohnt sich ein Tarif mit stündlich wechselndem Preis, und wo liegt meine Grenze?</li>
-        <li><a href="https://bns-worms.github.io/rechner/rechner-bidirektionales-laden.html" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-Rechner Bidirektionales Laden</strong></a> – lohnt es sich, das Elektroauto als Stromspeicher für das eigene Haus zu nutzen?</li>
+        <li><a href="https://bns-worms.github.io/rechner/tarifvergleich" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-Tarif-Vergleichsrechner</strong></a> – lohnt sich ein Tarif mit stündlich wechselndem Preis, und wo liegt meine Grenze?</li>
+        <li><a href="https://bns-worms.github.io/rechner/rechner-bidirektionales-laden" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-Rechner Bidirektionales Laden</strong></a> – lohnt es sich, das Elektroauto als Stromspeicher für das eigene Haus zu nutzen?</li>
       </ul>
       <p>Alle sechs finden Sie beim BürgerNetzwerkSolar Worms:
         <a href="https://bns.worms.de" target="_blank" rel="noopener"
@@ -687,11 +695,12 @@ hilft das BürgerNetzwerkSolar kostenlos.</p></div></details>
   </details>
 
 <footer>
-  <p><b>BürgerNetzwerkSolar Worms</b> · BNS-PV-Preisrechner · Stand 24. August 2026</p>
-  <p>Dieser Rechner ist eine unverbindliche Orientierungshilfe des BürgerNetzwerkSolar Worms; das Netzwerk arbeitet neutral und herstellerunabhängig, gibt keine Kaufempfehlungen und ergreift nicht Partei für Anbieter oder Produkte. Er ersetzt weder ein Fachangebot noch eine Planung, Energieberatung oder Steuer- und Rechtsberatung. Die hinterlegten Preise sind Marktwerte mit Stand vom 24. August 2026 für Einfamilienhäuser im Raum Worms; einzelne Angebote können aus guten Gründen davon abweichen (Dachform, Gerüst, Leitungswege, Materialverfügbarkeit). Eine Haftung für Vollständigkeit, Richtigkeit und Aktualität sowie für Entscheidungen, die auf diesen Werten beruhen, ist ausgeschlossen.</p>
+  <p><b>BürgerNetzwerkSolar Worms</b> · BNS-PV-Preisrechner · Stand 15. Dezember 2026</p>
+  <p>Dieser Rechner ist eine unverbindliche Orientierungshilfe des BürgerNetzwerkSolar Worms; das Netzwerk arbeitet neutral und herstellerunabhängig, gibt keine Kaufempfehlungen und ergreift nicht Partei für Anbieter oder Produkte. Er ersetzt weder ein Fachangebot noch eine Planung, Energieberatung oder Steuer- und Rechtsberatung. Die hinterlegten Preise sind Marktwerte mit Stand vom 15. Dezember 2026 für Einfamilienhäuser im Raum Worms; einzelne Angebote können aus guten Gründen davon abweichen (Dachform, Gerüst, Leitungswege, Materialverfügbarkeit). Eine Haftung für Vollständigkeit, Richtigkeit und Aktualität sowie für Entscheidungen, die auf diesen Werten beruhen, ist ausgeschlossen.</p>
   <p>Erzeugt aus _arbeit/modell.js.
   Inhaltliche Änderungen gehören in modell.js, nicht in diese Datei.</p>
-  <p class="bns-rechtliches"><a href="https://bns-worms.github.io/rechner/impressum.html" target="_blank" rel="noopener" title="Öffnet in neuem Fenster">Impressum, Datenschutz und Haftungsausschluss</a> · Dieser Rechner setzt keine Cookies und speichert keine Eingaben.</p>
+  <p class="bns-rechtliches bns-wegweiser"><b>Weiter zu:</b> <a href="https://bns-worms.github.io/" title="Übersicht mit Quiz, Beratung, Rechnern und Dokumenten">BNS-Übersicht</a> · <a href="https://bns-worms.github.io/rechner/" title="Zur Übersicht der sechs Rechner">Rechner</a> · <a href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Dokumente</a> · <a href="https://bns-worms.github.io/dokumente/quiz" title="Das große Sonnenstrom-Quiz">Quiz</a> · <a href="https://terminplaner.dfn.de/public/bookings/05de3164-5eac-43c3-9a25-02535b52ae37" title="Termin für die Solarberatung im Rathaus buchen – Buchungsliste der Stadt Worms (neues Fenster)" target="_blank" rel="noopener">Rathausberatung</a> · <a href="https://www.umbuzoo.de/q/BuergernetzwerkSolarWorms/de/#page=0" title="In die Interessiertenkartei der Stadt Worms eintragen (neues Fenster)" target="_blank" rel="noopener">Beratung zu Hause</a> · <a href="https://www.vhs-worms.de/kurssuche/liste?kfs_stichwort_schlagwort=B%C3%BCrgerNetzwerk+Solar&amp;orderby=nr&amp;orderbyasc=1" title="Termine und Anmeldung bei der VHS Worms (neues Fenster)" target="_blank" rel="noopener">VHS-Infoabende</a> · <a href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">bns.worms.de</a></p>
+  <p class="bns-rechtliches"><a href="https://bns-worms.github.io/rechner/impressum" target="_blank" rel="noopener" title="Öffnet in neuem Fenster">Impressum, Datenschutz und Haftungsausschluss</a> · Dieser Rechner setzt keine Cookies und speichert keine Eingaben.</p>
 </footer>
 </main>
 <script>
@@ -705,7 +714,7 @@ hilft das BürgerNetzwerkSolar kostenlos.</p></div></details>
    die Formeln der Tabellenkalkulation werden aus denselben Konstanten
    erzeugt und von pruefe.py gegen dieses Modell nachgerechnet.
 
-   Preisstand 24. August 2026. Alle Beträge sind Endpreise für private
+   Preisstand 15. Dezember 2026. Alle Beträge sind Endpreise für private
    Wohngebäude-Anlagen: Der Nullsteuersatz nach § 12 Abs. 3 UStG gilt
    unbefristet, es kommt also keine Umsatzsteuer hinzu.
 
@@ -742,9 +751,20 @@ hilft das BürgerNetzwerkSolar kostenlos.</p></div></details>
      ab 3.069 € (300 €/kWh), Sungrow SBR096 ab 2.949 € (307 €/kWh),
      Huawei LUNA ~370 €/kWh → Anker 330 €/kWh statt der konservativen
      400 €/kWh der Batteriestudie. Minimal- und Hochwertig-Anker (255 /
-     600 €/kWh) bleiben unverändert; ebenso der Hochwertig-Wechselrichter
+     600 €/kWh) blieben damals unverändert; ebenso der Hochwertig-Wechselrichter
      (Fronius GEN24 10.0 mit Montage 270–340 €/kWp – der Ansatz 259 ist
      dort schon knapp).
+   · Abgleich 15.12.2026 mit realen Komplettangeboten aus 2026 (ohne
+     Namen ausgewertet): 10 kWp + 10 kWh kosten schlüsselfertig meist
+     15.500–21.000 €, die Marktmitte liegt bei rund 17.500 € (ohne
+     Wallbox). Die Stufe Standard lag im Mittel rund 11 % darunter, weil
+     feste Kosten fehlten. Neu ist deshalb der Posten „Planung, Anfahrt
+     und Baustelle“ (0/1.500/1.500 €); Minimal bleibt, weil es einzelne
+     so günstige Angebote gibt.
+     Speicher Hochwertig: Anker 450 statt 600 €/kWh. Markengeräte um
+     10 kWh kosten im Handel 290–350 €/kWh ohne Montage (12/2026); die
+     Angebotsauswertung der Verbraucherzentrale NRW nennt 360–510 €/kWh
+     mit Einbau, je nach Größe.
    · Not-/Ersatzstrom: Notstromsteckdose 200–500 € (BNS-Kompendium);
      Ersatzstrom 1.000–1.500 € nach Angaben des Netzwerks.
    · Elektro-Pauschalen (Schaltschrank, Kernbohrung, Verkabelung,
@@ -752,7 +772,7 @@ hilft das BürgerNetzwerkSolar kostenlos.</p></div></details>
      04/2026.
    ===================================================================== */
 
-const STAND = "24. August 2026";
+const STAND = "15. Dezember 2026";
 
 const NIVEAUS = ["Minimal", "Standard", "Hochwertig"];
 
@@ -760,8 +780,8 @@ const NIVEAUS = ["Minimal", "Standard", "Hochwertig"];
    1. Photovoltaik: Module, Unterkonstruktion, DC-Verkabelung und
       Montage bis zum Aufstellort des Wechselrichters – OHNE den
       Wechselrichter selbst. €/kWp, leistungsabgestuft: Der Preis je kWp
-      sinkt mit der Anlagengröße, weil Gerüst, Anfahrt und Grundaufwand
-      fix sind. Zwischenwerte werden linear interpoliert, außerhalb der
+      sinkt mit der Anlagengröße, weil Gerüst und Grundaufwand fix sind
+      (Planung, Anfahrt und Baustelle: eigener Posten in Abschnitt 5). Zwischenwerte werden linear interpoliert, außerhalb der
       Stützpunkte wird fortgeschrieben.
 --------------------------------------------------------------------- */
 const PV_KWP = [4, 8, 12, 15, 30];
@@ -800,20 +820,21 @@ const WR_HYBRID = {
       AC-gekoppelt (Nachrüstung oder String-Wechselrichter):
         Module + eigener Batterie-Wechselrichter + volle Installation.
 
-      Modulpreise €/kWh nach Größe (10-kWh-Anker 255/330/600 €/kWh;
+      Modulpreise €/kWh nach Größe (10-kWh-Anker 255/330/450 €/kWh;
       kleinere Systeme je kWh teurer, größere billiger – Größenkurve aus
       den validierten Systempreisen der Studie zurückgerechnet, der
       20-kWh-Punkt linear fortgeschrieben). Der Standard-Anker wurde am
       24.08.2026 von der konservativen Klassensetzung 400 auf die
       belegten Handelspreise der Markengeräte kalibriert (BYD HVS 10.2
       ab 3.069 € = 300 €/kWh, Sungrow SBR096 ab 2.949 € = 307 €/kWh,
-      Huawei LUNA ~370 €/kWh). Nur LFP-Zellchemie.
+      Huawei LUNA ~370 €/kWh), der Hochwertig-Anker am 15.12.2026 von
+      600 auf 450 €/kWh. Nur LFP-Zellchemie.
 --------------------------------------------------------------------- */
 const SP_KWH = [5, 10, 15, 20];
 const SP_MODUL = {
   Minimal:    [295, 255, 240, 225],
   Standard:   [380, 330, 300, 270],
-  Hochwertig: [690, 600, 555, 510]
+  Hochwertig: [520, 450, 415, 385]
 };
 const SP_DC_AUFPREIS = { Minimal: 250,  Standard: 400,  Hochwertig: 600 };
 const SP_DC_MONTAGE  = { Minimal: 400,  Standard: 500,  Hochwertig: 700 };
@@ -871,10 +892,14 @@ const PAUSCHALEN = {
   anmeldung:      { name: "Anmeldung Netzbetreiber, Marktstammdatenregister",
                     Minimal: 150, Standard: 250, Hochwertig: 350 },
   kleinmaterial:  { name: "Kleinmaterial (Überspannungsschutz, Stecker, Beschriftung)",
-                    Minimal: 200, Standard: 300, Hochwertig: 450 }
+                    Minimal: 200, Standard: 300, Hochwertig: 450 },
+  /* Fester Betrag je Baustelle, unabhängig von der Größe. Minimal = 0 €:
+     sehr knapp gerechnete Angebote weisen ihn nicht aus. */
+  planung:        { name: "Planung, Anfahrt und Baustelle",
+                    Minimal: 0, Standard: 1500, Hochwertig: 1500 }
 };
 const PAUSCHALEN_LISTE = ["acVerkabelung", "inbetriebnahme",
-                          "anmeldung", "kleinmaterial"];
+                          "anmeldung", "kleinmaterial", "planung"];
 
 /* ---------------------------------------------------------------------
    6. Plausibilitätsband: schlüsselfertige Photovoltaik OHNE Speicher
@@ -1015,9 +1040,9 @@ function rechne(e) {
   if (e.kernbohrung !== "keine") {
     nk("Kernbohrung (" + e.kernbohrung + ")", KERNBOHRUNG[e.kernbohrung][nNK], nNK);
   }
-  /* Die vier Pauschalen sind obligatorisch: Ohne AC-Verkabelung,
-     Inbetriebnahme, Anmeldung und Kleinmaterial geht keine Anlage in
-     Betrieb. Sie sind deshalb nicht abwählbar, sondern werden immer
+  /* Die fünf Pauschalen sind obligatorisch: Ohne AC-Verkabelung,
+     Inbetriebnahme, Anmeldung, Kleinmaterial und Planung geht keine
+     Anlage in Betrieb. Sie sind deshalb nicht abwählbar, sondern werden immer
      gerechnet und in der Positionsaufstellung ausgewiesen. */
   for (const schluessel of PAUSCHALEN_LISTE) {
     nk(PAUSCHALEN[schluessel].name, PAUSCHALEN[schluessel][nNK], nNK);
@@ -1219,7 +1244,7 @@ function zeichne() {
     karte("Komponenten", eur(r.sysSumme),
           "PV, Wechselrichter, Speicher und Wallbox"),
     karte("Nebenkosten", eur(r.nkSumme),
-          "Schaltschrank bis Kleinmaterial"),
+          "Elektrik, Anmeldung, Planung und Anfahrt"),
     karte("PV schlüsselfertig", nf0.format(Math.round(r.pvProKwp)) + " €/kWp",
           "ohne Speicher und Wallbox · Marktband bei 10 kWp: " +
           nf0.format(BAND_KWP.von) + "–" + nf0.format(BAND_KWP.bis) + " €/kWp"),
