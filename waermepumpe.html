@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BNS-Wirtschaftlichkeitsrechner Wärmepumpe</title>
-<meta name="description" content="Wärmepumpe gegenüber Gas-Brennwert und Öl-Brennwert – Stand 21. Dezember 2026, BürgerNetzwerkSolar Worms.">
+<meta name="description" content="Wärmepumpe gegenüber Gas-Brennwert und Öl-Brennwert – Stand 25. Dezember 2026, BürgerNetzwerkSolar Worms.">
 <style>
 :root{
   --pine:#114B41; --pine-deep:#0B332C; --pine-soft:#337367;
@@ -296,8 +296,9 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
   header.site h1{font-size:13pt}
   .brand img{width:85px}
   /* Ergebnis: enger gesetzte Zeilen, sonst rutscht die letzte Zeile
-     („vermiedenes CO₂") allein auf eine dritte Seite. */
+     (CO₂ über 20 Jahre) allein auf eine dritte Seite. */
   #ergebnis .row{padding:0;line-height:1.35}
+  #ergebnis th,#ergebnis td{padding:.22rem .6rem}
   /* Eingaben · Ergebnis · Jahresverlauf · Szenarien · Erläuterungen:
      jeder Teil beginnt auf einer eigenen Seite */
   #eingaben,#ergebnis{break-after:page}
@@ -317,13 +318,14 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 
 <header class="site">
   <div class="wrap">
-    <a class="knopf-oben knopf-zurueck" href="https://bns-worms.github.io/rechner/" title="Zur Übersicht aller sechs Rechner des BürgerNetzwerkSolar Worms">← Zurück zur Rechnerübersicht</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/" title="Übersicht mit Quiz, Beratung, Rechnern und Dokumenten">Zur BNS-Übersicht →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Zu den Dokumenten →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/beratung" title="Beratung im Rathaus, Begleitung zu Hause, Infoabend in der VHS">Beratung &amp; Termine →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">← Zurück zu BNS-Webseite</a>
+    <a class="knopf-oben knopf-zurueck" href="https://bns-worms.github.io/rechner/" title="Zur Übersicht aller sieben Rechner des BürgerNetzwerkSolar Worms">← Zurück zur Rechnerübersicht</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/" title="Übersicht mit Quiz, Beratung, Rechnern und Dokumenten">Zur BNS-Übersicht →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Zu den Dokumenten →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/beratung" title="Beratung im Rathaus, Begleitung zu Hause, Infoabend in der VHS">Beratung &amp; Termine →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">← Zurück zu BNS-Webseite</a>
     <div class="headrow">
       <div class="headtxt">
-        <span class="badge">Stand 21. Dezember 2026 · Förderung nach dem GModG 2026</span>
+        <span class="badge">Stand 25. Dezember 2026 · Förderung nach der Bundesrichtlinie BEG EM</span>
         <h1>BNS-Wirtschaftlichkeits&shy;rechner Wärme&shy;pumpe</h1>
         <p class="lede">Wärmepumpe gegenüber Gas-Brennwert und Öl-Brennwert. Alle Kosten über 20 und 30 Jahre –
-        Investition, Förderung, Brennstoff, Strom, CO₂, Wartung und Rücklagen.</p>
+        Investition, Förderung, Brennstoff, Strom, CO₂, klimaneutrales Gas, Wartung
+        und Rücklagen.</p>
       </div>
       <div class="brand"><a href="https://bns.worms.de" target="_blank" rel="noopener" title="Webseite des Bürgernetzwerks öffnen"><img src="data:image/jpeg;base64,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" alt="BürgerNetzwerkSolar Worms" width="170"></a></div>
     </div>
@@ -346,7 +348,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
     <form id="form" onsubmit="return false">
       <fieldset>
 <legend>A&nbsp;&nbsp;Gebäude und Wärmebedarf</legend>
-<p class="leghint">Wie viel Wärme das Haus braucht. Wer den Verbrauch aus der letzten Abrechnung kennt, trägt ihn unten ein – das ist genauer als jede Schätzung.</p>
+<p class="leghint">Wie viel Wärme das Haus braucht. Ohne eigenen Wert rechnet der Rechner mit Gebäudestandard und Wohnfläche. Ein eigener Wert ist genauer; wie Sie ihn aus der Gasrechnung bestimmen, steht beim Fragezeichen.</p>
 <div class="reihe">
 <div class="feld">
 <div class="labelrow"><label for="f_standard">Gebäudestandard</label></div>
@@ -365,13 +367,13 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </div>
 </div>
 <div class="feld">
-<div class="labelrow"><label for="f_waermebedarfManuell">Wärmebedarf, eigener Wert</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_waermebedarfManuell" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Wärmebedarf, eigener Wert">?</button></div>
+<div class="labelrow"><label for="f_waermebedarfManuell">Heizwärme ohne Warmwasser, eigener Wert</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_waermebedarfManuell" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Heizwärme ohne Warmwasser, eigener Wert">?</button></div>
 <div class="unitwrap">
 <input type="number" inputmode="decimal" id="f_waermebedarfManuell" data-feld="waermebedarfManuell" value="" step="1" placeholder="automatisch">
 <span class="unit" aria-hidden="true">kWh/a</span>
 </div>
 </div>
-<div class="tipbox" id="tip_waermebedarfManuell">Leer lassen für die Automatik</div>
+<div class="tipbox" id="tip_waermebedarfManuell">Leer lassen für die Automatik. Gemeint ist nur die Heizwärme im Jahr. Das Warmwasser rechnet der Rechner dazu. Bitte nicht den Verbrauch von der Rechnung eintragen: Darin stecken Warmwasser und Verluste der alten Heizung. Beispiel: 20.000 kWh auf der Gasrechnung ergeben bei 3 Personen rund 15.400 kWh Heizwärme mit einer alten Brennwertheizung und rund 13.500 kWh mit einer alten Heizung ohne Brennwerttechnik.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_stromWPManuell">Wärmepumpenstrom, gemessener Wert</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_stromWPManuell" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Wärmepumpenstrom, gemessener Wert">?</button></div>
 <div class="unitwrap">
@@ -387,7 +389,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <span class="unit" aria-hidden="true">kWh/m²a</span>
 </div>
 </div>
-<div class="tipbox" id="tip_spezManuell">Nachrangig gegenüber dem Feld „Wärmebedarf, eigener Wert“</div>
+<div class="tipbox" id="tip_spezManuell">Nur Heizwärme, ohne Warmwasser. Nachrangig gegenüber dem Feld „Heizwärme ohne Warmwasser, eigener Wert“</div>
 <div class="feld">
 <div class="labelrow"><label for="f_personen">Personen im Haushalt</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_personen" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Personen im Haushalt">?</button></div>
 <div class="unitwrap">
@@ -406,11 +408,11 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <div class="feld">
 <div class="labelrow"><label for="f_wwSpreizung">Temperaturspreizung Warmwasser</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_wwSpreizung" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Temperaturspreizung Warmwasser">?</button></div>
 <div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_wwSpreizung" data-feld="wwSpreizung" value="30" step="0.01">
+<input type="number" inputmode="decimal" id="f_wwSpreizung" data-feld="wwSpreizung" value="35" step="0.01">
 <span class="unit" aria-hidden="true">K</span>
 </div>
 </div>
-<div class="tipbox" id="tip_wwSpreizung">Zwischen Kalt- und Warmwasser; 30 Kelvin sind etwa 10 auf 40 °C</div>
+<div class="tipbox" id="tip_wwSpreizung">Zwischen Kalt- und Warmwasser; 35 Kelvin sind etwa 10 auf 45 °C</div>
 </div></fieldset>
 <fieldset>
 <legend>B&nbsp;&nbsp;Investitionskosten</legend>
@@ -424,7 +426,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <option value="Manuell">Eigenes Angebot</option>
 </select>
 </div>
-<div class="tipbox" id="tip_kostenbasis">Unter 3 kW Heizlast rechnet immer die Preistabelle – dort ist die Kostenkurve nicht belegt</div>
+<div class="tipbox" id="tip_kostenbasis">Unter 4 kW Heizlast rechnet immer die Preistabelle – dort ist die Kostenkurve nicht belegt</div>
 <div class="feld">
 <div class="labelrow"><label for="f_hersteller">Hersteller</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_hersteller" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Hersteller">?</button></div>
 <select id="f_hersteller" data-feld="hersteller">
@@ -468,7 +470,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </div></fieldset>
 <fieldset>
 <legend>C&nbsp;&nbsp;Förderung</legend>
-<p class="leghint">Die Sätze folgen dem Gebäudeenergie-Modernisierungsgesetz mit den Konditionen ab 21.07.2026.</p>
+<p class="leghint">Die Sätze folgen der Förderrichtlinie des Bundes vom 17.08.2026 (BEG EM) mit den Konditionen ab 21.07.2026. Die Stufen wechseln am 1. Februar und am 1. August: Ein Antrag im Januar 2027 zählt noch zum 2. Halbjahr 2026.</p>
 <div class="reihe">
 <div class="feld">
 <div class="labelrow"><label for="f_foerderungNutzen">Förderung beantragen</label></div>
@@ -478,7 +480,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </select>
 </div>
 <div class="feld feld-xl">
-<div class="labelrow"><label for="f_periode">Antragszeitpunkt</label></div>
+<div class="labelrow"><label for="f_periode">Antragszeitpunkt</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_periode" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Antragszeitpunkt">?</button></div>
 <select id="f_periode" data-feld="periode">
 <option value="2. Halbjahr 2026 (ab 21.07.)">2. Halbjahr 2026 (ab 21.07.)</option>
 <option value="1. Halbjahr 2027" selected>1. Halbjahr 2027</option>
@@ -492,6 +494,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <option value="ab 2031">ab 2031</option>
 </select>
 </div>
+<div class="tipbox" id="tip_periode">Die Rechnung beginnt im Jahr des Antrags. Bei einem Antrag ab 2028 sind Energiepreise, CO₂-Preis und der Anteil klimaneutraler Brennstoffe bis dahin gestiegen. Was die alte Heizung bis dahin kostet, ist nicht enthalten.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_selbstnutzung">Selbst genutzt</label></div>
 <select id="f_selbstnutzung" data-feld="selbstnutzung" data-art="jn">
@@ -506,7 +509,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <span class="unit" aria-hidden="true">€/a</span>
 </div>
 </div>
-<div class="tipbox" id="tip_zve">Durchschnitt der beiden vorvergangenen Jahre</div>
+<div class="tipbox" id="tip_zve">Durchschnitt des zweiten und dritten Jahres vor dem Antrag (2027: 2024 und 2025). Es zählen die in der Wohnung gemeldeten Eigentümer und ihre dort gemeldeten Partner zusammen</div>
 <div class="feld">
 <div class="labelrow"><label for="f_kinder">Minderjähriges Kind im Haushalt</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_kinder" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Minderjähriges Kind im Haushalt">?</button></div>
 <select id="f_kinder" data-feld="kinder" data-art="jn">
@@ -525,24 +528,25 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <option value="defekt oder nicht fossil">defekt oder nicht fossil</option>
 </select>
 </div>
-<div class="tipbox" id="tip_altheizung">Den Klimageschwindigkeitsbonus gibt es nur, wenn eine funktionstüchtige Heizung ersetzt wird: eine Öl-, Kohle-, Gasetagen- oder Nachtspeicherheizung ohne Altersgrenze, eine Gas-Zentral- oder Biomasseheizung, wenn sie mindestens 20 Jahre alt ist. Ist die alte Heizung defekt, entfällt der Bonus – auch bei einer über 20 Jahre alten Anlage. Wählen Sie dann „defekt oder nicht fossil“.</div>
+<div class="tipbox" id="tip_altheizung">Den Klimageschwindigkeitsbonus gibt es nur, wenn eine funktionstüchtige Heizung ersetzt wird: eine Öl-, Kohle-, Gasetagen- oder Nachtspeicherheizung ohne Altersgrenze, eine Gas-Zentral- oder Biomasseheizung, wenn sie mindestens 20 Jahre alt ist. Sie muss fachgerecht entsorgt werden. Ist die alte Heizung defekt, entfällt der Bonus – auch bei einer über 20 Jahre alten Anlage. Wählen Sie dann „defekt oder nicht fossil“. Bleibt neben der Wärmepumpe eine Gas- oder Ölheizung in Betrieb, entfällt der Bonus in der Regel ebenfalls. Für den Ersatz einer erneuerbaren Heizung, etwa mit Holz, gelten ab dem ersten Quartal 2027 strengere Regeln. Der Rechner bildet sie nicht ab, sie stehen unter „Die Heizungsförderung des Bundes“.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_wertschoepfung">Wertschöpfungsbonus</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_wertschoepfung" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Wertschöpfungsbonus">?</button></div>
-<select id="f_wertschoepfung" disabled><option>noch nicht geregelt</option></select>
+<select id="f_wertschoepfung" disabled><option>Einzelheiten stehen aus</option></select>
 </div>
-<div class="tipbox" id="tip_wertschoepfung">Nach den Eckpunkten der Bundesregierung vom 08.07.2026 soll die Grundförderung für Wärmepumpen ab 2027 von 30 % auf 15 % sinken; Geräte mit mindestens 15 % Wertschöpfung in der EU sollen 15 % Wertschöpfungsbonus erhalten und damit wieder auf 30 % kommen. Die gesetzliche Regelung steht aus. Der Rechner rechnet deshalb für alle Antragszeitpunkte mit 30 % Grundförderung. Kommt die Regelung wie angekündigt, erhielten Geräte ohne EU-Wertschöpfung ab 2027 nur 15 %.</div>
+<div class="tipbox" id="tip_wertschoepfung">Die Förderrichtlinie vom 17.08.2026 senkt die Grundförderung für Wärmepumpen ab dem ersten Quartal 2027 von 30 % auf 15 %. Geräte mit Ursprung in der EU bekommen dafür 15 % Wertschöpfungsbonus und bleiben so bei 30 %. Das Bundeswirtschaftsministerium plant den Start zum 1. Juli 2027; nach seinem Entwurf zählen auch Länder mit Freihandelsabkommen oder Zollunion. Die Einzelheiten stehen noch aus. Der Rechner rechnet deshalb für alle Antragszeitpunkte mit 30 % Grundförderung. Geräte ohne diesen Ursprung erhalten ab dem Start nur 15 %.</div>
 </div></fieldset>
 <fieldset>
 <legend>D&nbsp;&nbsp;Energiepreise</legend>
-<p class="leghint">Die Preise der letzten Rechnung eintragen – einschließlich CO₂-Abgabe. Der CO₂-Anteil wird herausgerechnet und getrennt fortgeschrieben.</p>
+<p class="leghint">Die Preise der letzten Rechnung eintragen – einschließlich CO₂-Abgabe. Sie gelten für 2027. Der CO₂-Anteil wird herausgerechnet und getrennt fortgeschrieben.</p>
 <div class="reihe">
 <div class="feld">
-<div class="labelrow"><label for="f_gaspreis">Gaspreis</label></div>
+<div class="labelrow"><label for="f_gaspreis">Gaspreis</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_gaspreis" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Gaspreis">?</button></div>
 <div class="unitwrap">
 <input type="number" inputmode="decimal" id="f_gaspreis" data-feld="gaspreis" value="0.115" step="0.001">
 <span class="unit" aria-hidden="true">€/kWh</span>
 </div>
 </div>
+<div class="tipbox" id="tip_gaspreis">Der Arbeitspreis, wie er auf der Gasrechnung steht. Die Rechnung zählt nach dem Brennwert; auf den Heizwert rechnet der Rechner selbst um.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_gasGrundpreis">Gas-Grundpreis</label></div>
 <div class="unitwrap">
@@ -572,7 +576,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <span class="unit" aria-hidden="true">% p. a.</span>
 </div>
 </div>
-<div class="tipbox" id="tip_steigerungFossil">ohne CO₂-Anteil</div>
+<div class="tipbox" id="tip_steigerungFossil">Ohne CO₂-Preis und ohne klimaneutrale Brennstoffe. Beides rechnet der Rechner getrennt.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_steigerungStrom">Steigerung Strom</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_steigerungStrom" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Steigerung Strom">?</button></div>
 <div class="unitwrap">
@@ -594,52 +598,57 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </div>
 </div>
 <div class="feld">
-<div class="labelrow"><label for="f_wirkungsgradGas">Nutzungsgrad Gaskessel</label></div>
+<div class="labelrow"><label for="f_wirkungsgradGas">Nutzungsgrad Gasheizung, Heizen</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_wirkungsgradGas" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Nutzungsgrad Gasheizung, Heizen">?</button></div>
 <div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_wirkungsgradGas" data-feld="wirkungsgradGas" value="96" step="1">
+<input type="number" inputmode="decimal" id="f_wirkungsgradGas" data-feld="wirkungsgradGas" value="102" step="1">
 <span class="unit" aria-hidden="true">%</span>
 </div>
 </div>
+<div class="tipbox" id="tip_wirkungsgradGas">Bezogen auf den Heizwert. Eine neue Gasheizung kommt beim Heizen auf rund 102 % (Fraunhofer ISE, 2024). Mehr als 100 % sind möglich: Ein Brennwertgerät nutzt auch Wärme aus dem Wasserdampf im Abgas, und die zählt der Heizwert nicht mit.</div>
 <div class="feld">
-<div class="labelrow"><label for="f_wirkungsgradOel">Nutzungsgrad Ölkessel</label></div>
+<div class="labelrow"><label for="f_wirkungsgradGasWW">Nutzungsgrad Gasheizung, Warmwasser</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_wirkungsgradGasWW" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Nutzungsgrad Gasheizung, Warmwasser">?</button></div>
 <div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_wirkungsgradOel" data-feld="wirkungsgradOel" value="92" step="1">
+<input type="number" inputmode="decimal" id="f_wirkungsgradGasWW" data-feld="wirkungsgradGasWW" value="78" step="1">
 <span class="unit" aria-hidden="true">%</span>
 </div>
 </div>
+<div class="tipbox" id="tip_wirkungsgradGasWW">Beim Warmwasser holt eine Gasheizung weniger aus dem Gas als beim Heizen. 78 % vom Heizwert folgen aus den amtlichen Rechenwerten für Brennwert-Thermen.</div>
 <div class="feld">
-<div class="labelrow"><label for="f_brennwertGas">Brennwert Erdgas</label></div>
+<div class="labelrow"><label for="f_wirkungsgradOel">Nutzungsgrad Ölheizung</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_wirkungsgradOel" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Nutzungsgrad Ölheizung">?</button></div>
 <div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_brennwertGas" data-feld="brennwertGas" value="11.5" step="1">
+<input type="number" inputmode="decimal" id="f_wirkungsgradOel" data-feld="wirkungsgradOel" value="98" step="1">
+<span class="unit" aria-hidden="true">%</span>
+</div>
+</div>
+<div class="tipbox" id="tip_wirkungsgradOel">Bezogen auf den Heizwert. Gilt für Heizen und Warmwasser zusammen. Eine neue Ölheizung nutzt den Brennstoff 1,6 % schlechter als eine neue Gasheizung (BDEW-Heizkostenvergleich 2021). Daraus folgen 98 %.</div>
+<div class="feld">
+<div class="labelrow"><label for="f_heizwertGas">Heizwert Erdgas</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_heizwertGas" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Heizwert Erdgas">?</button></div>
+<div class="unitwrap">
+<input type="number" inputmode="decimal" id="f_heizwertGas" data-feld="heizwertGas" value="10" step="1">
 <span class="unit" aria-hidden="true">kWh/m³</span>
 </div>
 </div>
+<div class="tipbox" id="tip_heizwertGas">Je Kubikmeter am Gaszähler in Worms, aus den Brennwerten der EWR Netz berechnet. Der Wert ändert nur die angezeigten Kubikmeter, nicht die Kosten: Bezahlt wird nach Kilowattstunden.</div>
 <div class="feld">
-<div class="labelrow"><label for="f_brennwertOel">Brennwert Heizöl</label></div>
+<div class="labelrow"><label for="f_heizwertOel">Heizwert Heizöl</label></div>
 <div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_brennwertOel" data-feld="brennwertOel" value="10.7" step="1">
+<input type="number" inputmode="decimal" id="f_heizwertOel" data-feld="heizwertOel" value="10" step="1">
 <span class="unit" aria-hidden="true">kWh/l</span>
 </div>
 </div>
 </div></fieldset>
 <fieldset>
-<legend>F&nbsp;&nbsp;CO₂-Preis, Wartung und Rücklagen</legend>
-<p class="leghint">Bis 2027 gilt der gesetzliche CO₂-Preis, danach der Marktpreis im europäischen Emissionshandel. Die Rücklage spart auf den späteren Ersatz.</p>
+<legend>F&nbsp;&nbsp;CO₂-Preis und klimaneutrale Brennstoffe</legend>
+<p class="leghint">2027 gilt der gesetzliche CO₂-Preis, danach der Marktpreis im europäischen Emissionshandel. Neue Gas- und Ölheizungen brauchen außerdem ab 2029 einen wachsenden Anteil klimaneutraler Brennstoffe. Eine Quote für die Lieferanten ist geplant, aber noch kein Gesetz.</p>
 <div class="reihe">
 <div class="feld">
-<div class="labelrow"><label for="f_co2Preis">CO₂-Preis 2026</label></div>
-<div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_co2Preis" data-feld="co2Preis" value="55" step="1">
-<span class="unit" aria-hidden="true">€/t</span>
-</div>
-</div>
-<div class="feld">
-<div class="labelrow"><label for="f_co2Preis2027">CO₂-Preis 2027</label></div>
+<div class="labelrow"><label for="f_co2Preis2027">CO₂-Preis 2027</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_co2Preis2027" title="Erläuterung anzeigen" aria-label="Erläuterung zu: CO₂-Preis 2027">?</button></div>
 <div class="unitwrap">
 <input type="number" inputmode="decimal" id="f_co2Preis2027" data-feld="co2Preis2027" value="65" step="1">
 <span class="unit" aria-hidden="true">€/t</span>
 </div>
 </div>
+<div class="tipbox" id="tip_co2Preis2027">Mit diesem Preis beginnt die Rechnung. Er steckt in dem Gas- und Ölpreis, den Sie oben eintragen. Der Rechner nimmt ihn heraus und rechnet die CO₂-Kosten für jedes Jahr neu. Preis je Tonne ohne Mehrwertsteuer; der Rechner schlägt 19 % auf.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_co2FestpreisBis">Festpreis bis Jahr</label></div>
 <div class="unitwrap">
@@ -655,26 +664,66 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </div>
 <div class="tipbox" id="tip_co2Faktor">1,0 = Kurve unverändert</div>
 <div class="feld">
-<div class="labelrow"><label for="f_wartungWP">Wartung Wärmepumpe</label></div>
-<div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_wartungWP" data-feld="wartungWP" value="200" step="1">
-<span class="unit" aria-hidden="true">€/a</span>
+<div class="labelrow"><label for="f_bioRechnen">Pflicht für neue Heizungen einrechnen</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_bioRechnen" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Pflicht für neue Heizungen einrechnen">?</button></div>
+<select id="f_bioRechnen" data-feld="bioRechnen" data-art="jn">
+<option value="ja" selected>Ja</option>
+<option value="nein">Nein</option>
+</select>
 </div>
-</div>
+<div class="tipbox" id="tip_bioRechnen">Wer nach dem 29. Juli 2026 eine neue Gas- oder Ölheizung einbaut, muss einen Teil der Wärme mit klimaneutralen Brennstoffen erzeugen: 10 % ab 2029, 15 % ab 2030, 30 % ab 2035 und 60 % ab 2040 (§ 43 Gebäudemodernisierungsgesetz). Diese Stufen heißen auch Biotreppe. Der Rechner vergleicht mit einer neuen Heizung, die Pflicht gilt hier also immer.</div>
 <div class="feld">
-<div class="labelrow"><label for="f_wartungGas">Wartung Gasheizung</label></div>
-<div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_wartungGas" data-feld="wartungGas" value="230" step="1">
-<span class="unit" aria-hidden="true">€/a</span>
+<div class="labelrow"><label for="f_quoteRechnen">Geplante Quote einrechnen</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_quoteRechnen" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Geplante Quote einrechnen">?</button></div>
+<select id="f_quoteRechnen" data-feld="quoteRechnen" data-art="jn">
+<option value="ja" selected>Ja</option>
+<option value="nein">Nein</option>
+</select>
 </div>
-</div>
+<div class="tipbox" id="tip_quoteRechnen">Wer Haushalte mit Gas oder Heizöl beliefert, soll ab 2028 einen wachsenden Teil klimaneutral liefern: 1 % im Jahr 2028, 5 % im Jahr 2030, 20 % im Jahr 2035, 50 % im Jahr 2040 und 100 % im Jahr 2045. Das steht in Eckpunkten des Bundeswirtschaftsministeriums vom Oktober 2026. Ein Gesetz ist das noch nicht. Die Quote soll auf die Pflicht für neue Heizungen angerechnet werden: Es zählt in jedem Jahr der höhere der beiden Anteile.</div>
 <div class="feld">
-<div class="labelrow"><label for="f_wartungOel">Wartung Ölheizung</label></div>
+<div class="labelrow"><label for="f_gruenMal">Preis klimaneutrales Gas (Erdgas = 1)</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_gruenMal" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Preis klimaneutrales Gas (Erdgas = 1)">?</button></div>
 <div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_wartungOel" data-feld="wartungOel" value="350" step="1">
+<input type="number" inputmode="decimal" id="f_gruenMal" data-feld="gruenMal" value="1.4" step="0.01">
+<span class="unit" aria-hidden="true">×</span>
+</div>
+</div>
+<div class="tipbox" id="tip_gruenMal">1,4 bedeutet: Kostet die Kilowattstunde Erdgas mit CO₂-Preis 10 Cent, kostet klimaneutrales Gas 14 Cent. Der Wert folgt aus der Preisprojektion des Umweltbundesamts für 2030 bis 2045. Sicher ist das nicht: Wird klimaneutrales Gas knapp, steigt der Preis. Was 1,8 bewirkt, zeigen die Szenarien.</div>
+<div class="feld">
+<div class="labelrow"><label for="f_gruenMalOel">Preis klimaneutrales Heizöl (Heizöl = 1)</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_gruenMalOel" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Preis klimaneutrales Heizöl (Heizöl = 1)">?</button></div>
+<div class="unitwrap">
+<input type="number" inputmode="decimal" id="f_gruenMalOel" data-feld="gruenMalOel" value="" step="0.01" placeholder="kein Wert">
+<span class="unit" aria-hidden="true">×</span>
+</div>
+</div>
+<div class="tipbox" id="tip_gruenMalOel">1,5 würde bedeuten: Klimaneutrales Heizöl kostet anderthalbmal so viel wie Heizöl mit CO₂-Preis. Einen belegten Wert haben wir nicht gefunden. Bleibt das Feld leer, rechnet der Rechner dafür nichts. Die Ölheizung sieht dann zu günstig aus.</div>
+</div></fieldset>
+<fieldset>
+<legend>G&nbsp;&nbsp;Wartung und Rücklagen</legend>
+<p class="leghint">Kosten im Jahr mit Mehrwertsteuer. Die Rücklage spart auf den späteren Ersatz.</p>
+<div class="reihe">
+<div class="feld">
+<div class="labelrow"><label for="f_wartungWP">Wartung Wärmepumpe</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_wartungWP" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Wartung Wärmepumpe">?</button></div>
+<div class="unitwrap">
+<input type="number" inputmode="decimal" id="f_wartungWP" data-feld="wartungWP" value="400" step="1">
 <span class="unit" aria-hidden="true">€/a</span>
 </div>
 </div>
+<div class="tipbox" id="tip_wartungWP">In Worms sind für eine einzelne Wärmepumpe rund 400 € im Jahr üblich.</div>
+<div class="feld">
+<div class="labelrow"><label for="f_wartungGas">Wartung Gasheizung</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_wartungGas" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Wartung Gasheizung">?</button></div>
+<div class="unitwrap">
+<input type="number" inputmode="decimal" id="f_wartungGas" data-feld="wartungGas" value="330" step="1">
+<span class="unit" aria-hidden="true">€/a</span>
+</div>
+</div>
+<div class="tipbox" id="tip_wartungGas">250 € Wartung und 80 € Schornsteinfeger.</div>
+<div class="feld">
+<div class="labelrow"><label for="f_wartungOel">Wartung Ölheizung</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_wartungOel" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Wartung Ölheizung">?</button></div>
+<div class="unitwrap">
+<input type="number" inputmode="decimal" id="f_wartungOel" data-feld="wartungOel" value="530" step="1">
+<span class="unit" aria-hidden="true">€/a</span>
+</div>
+</div>
+<div class="tipbox" id="tip_wartungOel">250 € Wartung, 80 € Schornsteinfeger und 200 € Kesselreinigung.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_ruecklageWP">Rücklage Wärmepumpe</label></div>
 <div class="unitwrap">
@@ -691,7 +740,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </div>
 </div></fieldset>
 <fieldset>
-<legend>G&nbsp;&nbsp;Strombezug der Wärmepumpe</legend>
+<legend>H&nbsp;&nbsp;Strombezug der Wärmepumpe</legend>
 <p class="leghint">Ein eigener Zählpunkt bringt einen günstigeren Arbeitspreis, kostet aber Grundgebühr. § 14a EnWG senkt zusätzlich das Netzentgelt – pauschal (Modul 1), prozentual (Modul 2) oder zeitvariabel (Modul 1 + 3).</p>
 <div class="reihe">
 <div class="feld">
@@ -775,7 +824,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <div class="tipbox" id="tip_messMehrkosten">Intelligentes Messsystem statt moderner Messeinrichtung. § 29 Abs. 1 Nr. 2a MsbG verlangt es bei jeder Vereinbarung nach § 14a — es trifft Modul 1, 2 und 3 gleichermaßen</div>
 </div></fieldset>
 <fieldset>
-<legend>H&nbsp;&nbsp;Eigene Photovoltaik</legend>
+<legend>I&nbsp;&nbsp;Eigene Photovoltaik</legend>
 <p class="leghint">Selbst erzeugter Strom ist billiger als bezogener. Der Deckungsgrad sagt, welcher Teil des Wärmepumpenstroms vom eigenen Dach kommt.</p>
 <div class="reihe">
 <div class="feld">
@@ -810,7 +859,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <div class="tipbox" id="tip_lcoe">nicht die Einspeisevergütung</div>
 </div></fieldset>
 <fieldset>
-<legend>I&nbsp;&nbsp;Finanzparameter</legend>
+<legend>J&nbsp;&nbsp;Finanzparameter</legend>
 <div class="reihe">
 <div class="feld">
 <div class="labelrow"><label for="f_zins">Kalkulationszins</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_zins" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Kalkulationszins">?</button></div>
@@ -862,8 +911,10 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
   <h2 id="verlauf-titel">Wie es über die Jahre aussieht</h2>
   <figure class="chart">
     <div id="chart1"></div>
-    <figcaption>Jährliche Gesamtkosten. Die fossilen Kurven steigen stärker, weil
-    Brennstoffpreis und CO₂-Preis zusammenwirken.</figcaption>
+    <figcaption>Jährliche Gesamtkosten. Die Kurven für Gas und Öl steigen, weil
+    Brennstoff und CO₂-Preis teurer werden. Bei Gas kommen die Mehrkosten für den
+    wachsenden Anteil klimaneutralen Gases dazu, bei Öl nur, wenn Sie dafür einen Preis
+    eintragen.</figcaption>
   </figure>
   <figure class="chart">
     <div id="chart2"></div>
@@ -878,6 +929,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
       <table id="jahreswerte">
         <caption>Jahreswerte</caption>
         <thead><tr><th scope="col">Jahr</th><th scope="col" class="num">CO₂ €/t</th>
+        <th scope="col" class="num">klimaneutrales Gas</th>
         <th scope="col" class="num">Gasheizung</th><th scope="col" class="num">Ölheizung</th>
         <th scope="col" class="num">Wärmepumpe</th>
         <th scope="col" class="num">Ersparnis gegen Gas</th>
@@ -905,6 +957,11 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
       <tbody></tbody>
     </table>
   </div>
+  <p class="subline">* Die Rechnung beginnt dann erst in diesem Jahr, mit den bis dahin
+  gestiegenen Preisen. Was die heutige Heizung bis dahin kostet, ist nicht enthalten. Die
+  Zeile zeigt deshalb nicht, ob sich Warten lohnt.<br>
+  Barwert gegen Öl: ohne Mehrkosten für klimaneutrales Heizöl, solange Sie dafür keinen
+  Preis eintragen.</p>
 
   <h3>Sensitivität einzelner Größen</h3>
   <div id="sensitivitaet"></div>
@@ -940,32 +997,52 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
   <details class="info"><summary><span class="ttl">Was hier verglichen wird</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
 <p>Gegenübergestellt werden die <b>Vollkosten</b> einer Luft-Wasser-Wärmepumpe und
 einer neuen Gas- beziehungsweise Öl-Brennwertheizung über 20 und über 30 Jahre:
-Investition nach Abzug der Förderung, Brennstoff oder Strom, CO₂-Kosten, Wartung,
-Grundpreise und eine jährliche Rücklage für den späteren Ersatz.</p>
+Investition nach Abzug der Förderung, Brennstoff oder Strom, CO₂-Kosten, Mehrkosten
+für klimaneutrales Gas, Wartung, Grundpreise und eine jährliche Rücklage für den
+späteren Ersatz.</p>
+<p>Die Rechnung beginnt <b>2027</b>. Bei einem Förderantrag ab 2028 beginnt sie im
+Jahr des Antrags. Energiepreise, CO₂-Preis und der Anteil klimaneutraler Brennstoffe
+sind bis dahin gestiegen. Was die alte Heizung bis dahin kostet, ist nicht enthalten.
+Der Rechner sagt deshalb nicht, ob sich Warten lohnt.</p>
 <p>Der <b>Barwert</b> rechnet alle künftigen Beträge auf heute zurück. Ist er positiv,
 ist die Wärmepumpe über die Laufzeit günstiger. Die <b>Amortisation</b> sagt, wann
 der Mehrpreis wieder eingespielt ist. Die <b>Wärmegestehungskosten</b> zeigen, was
 eine Kilowattstunde Wärme über alles gerechnet kostet – die anschaulichste Zahl,
 wenn man zwei Heizungen nebeneinanderlegt.</p></div></details>
-<details class="info"><summary><span class="ttl">Die Förderung nach dem GModG 2026</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
-<p>Zum 21.07.2026 hat sich einiges geändert, und zwar überwiegend zuungunsten der
+<details class="info"><summary><span class="ttl">Die Heizungsförderung des Bundes</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
+<p>Grundlage ist die Förderrichtlinie „Bundesförderung für effiziente Gebäude –
+Einzelmaßnahmen“ (BEG EM) vom 17.08.2026. Sie gilt für Anträge ab dem 21.07.2026.
+Seitdem hat sich einiges geändert, und zwar überwiegend zuungunsten der
 Antragsteller:</p>
 <ul class="tick">
 <li>Der <b>Effizienzbonus</b> von 5 % für natürliche Kältemittel und der
 Emissionsminderungszuschlag sind <b>ersatzlos entfallen</b>. Wer noch damit rechnet,
-rechnet sich zu reich.</li>
+rechnet sich zu reich. Das Kältemittel bleibt aber wichtig: Ab dem 1. Januar 2028 gibt
+es den Zuschuss nur noch für Wärmepumpen mit <b>natürlichem Kältemittel</b>, zum
+Beispiel Propan (R290).</li>
 <li>Der Höchstbetrag förderfähiger Kosten der ersten Wohneinheit liegt bei
 <b>28.000 €</b> und sinkt ab dem 01.02.2027 halbjährlich um 750 €.</li>
 <li>Der <b>Klimageschwindigkeitsbonus</b> liegt bei 16 % statt 20 % und sinkt ab
-Februar 2027 um 4 Prozentpunkte je Halbjahr; ab dem 2. Halbjahr 2028 gibt es ihn
+Februar 2027 um 4 Prozentpunkte je Halbjahr; ab dem 1. August 2028 gibt es ihn
 nicht mehr. Ihn gibt es nur, wenn eine <b>funktionstüchtige</b> Altheizung ersetzt
-wird – für eine defekte entfällt er, auch wenn sie älter als 20 Jahre ist.</li>
-<li>Nach den Eckpunkten der Bundesregierung vom 08.07.2026 soll die
-<b>Grundförderung</b> für Wärmepumpen ab 2027 von 30 % auf 15 % sinken; Geräte mit
-mindestens 15 % Wertschöpfung in der EU sollen 15 % <b>Wertschöpfungsbonus</b>
-erhalten und damit wieder auf 30 % kommen. <b>Die gesetzliche Regelung steht
-aus</b>; der Rechner rechnet deshalb für alle Antragszeitpunkte mit 30 %
-Grundförderung.</li>
+wird – für eine defekte entfällt er, auch wenn sie älter als 20 Jahre ist. Auch
+wenn daneben eine Gas- oder Ölheizung in Betrieb bleibt, entfällt er in der Regel.
+Die alte Heizung muss fachgerecht entsorgt werden.</li>
+<li>Die <b>Grundförderung</b> für Wärmepumpen sinkt nach der Richtlinie ab dem ersten
+Quartal 2027 von 30 % auf 15 %; Geräte mit Ursprung in der EU erhalten dafür 15 %
+<b>Wertschöpfungsbonus</b> und bleiben so bei 30 %. Das Bundeswirtschaftsministerium
+plant den Start zum 1. Juli 2027. <b>Die Einzelheiten stehen noch aus</b>; der Rechner
+rechnet deshalb für alle Antragszeitpunkte mit 30 % Grundförderung.</li>
+<li>Spätestens bis zur Inbetriebnahme müssen Sie beim Messstellenbetreiber ein
+<b>intelligentes Messsystem mit Steuerbox</b> bestellen, falls noch keines da ist. Ohne
+Bestellung gibt es keinen Zuschuss. Ab dem 1. Juli 2027 gelten außerdem strengere
+Vorgaben für die digitale Schnittstelle der Wärmepumpe, zum Beispiel über EEBUS.</li>
+<li>Hat das Haus schon eine <b>erneuerbare Heizung</b> aus der Zeit ab 2008 (auch
+Solarthermie) oder hängt es an einem Wärmenetz, gibt es ab dem ersten Quartal 2027
+keinen Zuschuss mehr. Ist sie älter, zählen nur 25 % der Kosten. Der Ersatz einer Gas-,
+Öl- oder Kohleheizung daneben wird weiter voll gefördert.</li>
+<li>Die Richtlinie <b>endet am 31. Dezember 2030</b>. Für „ab 2031“ rechnet der Rechner
+mit den letzten Sätzen weiter; ob es dann noch einen Zuschuss gibt, ist offen.</li>
 </ul>
 <p>Wichtig ist der <b>Höchstbetrag</b>: Er wirkt auf die förderfähigen Kosten, nicht
 auf die Rechnungssumme. Bei einem Angebot über 36.000 € bleiben schon 8.000 €
@@ -978,15 +1055,15 @@ Zwischenwerte werden linear interpoliert. Diese Basis bildet ab, dass ein große
 Teil der Kosten gar nicht von der Heizlast abhängt. Sie ist die Voreinstellung
 und beschreibt gehobene Mittelklasse-Angebote.</p>
 <p><b>Marktmittel (Kostenkurve)</b> – die kalibrierte Kostenkurve aus dem
-BNS-Förderrechner (Stand August 2026): <b>28500 € + 750 €/kW</b> für die
+BNS-Förderrechner (Stand August 2026): <b>28.500 € + 750 €/kW</b> für die
 Wärmepumpe, extern belegt über Gerätepreise und einen Geräteanteil von 35 bis
-50 %, gültig für 3 bis 20 kW. Für Gas (13.224 € + 108 €/kW) und Öl
+50 %, gültig für 4 bis 20 kW. Für Gas (13.224 € + 108 €/kW) und Öl
 (16.949 € + 113 €/kW) ist sie aus der Preistabelle abgeleitet.</p>
-<p>Beide Wege sind unabhängig voneinander entstanden und liegen im belegten
-Bereich höchstens rund 8 % auseinander – die Preistabelle etwas darüber, weil
-sie gehobene Ausstattung beschreibt, das Marktmittel etwas darunter. Das ist
-kein Fehler einer der beiden Quellen, sondern die normale Marktspanne.
-<b>Unterhalb von 3 kW Heizlast</b> (Passivhaus) ist die Kurve nicht belegt;
+<p>Beide Wege sind unabhängig voneinander entstanden. Bei 100 bis 200 m² Wohnfläche
+liegen sie höchstens rund 9 % auseinander; je nach Haus ist mal der eine, mal der
+andere Wert höher. Das ist kein Fehler einer der beiden Quellen, sondern die normale
+Marktspanne. <b>Unterhalb von 4 kW Heizlast</b>, zum Beispiel im Passivhaus, gibt es
+kein Seriengerät und die Kurve ist nicht belegt;
 dort verwendet der Rechner automatisch die Preistabelle, auch wenn
 „Marktmittel“ gewählt ist.</p>
 <p><b>Eigenes Angebot</b> – wer eines hat, sollte es eintragen: Es schlägt
@@ -995,10 +1072,10 @@ jede Tabelle und jede Kurve.</p></div></details>
 <p>Der eingegebene Gas- und Ölpreis ist der Preis der Rechnung, also einschließlich
 CO₂-Abgabe. Für die Fortschreibung wird der CO₂-Anteil <b>herausgerechnet</b> und
 über eine eigene Kurve fortgeschrieben – sonst zählte er doppelt.</p>
-<p>Bis 2027 gilt der gesetzlich festgelegte Preis: 2026 im Korridor 55 bis 65 €/t,
-und weil die EU-Umweltminister den Start des europäischen Emissionshandels ETS 2
-am 05.11.2025 <b>auf 2028 verschoben</b> haben, läuft der nationale Handel 2027 im
-selben Korridor weiter. Ab 2028 bildet sich der Preis am Markt.</p>
+<p>Die Rechnung beginnt 2027 mit <b>65 €/t</b>, dem oberen Ende des gesetzlichen
+Korridors von 55 bis 65 €/t. Weil die EU-Umweltminister den Start des europäischen
+Emissionshandels ETS 2 am 05.11.2025 <b>auf 2028 verschoben</b> haben, läuft der
+nationale Handel 2027 weiter. Ab 2028 bildet sich der Preis am Markt. Die Preise je Tonne sind ohne Mehrwertsteuer. Auf der Gas- und Ölrechnung kommen 19 % dazu, so rechnet auch der Rechner.</p>
 <p>Die hinterlegte Kurve liegt bewusst im <b>unteren Drittel der Studienlage</b>
 (2030: 90 €/t · 2035: 150 €/t · 2055: 440 €/t). Für 2030 nennen Prognosen
 100 bis 160 €/t (untere Gruppe) bis 200 bis 300 €/t (MCC, REMIND-EU) – aber die
@@ -1006,8 +1083,10 @@ EU dämpft die Preisentwicklung aktiv: Beschlussentwurf zur Preisstabilisierung 
 27.11.2025, Vorschlag zur Aussetzung des Löschmechanismus vom April 2026, und
 mehrere Mitgliedstaaten fordern weitere Verschiebung. Vor diesem Hintergrund wäre
 die Mitte der theoretischen Prognosen zu optimistisch für die Wärmepumpe gerechnet.
-<b>Das bleibt eine Annahme, keine Rechtsnorm.</b> Das Szenario „CO₂-Preis doppelt“
-deckt die obere Studienhälfte ab, „CO₂-Preis halb“ ein politisches Einfrieren.</p>
+<b>Das bleibt eine Annahme, keine Rechtsnorm.</b> Die amtliche Projektion des
+Umweltbundesamts vom Mai 2026 liegt höher: 125 €/t im Jahr 2030, 200 €/t im Jahr 2035
+und 350 €/t im Jahr 2045. Das Szenario mit doppeltem CO₂-Preis deckt die obere
+Studienhälfte ab, das mit halbem ein politisches Einfrieren.</p>
 <p>Die <b>Energiepreis-Vorgaben</b> tragen der Lage vom August 2026 Rechnung: Der
 Iran-Konflikt um die Straße von Hormus hat die Großhandelspreise im Juli um 18 bis
 20 Prozent steigen lassen, und auch die 2027er-Terminkontrakte liegen 11 bis
@@ -1025,9 +1104,63 @@ rechnet der Rechner beim Strom mit gleichbleibendem Preis, wie der Basisfall der
 BNS-Batteriestudie; wer steigende Strompreise erwartet, trägt eine eigene Steigerung ein.</p>
 <p>Stromsteuer 0,10 Cent je Kilowattstunde – von Bundestag und Bundesrat bisher nur
 für 2027 beschlossen; wir rechnen damit weiter, bis das Gesetz geändert wird. Netzentgelt 2027
-nach dem vorläufigen Preisblatt der EWR Netz. Ab 2029 plant die Bundesnetzagentur für
+nach dem endgültigen Preisblatt der EWR Netz. Ab 2029 plant die Bundesnetzagentur für
 Haushalte mit eigener Anlage einen Aufschlag auf den Netz-Grundpreis (Entwurf, noch
 nicht beschlossen).</p></div></details>
+<details class="info"><summary><span class="ttl">Klimaneutrale Brennstoffe: Pflicht und geplante Quote</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
+<p><b>Pflicht für neue Heizungen:</b> Wer nach dem 29. Juli 2026 in ein bestehendes
+Gebäude eine neue Gas- oder Ölheizung einbaut, muss einen Teil der Wärme mit
+klimaneutralen Brennstoffen erzeugen, zum Beispiel mit Biomethan oder Bioöl:
+mindestens 10 % ab 2029, 15 % ab 2030, 30 % ab 2035 und 60 % ab 2040
+(§ 43 Gebäudemodernisierungsgesetz). Diese Stufen heißen auch Biotreppe.</p>
+<p><b>Geplante Quote der Lieferanten:</b> Wer Haushalte mit Gas oder Heizöl beliefert,
+soll ab 2028 einen wachsenden Teil klimaneutral liefern, ab 2045 alles. <b>Das ist noch
+kein Gesetz.</b> § 42a Gebäudemodernisierungsgesetz kündigt die Quote an; die Stufen
+stehen in Eckpunkten des Bundesministeriums für Wirtschaft und Energie vom Oktober 2026.
+Das Gesetz ist für das Frühjahr 2027 angekündigt.</p>
+<p>Die Quote soll auf die Pflicht angerechnet werden. Der Rechner nimmt deshalb in jedem
+Jahr den <b>höheren der beiden Anteile</b>, nicht die Summe. Beides können Sie einzeln
+abschalten.</p>
+<div class="tablewrap"><table><caption>So viel Gas muss klimaneutral sein, nach Jahr</caption><thead><tr><th scope="col">Jahr</th><th scope="col" class="num">geplante Quote<br>der Lieferanten</th><th scope="col" class="num">Pflicht für<br>neue Heizungen</th><th scope="col" class="num">im Rechner:<br>der höhere Anteil</th></tr></thead><tbody><tr><th scope="row">2028</th><td class="num">1 %</td><td class="num">0 %</td><td class="num">1 %</td></tr><tr><th scope="row">2029</th><td class="num">2 %</td><td class="num">10 %</td><td class="num">10 %</td></tr><tr><th scope="row">2030</th><td class="num">5 %</td><td class="num">15 %</td><td class="num">15 %</td></tr><tr><th scope="row">2031</th><td class="num">7 %</td><td class="num">15 %</td><td class="num">15 %</td></tr><tr><th scope="row">2032</th><td class="num">10 %</td><td class="num">15 %</td><td class="num">15 %</td></tr><tr><th scope="row">2033</th><td class="num">13 %</td><td class="num">15 %</td><td class="num">15 %</td></tr><tr><th scope="row">2034</th><td class="num">16 %</td><td class="num">15 %</td><td class="num">16 %</td></tr><tr><th scope="row">2035</th><td class="num">20 %</td><td class="num">30 %</td><td class="num">30 %</td></tr><tr><th scope="row">2036</th><td class="num">26 %</td><td class="num">30 %</td><td class="num">30 %</td></tr><tr><th scope="row">2037</th><td class="num">32 %</td><td class="num">30 %</td><td class="num">32 %</td></tr><tr><th scope="row">2038</th><td class="num">38 %</td><td class="num">30 %</td><td class="num">38 %</td></tr><tr><th scope="row">2039</th><td class="num">44 %</td><td class="num">30 %</td><td class="num">44 %</td></tr><tr><th scope="row">2040</th><td class="num">50 %</td><td class="num">60 %</td><td class="num">60 %</td></tr><tr><th scope="row">2041</th><td class="num">60 %</td><td class="num">60 %</td><td class="num">60 %</td></tr><tr><th scope="row">2042</th><td class="num">70 %</td><td class="num">60 %</td><td class="num">70 %</td></tr><tr><th scope="row">2043</th><td class="num">80 %</td><td class="num">60 %</td><td class="num">80 %</td></tr><tr><th scope="row">2044</th><td class="num">90 %</td><td class="num">60 %</td><td class="num">90 %</td></tr><tr><th scope="row">2045</th><td class="num">100 %</td><td class="num">60 %</td><td class="num">100 %</td></tr></tbody></table></div>
+<p><b>Was klimaneutrales Gas kostet:</b> Der Rechner setzt das <b>1,4-Fache</b> von Erdgas
+mit CO₂-Preis an. Das folgt aus der amtlichen Preisprojektion des Umweltbundesamts vom
+Mai 2026 für die Jahre 2030 bis 2045. Auf klimaneutrales Gas fällt kein CO₂-Preis an.</p>
+<p><b>Was das ausmacht:</b> Im voreingestellten Haus kostet klimaneutrales Gas in 20 Jahren
+rund 17.500 € mehr als reines Erdgas mit CO₂-Preis (Summe der Jahre). Ohne die geplante
+Quote wären es rund 13.600 €, allein durch die Pflicht. Kostet klimaneutrales Gas
+1,8-mal so viel wie Erdgas, sind es rund 35.000 €.</p>
+<p><b>Was unsicher bleibt:</b> Wird klimaneutrales Gas durch die Quote knapp, wird es
+teurer. Gibt es genug davon, kann es auch billiger werden. Studien nennen das 1,4- bis
+1,9-Fache. Die Szenarien zeigen deshalb beide Seiten: das 1,8-Fache, den Fall ohne
+Quote und den Fall ganz ohne Mehrkosten.</p>
+<p><b>Heizöl sieht zu günstig aus:</b> Pflicht und Quote gelten auch für Heizöl. Für
+klimaneutrales Heizöl haben wir aber keinen belegten Preis gefunden. Solange Sie keinen
+eintragen, rechnet der Rechner dafür nichts, weder Mehrkosten noch weniger CO₂. Eine
+neue Ölheizung kostet deshalb voraussichtlich mehr, als hier steht.</p></div></details>
+<details class="info"><summary><span class="ttl">Nutzungsgrad und Wartung der Heizungen</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
+<p><b>Heizwert:</b> Der Rechner rechnet mit dem Heizwert. Das sind 10 kWh je Kubikmeter
+Gas und 10 kWh je Liter Heizöl. So lassen sich Gas und Öl direkt vergleichen.</p>
+<p><b>Gasrechnung:</b> Sie zählt nach dem Brennwert. Der ist beim Gas um den Faktor 1,11
+größer. Eine Kilowattstunde auf der Rechnung sind also rund 0,9 kWh Heizwert. Tragen Sie den
+Gaspreis so ein, wie er auf der Rechnung steht. Alles andere rechnet der Rechner um.</p>
+<p><b>Nutzungsgrad der Gasheizung:</b> Eine neue Gasheizung macht beim Heizen rund
+<b>102 %</b> des Heizwerts zu nutzbarer Wärme, beim Warmwasser rund <b>78 %</b>. Mehr als
+100 % sind möglich: Ein Brennwertgerät nutzt auch Wärme aus dem Wasserdampf im Abgas, und die
+zählt der Heizwert nicht mit. Bezogen auf die Gasrechnung sind es 92 und 70 %.</p>
+<p>Der Wert fürs Heizen stammt vom Fraunhofer ISE (Projekt Ariadne, Juni 2024).
+Der Wert fürs Warmwasser folgt aus den amtlichen Regeln zur
+Datenaufnahme im Wohngebäudebestand für Brennwert-Thermen.</p>
+<p><b>Nutzungsgrad der Ölheizung:</b> Hier rechnen wir mit <b>98 %</b> des Heizwerts, für Heizen
+und Warmwasser zusammen. Das folgt aus dem BDEW-Heizkostenvergleich 2021: Dort nutzt eine neue
+Ölheizung den Brennstoff 1,6 % schlechter als eine neue Gasheizung. Der Wert ist gerechnet, nicht
+gemessen. Messungen an neuen Ölheizungen gibt es kaum.</p>
+<p><b>Wartung im Jahr</b>, übliche Preise in Worms mit Mehrwertsteuer:</p>
+<ul class="tick">
+<li>Wärmepumpe: <b>400 €</b></li>
+<li>Gasheizung: <b>330 €</b> – 250 € Wartung und 80 € Schornsteinfeger</li>
+<li>Ölheizung: <b>530 €</b> – 250 € Wartung, 80 € Schornsteinfeger und 200 €
+Kesselreinigung</li>
+</ul></div></details>
 <details class="info"><summary><span class="ttl">§ 14a EnWG und der eigene Zählpunkt</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
 <p>Wer eine steuerbare Verbrauchseinrichtung anmeldet – und dazu zählt die
 Wärmepumpe –, bekommt ein reduziertes Netzentgelt. Drei Wege stehen offen:</p>
@@ -1071,10 +1204,18 @@ vollen heutigen Preis ansparen will, setzt die Rücklage auf 5 %.</p>
 <p>Der <b>solare Deckungsgrad</b> ist eine Näherung aus Jahressimulationen, keine
 Stundenrechnung. Er unterstellt eine gut ausgerichtete Anlage mit Speicher
 (1 kWh je kWp).</p>
+<p>Die <b>CO₂-Angaben</b> nennen den Ausstoß der Gas- und der Ölheizung. Der Ausstoß
+für den Strom der Wärmepumpe steht nicht dabei; er hängt vom Strommix ab. Die Angaben sind
+deshalb nicht die eingesparte Menge.</p>
 <p>Nicht enthalten sind Flächenheizung, Dämmung, ein Heizkörpertausch über den
 hydraulischen Abgleich hinaus, Schallschutzmaßnahmen und ein etwaiger
 Schornsteinrückbau. Ebenso wenig die <b>Einspeisevergütung</b> der Photovoltaik –
 die rechnen die BNS-Berater mit Ihnen durch.</p>
+<p>Die <b>Pflicht zu klimaneutralen Brennstoffen</b> lässt sich auch anders erfüllen: mit
+einer Solarthermieanlage, einer Lüftung mit Wärmerückgewinnung für das ganze Gebäude oder
+einer Hybridheizung mit genügend großer Wärmepumpe (§ 43 Abs. 3 bis 5
+Gebäudemodernisierungsgesetz). Das rechnet der Rechner nicht. Mehrkosten für
+<b>klimaneutrales Heizöl</b> fehlen, solange Sie dafür keinen Preis eintragen.</p>
 <p>Alle Beträge sind <b>nominal</b> gerechnet, also einschließlich Geldentwertung.
 Der interne Zinsfuß ist entsprechend ein nominaler Wert; real liegt er um die
 Inflationsrate niedriger.</p></div></details>
@@ -1096,7 +1237,7 @@ Inflationsrate niedriger.</p></div></details>
   </details>
 
   <details class="info">
-    <summary><span class="ttl">Die sechs Rechner des Netzwerks</span>
+    <summary><span class="ttl">Die sieben Rechner des Netzwerks</span>
       <span class="chev" aria-hidden="true">▾</span></summary>
     <div class="body">
       <ul class="tick">
@@ -1106,8 +1247,9 @@ Inflationsrate niedriger.</p></div></details>
         <li><a href="https://bns-worms.github.io/rechner/pv-preisrechner" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-PV-Preisrechner</strong></a> – ist ein Angebot für eine Solaranlage preislich in Ordnung?</li>
         <li><a href="https://bns-worms.github.io/rechner/tarifvergleich" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-Tarif-Vergleichsrechner</strong></a> – lohnt sich ein Tarif mit stündlich wechselndem Preis, und wo liegt meine Grenze?</li>
         <li><a href="https://bns-worms.github.io/rechner/rechner-bidirektionales-laden" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-Rechner Bidirektionales Laden</strong></a> – lohnt es sich, das Elektroauto als Stromspeicher für das eigene Haus zu nutzen?</li>
+        <li><a href="https://bns-worms.github.io/rechner/weg-rechner" target="_blank" rel="noopener" title="Rechner öffnen (neues Fenster)"><strong>BNS-WEG-Rechner Heizungsumstellung</strong></a> – Wärmepumpe im Haus mit mehreren Eigentümern: gemeinsam oder einzeln?</li>
       </ul>
-      <p>Alle sechs finden Sie beim BürgerNetzwerkSolar Worms:
+      <p>Alle sieben finden Sie beim BürgerNetzwerkSolar Worms:
         <a href="https://bns.worms.de" target="_blank" rel="noopener"
            title="Webseite des Bürgernetzwerks öffnen">bns.worms.de</a></p>
     </div>
@@ -1116,9 +1258,9 @@ Inflationsrate niedriger.</p></div></details>
 </main>
 
 <footer class="wrap">
-  <p><b>BürgerNetzwerkSolar Worms</b> · Stand 21. Dezember 2026</p>
-  <p>Diese Berechnung ist eine unverbindliche Orientierungshilfe des BürgerNetzwerkSolar Worms; das Netzwerk arbeitet neutral und herstellerunabhängig, gibt keine Kaufempfehlungen und ergreift nicht Partei für Anbieter oder Produkte. Sie ersetzt weder eine Heizlastberechnung nach DIN EN 12831 noch ein Fachangebot, eine Energieberatung oder eine Steuer- und Rechtsberatung. Fördersätze, Energiepreise und CO₂-Preise können sich kurzfristig ändern; die Angaben zur Förderung geben den Stand vom 21. August 2026 wieder und sind kein Förderbescheid. Eine Haftung für Vollständigkeit, Richtigkeit und Aktualität sowie für Entscheidungen, die auf diesen Werten beruhen, ist ausgeschlossen.</p>
-  <p class="bns-rechtliches bns-wegweiser"><b>Weiter zu:</b> <a href="https://bns-worms.github.io/" title="Übersicht mit Quiz, Beratung, Rechnern und Dokumenten">BNS-Übersicht</a> · <a href="https://bns-worms.github.io/rechner/" title="Zur Übersicht der sechs Rechner">Rechner</a> · <a href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Dokumente</a> · <a href="https://bns-worms.github.io/dokumente/quiz" title="Das große Sonnenstrom-Quiz">Quiz</a> · <a href="https://terminplaner.dfn.de/public/bookings/05de3164-5eac-43c3-9a25-02535b52ae37" title="Termin für die Solarberatung im Rathaus buchen – Buchungsliste der Stadt Worms (neues Fenster)" target="_blank" rel="noopener">Rathausberatung</a> · <a href="https://www.umbuzoo.de/q/BuergernetzwerkSolarWorms/de/#page=0" title="In die Interessiertenkartei der Stadt Worms eintragen (neues Fenster)" target="_blank" rel="noopener">Beratung zu Hause</a> · <a href="https://www.vhs-worms.de/kurssuche/liste?kfs_stichwort_schlagwort=B%C3%BCrgerNetzwerk+Solar&amp;orderby=nr&amp;orderbyasc=1" title="Termine und Anmeldung bei der VHS Worms (neues Fenster)" target="_blank" rel="noopener">VHS-Infoabende</a> · <a href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">bns.worms.de</a></p>
+  <p><b>BürgerNetzwerkSolar Worms</b> · Stand 25. Dezember 2026</p>
+  <p>Diese Berechnung ist eine unverbindliche Orientierungshilfe des BürgerNetzwerkSolar Worms; das Netzwerk arbeitet neutral und herstellerunabhängig, gibt keine Kaufempfehlungen und ergreift nicht Partei für Anbieter oder Produkte. Sie ersetzt weder eine Heizlastberechnung nach DIN EN 12831 noch ein Fachangebot, eine Energieberatung oder eine Steuer- und Rechtsberatung. Fördersätze, Energiepreise und CO₂-Preise können sich kurzfristig ändern; die Angaben zur Förderung geben den Stand vom 25. Dezember 2026 wieder und sind kein Förderbescheid. Eine Haftung für Vollständigkeit, Richtigkeit und Aktualität sowie für Entscheidungen, die auf diesen Werten beruhen, ist ausgeschlossen.</p>
+  <p class="bns-rechtliches bns-wegweiser"><b>Weiter zu:</b> <a href="https://bns-worms.github.io/" title="Übersicht mit Quiz, Beratung, Rechnern und Dokumenten">BNS-Übersicht</a> · <a href="https://bns-worms.github.io/rechner/" title="Zur Übersicht der sieben Rechner">Rechner</a> · <a href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Dokumente</a> · <a href="https://bns-worms.github.io/dokumente/quiz" title="Das große Sonnenstrom-Quiz">Quiz</a> · <a href="https://terminplaner.dfn.de/public/bookings/05de3164-5eac-43c3-9a25-02535b52ae37" title="Termin für die Solarberatung im Rathaus buchen – Buchungsliste der Stadt Worms (neues Fenster)" target="_blank" rel="noopener">Rathausberatung</a> · <a href="https://www.umbuzoo.de/q/BuergernetzwerkSolarWorms/de/#page=0" title="In die Interessiertenkartei der Stadt Worms eintragen (neues Fenster)" target="_blank" rel="noopener">Beratung zu Hause</a> · <a href="https://www.vhs-worms.de/kurssuche/liste?kfs_stichwort_schlagwort=B%C3%BCrgerNetzwerk+Solar&amp;orderby=nr&amp;orderbyasc=1" title="Termine und Anmeldung bei der VHS Worms (neues Fenster)" target="_blank" rel="noopener">VHS-Infoabende</a> · <a href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">bns.worms.de</a></p>
   <p class="bns-rechtliches"><a href="https://bns-worms.github.io/rechner/impressum" target="_blank" rel="noopener" title="Öffnet in neuem Fenster">Impressum, Datenschutz und Haftungsausschluss</a> · Dieser Rechner setzt keine Cookies und speichert keine Eingaben.</p>
 </footer>
 
@@ -1132,11 +1274,12 @@ Inflationsrate niedriger.</p></div></details>
    der Tabellenkalkulation werden aus denselben Konstanten erzeugt und
    von pruefe.py gegen dieses Modell nachgerechnet.
 
-   Rechtsstand 21. August 2026. Alle Beträge in Euro (brutto),
+   Rechtsstand 21. August 2026, Heizungsförderung 25. Dezember 2026.
+   Alle Beträge in Euro (brutto),
    alle Zinssätze und Steigerungsraten als Prozent pro Jahr.
    ===================================================================== */
 
-const STAND = "21. Dezember 2026";
+const STAND = "25. Dezember 2026";
 
 /* ---------------------------------------------------------------------
    1. Gebäudestandards
@@ -1312,8 +1455,9 @@ function deckungsgrad(standard, flaeche, mitBev) {
    4. CO₂-Preis
 
    Bis einschließlich des eingestellten Festpreisjahres gilt der
-   gesetzlich festgelegte Preis (2026: 55 €/t im Korridor 55–65,
-   2027: 65 €/t). Danach Marktpreis im EU-Emissionshandel ETS 2.
+   eingegebene Preis (2027: 65 €/t, das obere Ende des gesetzlichen
+   Korridors von 55 bis 65 €/t). Er steckt auch im eingegebenen Gas-
+   und Ölpreis. Danach Marktpreis im EU-Emissionshandel ETS 2.
    Der weitere Verlauf ist eine degressive Kurve: am Anfang kräftige
    Steigerung, später abflachend. Stützstellen nach Prognosen des
    Potsdam-Instituts für Klimafolgenforschung, der EU-Kommission,
@@ -1338,18 +1482,17 @@ const CO2_STUETZ_MARKT = [
   [2045, 320], [2048, 360], [2050, 390], [2055, 440], [2060, 460]
 ];
 
-/* Bis 2026 und bis zum Ende des gesetzlichen Festpreises gilt der
-   jeweils eingegebene Wert; danach wird zwischen dem letzten
-   Festpreisjahr und den Marktstützstellen linear interpoliert.
-   Mit den Voreinstellungen (2026 = 55 €/t, 2027 = 65 €/t) ergibt das
-   für 2028 rund 73 €/t und für 2029 rund 82 €/t – verträglich mit
-   dem verschobenen ETS-2-Start 2028 und den erwarteten Startpreisen
-   von 50 bis 90 €/t. */
+/* Bis zum Ende des gesetzlichen Festpreises gilt der eingegebene Wert;
+   danach wird zwischen dem letzten Festpreisjahr und den späteren
+   Marktstützstellen linear interpoliert. Mit den Voreinstellungen
+   (2027 = 65 €/t) ergibt das für 2028 rund 73 €/t und für 2029 rund
+   82 €/t – verträglich mit dem verschobenen ETS-2-Start 2028 und den
+   erwarteten Startpreisen von 50 bis 90 €/t. */
 function co2Preis(jahr, e) {
   const f = e.co2Faktor;
-  if (jahr <= 2026) return e.co2Preis * f;
   if (jahr <= e.co2FestpreisBis) return e.co2Preis2027 * f;
-  const s = [[e.co2FestpreisBis, e.co2Preis2027]].concat(CO2_STUETZ_MARKT);
+  const s = [[e.co2FestpreisBis, e.co2Preis2027]]
+    .concat(CO2_STUETZ_MARKT.filter(p => p[0] > e.co2FestpreisBis));
   for (let i = 0; i < s.length - 1; i++) {
     if (jahr <= s[i + 1][0]) {
       const t = (jahr - s[i][0]) / (s[i + 1][0] - s[i][0]);
@@ -1360,10 +1503,71 @@ function co2Preis(jahr, e) {
 }
 
 /* ---------------------------------------------------------------------
+   4a. Klimaneutrale Brennstoffe
+
+   BIOTREPPE: § 43 Abs. 1 Gebäudemodernisierungsgesetz. Wer nach dem
+   29. Juli 2026 in ein bestehendes Gebäude eine Gas- oder Ölheizung
+   einbaut, muss einen Mindestanteil der Wärme mit klimaneutralen
+   Brennstoffen erzeugen: 10 % ab 2029, 15 % ab 2030, 30 % ab 2035,
+   60 % ab 2040. Der Rechner vergleicht mit einer NEUEN Heizung, die
+   Pflicht gilt hier also immer.
+
+   QUOTE: geplante Grüngas- und Grünheizölquote für die Lieferanten
+   (§ 42a Gebäudemodernisierungsgesetz). Das Gesetz kündigt sie nur an.
+   Der Verlauf stammt aus den Eckpunkten des Bundesministeriums für
+   Wirtschaft und Energie vom Oktober 2026 und ist NOCH KEIN GESETZ.
+   Nach 2045 bleibt es bei 100 %.
+
+   Die Quote soll auf die Biotreppe angerechnet werden. Es zählt
+   deshalb in jedem Jahr der höhere der beiden Anteile, nicht die
+   Summe. Beide lassen sich einzeln abschalten.
+--------------------------------------------------------------------- */
+const BIOTREPPE = [[2029, 10], [2030, 15], [2035, 30], [2040, 60]];
+const QUOTE = {
+  ab: 2028,
+  prozent: [1, 2, 5, 7, 10, 13, 16, 20, 26, 32, 38, 44, 50, 60, 70, 80, 90, 100]
+};
+/* Preis des klimaneutralen Gases (Feld gruenMal): so viel mal Erdgas MIT
+   CO₂-Preis. 1,4 folgt aus der amtlichen Projektion – Umweltbundesamt,
+   Rahmendaten und Endverbrauchspreise für die Treibhausgas-Projektionen
+   2026, 3. Auflage (Mai 2026), Tabellen 12 und 15, Haushalte: Biomethan
+   zu Erdgas 171 : 120 (2030), 189 : 134 (2035), 209 : 148 (2040),
+   236 : 170 (2045). Das Verhältnis ist dasselbe, ob mit oder ohne
+   Inflation, Mehrwertsteuer oder Umrechnung auf den Brennwert gerechnet
+   wird. Hohes Szenario: 1,8 (Fraunhofer ISI, März 2026: 1,81 im Jahr
+   2030 und 1,85 im Jahr 2045).
+
+   Für klimaneutrales HEIZÖL gibt es keinen belegten Preis. Ohne Eingabe
+   (Feld gruenMalOel leer) rechnet das Modell dort keinen Anteil und
+   keine Mehrkosten – die Ölheizung sieht dann zu günstig aus, und die
+   Anwendung sagt das direkt beim Ergebnis. */
+const GRUEN_HOCH = 1.8;
+
+function treppe(jahr) {
+  return BIOTREPPE.reduce((a, s) => jahr >= s[0] ? s[1] / 100 : a, 0);
+}
+function quote(jahr) {
+  if (jahr < QUOTE.ab) return 0;
+  return QUOTE.prozent[Math.min(jahr - QUOTE.ab, QUOTE.prozent.length - 1)] / 100;
+}
+/* Anteil klimaneutraler Brennstoffe in einem Jahr. mal: Preisverhältnis
+   des Brennstoffs; ohne Preis kein Anteil. */
+function gruenAnteil(jahr, e, mal) {
+  if (!(mal > 0)) return 0;
+  return Math.max(e.bioRechnen ? treppe(jahr) : 0, e.quoteRechnen ? quote(jahr) : 0);
+}
+/* Mehrpreis je kWh gegenüber dem Brennstoff OHNE CO₂-Preis; auf den
+   klimaneutralen Anteil fällt kein CO₂-Preis an. ohne: Preis ohne
+   CO₂-Preis, co2: CO₂-Preis je kWh, beides im selben Jahr. */
+function gruenMehr(ohne, co2, mal) {
+  return Math.max(0, mal * (ohne + co2) - ohne);
+}
+
+/* ---------------------------------------------------------------------
    5. Bundesförderung für effiziente Gebäude – Heizungsförderung
 
-   Stand nach dem Gebäudeenergie-Modernisierungsgesetz (GModG),
-   Beschluss vom 10.07.2026, Konditionen ab 21.07.2026:
+   Förderrichtlinie BEG EM vom 17.08.2026 (BAnz AT 27.08.2026 B1),
+   in Kraft mit Wirkung vom 21.07.2026, Nummern 8.3.1 und 8.4:
 
    · Höchstbetrag förderfähiger Kosten der ersten Wohneinheit 28.000 €,
      ab 01.02.2027 halbjährlich um 750 € sinkend.
@@ -1372,33 +1576,37 @@ function co2Preis(jahr, e) {
    · Effizienzbonus (5 % für natürliche Kältemittel) und
      Emissionsminderungszuschlag sind zum 21.07.2026 ERSATZLOS
      ENTFALLEN. Wer damit noch rechnet, rechnet zu günstig.
-   · Wertschöpfungsbonus: Nach den Eckpunkten der Bundesregierung vom
-     08.07.2026 soll die Grundförderung für Wärmepumpen ab 2027 von 30 %
-     auf 15 % sinken; Geräte mit mindestens 15 % Wertschöpfung in der EU
-     sollen 15 % Wertschöpfungsbonus erhalten und damit wieder auf 30 %
-     kommen. Die gesetzliche Regelung steht aus. Die Tabelle führt die
-     angekündigte Aufteilung (grund + wsb); gerechnet wird mit der Summe,
-     also in jedem Halbjahr mit 30 % Grundförderung.
+   · Wertschöpfungsbonus: Die Grundförderung für Wärmepumpen sinkt ab dem
+     ersten Quartal 2027 von 30 % auf 15 % (Nr. 8.4.1 Buchstabe c); Geräte
+     mit Ursprung in der EU erhalten 15 Prozentpunkte Bonus (Nr. 8.4.6) und
+     bleiben so bei 30 %. Das Bundeswirtschaftsministerium plant den Start
+     zum 01.07.2027, die Einzelheiten stehen noch aus. Die Tabelle führt
+     die Aufteilung (grund + wsb); gerechnet wird mit der Summe, also in
+     jedem Halbjahr mit 30 % Grundförderung.
    · Einkommensbonus nur für selbstnutzende Eigentümer, gestaffelt
      nach zu versteuerndem Haushaltseinkommen.
    · Höchstsatz 70 %, bei einem zu versteuernden Einkommen bis
      30.000 € 80 %.
+
+   jahr: In diesem Jahr beginnt die Rechnung. Die Stufen wechseln am
+   1. Februar und am 1. August; ein Antrag im Januar 2027 zählt noch zum
+   2. Halbjahr 2026, deshalb beginnt auch diese Zeile 2027.
 --------------------------------------------------------------------- */
 const PERIODEN = [
-  { id: 0, label: "2. Halbjahr 2026 (ab 21.07.)", cap: 28000, klima: 16, grund: 30, wsb: 0 },
-  { id: 1, label: "1. Halbjahr 2027",             cap: 27250, klima: 12, grund: 15, wsb: 15 },
-  { id: 2, label: "2. Halbjahr 2027",             cap: 26500, klima:  8, grund: 15, wsb: 15 },
-  { id: 3, label: "1. Halbjahr 2028",             cap: 25750, klima:  4, grund: 15, wsb: 15 },
-  { id: 4, label: "2. Halbjahr 2028",             cap: 25000, klima:  0, grund: 15, wsb: 15 },
-  { id: 5, label: "1. Halbjahr 2029",             cap: 24250, klima:  0, grund: 15, wsb: 15 },
-  { id: 6, label: "2. Halbjahr 2029",             cap: 23500, klima:  0, grund: 15, wsb: 15 },
-  { id: 7, label: "1. Halbjahr 2030",             cap: 22750, klima:  0, grund: 15, wsb: 15 },
-  { id: 8, label: "2. Halbjahr 2030",             cap: 22000, klima:  0, grund: 15, wsb: 15 },
+  { id: 0, label: "2. Halbjahr 2026 (ab 21.07.)", jahr: 2027, cap: 28000, klima: 16, grund: 30, wsb: 0 },
+  { id: 1, label: "1. Halbjahr 2027",             jahr: 2027, cap: 27250, klima: 12, grund: 15, wsb: 15 },
+  { id: 2, label: "2. Halbjahr 2027",             jahr: 2027, cap: 26500, klima:  8, grund: 15, wsb: 15 },
+  { id: 3, label: "1. Halbjahr 2028",             jahr: 2028, cap: 25750, klima:  4, grund: 15, wsb: 15 },
+  { id: 4, label: "2. Halbjahr 2028",             jahr: 2028, cap: 25000, klima:  0, grund: 15, wsb: 15 },
+  { id: 5, label: "1. Halbjahr 2029",             jahr: 2029, cap: 24250, klima:  0, grund: 15, wsb: 15 },
+  { id: 6, label: "2. Halbjahr 2029",             jahr: 2029, cap: 23500, klima:  0, grund: 15, wsb: 15 },
+  { id: 7, label: "1. Halbjahr 2030",             jahr: 2030, cap: 22750, klima:  0, grund: 15, wsb: 15 },
+  { id: 8, label: "2. Halbjahr 2030",             jahr: 2030, cap: 22000, klima:  0, grund: 15, wsb: 15 },
   /* Ab 2031 bleiben die Foerderbedingungen unveraendert - der Deckel von
      22.000 EUR sinkt nicht weiter. Die eigene Periode gibt es trotzdem,
      damit dieser Rechner dasselbe Jahresraster zeigt wie der
      WP-PV-Foerderrechner; hier aendert sich ab 2031 nichts. */
-  { id: 9, label: "ab 2031",                      cap: 22000, klima:  0, grund: 15, wsb: 15 }
+  { id: 9, label: "ab 2031",                      jahr: 2031, cap: 22000, klima:  0, grund: 15, wsb: 15 }
 ];
 
 /* Einkommensstufen des Einkommensbonus (zu versteuerndes Einkommen) */
@@ -1445,7 +1653,7 @@ function berechneFoerderung(e) {
   if (!an) stufe = "Förderung nicht in Anspruch genommen";
   const klimaMoeglich = ALTHEIZUNGEN[e.altheizung].klima;
   const klima = (an && klimaMoeglich && e.selbstnutzung) ? p.klima : 0;
-  /* Wertschöpfungsbonus: Regelung steht aus, gerechnet wird mit der
+  /* Wertschöpfungsbonus: Einzelheiten stehen aus, gerechnet wird mit der
      vollen Grundförderung von 30 % (siehe PERIODEN). */
   const wsb  = an ? p.wsb : 0;
   const maxSatz = (e.selbstnutzung && zveEff <= 30000) ? 80 : 70;
@@ -1470,19 +1678,25 @@ function berechneFoerderung(e) {
    Heizöl: 2,66 kg CO₂ je Liter – chemisch (0,845 kg/l, 86 % Kohlenstoff)
    wie amtlich (EBeV 2030, 74 t CO₂/TJ) derselbe Wert.
 
-   Erdgas: Der amtliche Faktor 0,2016 kg CO₂/kWh bezieht sich auf den
-   HEIZWERT. Gasrechnungen rechnen aber BRENNWERT-Kilowattstunden ab,
-   und auf diese wendet das Modell den Faktor an. Je Rechnungs-kWh sind
-   es deshalb 0,2016 × 0,902 = 0,182 kg. Wer hier 0,202 ansetzt,
-   überzeichnet die CO₂-Kosten der Gasheizung um elf Prozent.
+   Bezug: Alle Energiemengen und Nutzungsgrade sind auf den HEIZWERT
+   bezogen – Gas 10,0 kWh je Kubikmeter am Zähler, Heizöl 10 kWh je Liter.
+   Die Gasrechnung zählt dagegen BRENNWERT-Kilowattstunden:
+     kWh Heizwert = kWh der Rechnung × 0,901 (= 1 ÷ 1,11, § 9 Abs. 2
+     Heizkostenverordnung).
+   Gaspreis und CO₂-Faktor gelten je kWh der Rechnung. Kosten und CO₂
+   rechnet das Modell deshalb mit rechnungGas = endGas ÷ 0,901.
+
+   Erdgas: amtlich 0,2016 kg CO₂ je kWh Heizwert, das sind je kWh der
+   Rechnung 0,2016 × 0,901 = 0,182 kg. Wer 0,202 auf Rechnungs-kWh
+   ansetzt, überzeichnet die CO₂-Kosten der Gasheizung um elf Prozent.
 --------------------------------------------------------------------- */
 const F_OEL_LITER = 0.00266;    /* t CO₂ je Liter Heizöl               */
-const F_GAS_KWH   = 0.000182;   /* t CO₂ je abgerechneter kWh (Hs)     */
+const F_GAS_KWH   = 0.000182;   /* t CO₂ je kWh der Gasrechnung        */
+const HEIZWERT_ANTEIL = 0.901;  /* kWh Heizwert je kWh der Gasrechnung */
 
-/* Netzentgelte nach § 14a EnWG. Quelle: EWR Netz GmbH, „Vorläufige
-   Netzentgelte Strom ab 01.01.2027 (vorläufig zum 15.10.2026)",
-   Preisblatt 3, NG_S_144_10|26, Seiten 4 bis 6; die verbindlichen
-   Entgelte 2027 können davon abweichen.
+/* Netzentgelte nach § 14a EnWG. Quelle: EWR Netz GmbH, „Netzentgelte
+   Strom ab 01.01.2027", endgültiges Preisblatt 3, NG_S_144_12|26,
+   Seiten 3 bis 5.
    Alle Werte NETTO — das Preisblatt sagt ausdrücklich „zuzüglich
    Konzessionsabgabe, den aktuell gültigen gesetzlichen Umlagen sowie der
    Umsatzsteuer (zzt. 19 %)". Im Modell wird durchgängig auf brutto
@@ -1543,7 +1757,7 @@ const MODUL3_AUFSCHLAG = MODUL3_HOCH - NETZENTGELT_SLP;   /* 8,80 ct */
    Netzentgeltreduzierung für ein steuerbares Gerät mit SEPARATEM ZÄHLPUNKT
    geschlossen hat, zahlt weiterhin diesen Arbeitspreis — für
    Elektro-Speicherheizung, Wärmepumpe und Elektromobilität gleichermaßen
-   (Preisblatt 3, Seite 4). Er liegt unter dem Modul-2-Preis von 3,52 ct.
+   (Preisblatt 3, Seite 3). Er liegt unter dem Modul-2-Preis von 3,52 ct.
    Die Regelung läuft nach der Festlegung BK6-22-300 der Bundesnetzagentur
    bis zum 31.12.2028; ein freiwilliger Wechsel in das neue System ist
    jederzeit möglich, ab 01.01.2029 ist er Pflicht. */
@@ -1596,13 +1810,13 @@ const VORGABE = {
 
      Die Waermemenge folgt aus Menge und Temperaturhub:
        Q = Personen × Liter/Tag × 365 × 1,163 Wh/(l·K) × Spreizung
-     Bei 35 Litern und 30 Kelvin sind das 446 kWh je Person und Jahr.
+     Bei 35 Litern und 35 Kelvin sind das 520 kWh je Person und Jahr.
 
      Nicht enthalten: Speicher- und Zirkulationsverluste. Wer eine
      Zirkulationsleitung hat, traegt die Liter entsprechend hoeher ein. */
   personen: 3,                    /* Personen im Haushalt                     */
   wwLiter: 35,                    /* Liter Warmwasser je Person und Tag       */
-  wwSpreizung: 30,                /* Kelvin zwischen Kalt- und Warmwasser     */
+  wwSpreizung: 35,                /* Kelvin zwischen Kalt- und Warmwasser     */
 
   /* B Investition */
   kostenbasis: "Kostenblatt",     /* "Kostenblatt" | "Formel" | "Manuell" */
@@ -1629,6 +1843,8 @@ const VORGABE = {
 
   /* D Energiepreise – Stand 10. Dezember 2026 (Gas und Öl nach der
      Marktlage vom August 2026, Strom als Neukunden-Festpreis 2027).
+     Sie gelten für 2027. Beginnt die Rechnung wegen eines späteren
+     Antrags später, sind sie bis dahin schon gestiegen (versatz).
      Der Iran-Konflikt um die Straße von Hormus hat die Großhandelspreise
      im Juli 2026 um 18 bis 20 Prozent nach oben getrieben; auch die
      2027er-Terminkontrakte liegen 11 bis 12 Prozent höher – die Störung
@@ -1647,7 +1863,7 @@ const VORGABE = {
      nicht der Bestands-Durchschnitt von 37 ct (Regel: immer mit dem
      erreichbaren Festpreis rechnen, auf beiden Seiten des Vergleichs).
      Er enthält die Preisbestandteile 2027 für Worms, netto je kWh:
-     Netzentgelt 8,81 ct (vorläufiges Preisblatt der EWR Netz),
+     Netzentgelt 8,81 ct (Preisblatt der EWR Netz),
      Stromsteuer 0,10 ct, Aufschlag für besondere Netznutzung (§ 19
      StromNEV) 2,027 ct, Offshore-Netzumlage 1,143 ct, KWKG-Umlage
      0,451 ct und Konzessionsabgabe 1,59 ct (EWR Netz, Worms), zusammen
@@ -1662,13 +1878,45 @@ const VORGABE = {
      „Wärmepumpen-Qualitätssicherung im Bestand“ (77 Anlagen, veröffent-
      licht 11/2025) für Luft/Wasser in Bestandsgebäuden; Spanne 2,6–5,4.
      Eine sorgfältig ausgelegte Neuanlage mit Flächenheizung darf mehr
-     ansetzen – dafür ist das Eingabefeld da. */
-  jaz: 3.4, brennwertGas: 11.5, wirkungsgradGas: 96,
-  brennwertOel: 10.7, wirkungsgradOel: 92,
+     ansetzen – dafür ist das Eingabefeld da.
 
-  /* F CO₂ und Wartung */
-  co2Preis: 55, co2Preis2027: 65, co2FestpreisBis: 2027, co2Faktor: 1.0,
-  wartungWP: 200, wartungGas: 230, wartungOel: 350,
+     Nutzungsgrad der neuen Heizung, bezogen auf den HEIZWERT:
+       Gas, Heizen      102 % (Fraunhofer ISE im Projekt Ariadne, Juni
+                        2024); 92 % der Gasrechnung
+       Gas, Warmwasser  78 % = 100 ÷ 1,28 (Brennwert-Therme nach den
+                        Regeln zur Datenaufnahme im Wohngebäudebestand,
+                        BAnz AT 21.05.2015 B2, Tabelle 4); 70 % der
+                        Gasrechnung
+       Heizöl           98 %, für Heizen und Warmwasser zusammen: 0,984-mal
+                        die neue Gasheizung (zusammen 99,9 %). Verhältnis
+                        aus dem BDEW-Heizkostenvergleich Altbau 2021,
+                        Einfamilienhaus: Öl 100,3 %, Gas 101,9 %
+
+     Heizwert von Erdgas: 10,0 kWh je Kubikmeter am Zähler in Worms =
+     Brennwert 11,53 (EWR Netz, Mittel Januar 2025 bis Oktober 2026)
+     × 0,901 × Zustandszahl 0,96. */
+  jaz: 3.4, heizwertGas: 10.0, wirkungsgradGas: 102, wirkungsgradGasWW: 78,
+  heizwertOel: 10.0, wirkungsgradOel: 98,
+
+  /* F CO₂-Preis und klimaneutrale Brennstoffe (Abschnitte 4 und 4a) */
+  co2Preis2027: 65, co2FestpreisBis: 2027, co2Faktor: 1.0,
+  /* Die Preise je Tonne sind ohne Mehrwertsteuer. Auf der Gas- und
+     Ölrechnung kommen 19 % dazu: Entgelt ist „alles, was den Wert der
+     Gegenleistung bildet" (§ 10 Abs. 1 Umsatzsteuergesetz), die Steuer
+     beträgt 19 Prozent davon (§ 12 Abs. 1). Alle übrigen Beträge
+     enthalten die Mehrwertsteuer schon. */
+  co2Mwst: 1.19,                  /* mal CO₂-Preis                            */
+  bioRechnen: true,               /* Pflicht für neue Heizungen, § 43 GModG   */
+  quoteRechnen: true,             /* geplante Quote, § 42a GModG, noch kein Gesetz */
+  gruenMal: 1.4,                  /* klimaneutrales Gas: mal Erdgas mit CO₂-Preis */
+  gruenMalOel: 0,                 /* klimaneutrales Heizöl; 0 = kein belegter Preis */
+
+  /* G Wartung und Rücklagen. Übliche Preise in Worms, Euro im Jahr:
+       Wärmepumpe   400
+       Gasheizung   330 = 250 Wartung + 80 Schornsteinfeger
+       Ölheizung    530 = 250 Wartung + 80 Schornsteinfeger
+                          + 200 Kesselreinigung */
+  wartungWP: 400, wartungGas: 330, wartungOel: 530,
 
   /* Die Rücklage der Wärmepumpe rechnet bewusst auf die Investition
      NACH Förderung: Beim Ersatz in 15 bis 20 Jahren ist mit deutlich
@@ -1680,9 +1928,9 @@ const VORGABE = {
      (Entscheid vom 23.08.2026). */
   ruecklageWP: 2.5, ruecklageFossil: 1.5,
 
-  /* G Strombezug */
+  /* H Strombezug */
   /* Separater Zählpunkt für die Wärmepumpe (Kaskadenzählung).
-     · struktureller Vorteil nach dem vorläufigen Preisblatt der EWR Netz
+     · struktureller Vorteil nach dem endgültigen Preisblatt der EWR Netz
        ab 01.01.2027 (Preisblatt 3 und 8) = Netzentgelt 3,09 statt
        8,81 ct plus Konzessionsabgabe 0,11 (Sondervertragskunden) statt
        1,59 ct (Gemeinde bis 100.000 Einwohner, Worms) = 7,20 ct netto
@@ -1775,18 +2023,24 @@ const VORGABE = {
      diesen Fenstern sperrt, traegt hier 0 ein. */
   modul3Hochlast: 9,              /* % des Netzbezugs im Hochlastfenster     */
 
-  /* H Photovoltaik */
+  /* I Photovoltaik */
   pvGenutzt: true, bev: true, deckungManuell: 0, lcoe: 0.10,
 
-  /* I Finanzparameter */
+  /* J Finanzparameter */
   zins: 3.0
 };
 
 /* ---------------------------------------------------------------------
    8. Kern der Rechnung
 --------------------------------------------------------------------- */
-const STARTJAHR = 2026;
+/* Erstes Jahr der Rechnung. Für dieses Jahr gelten die eingegebenen
+   Energiepreise und der eingegebene CO₂-Preis. */
+const STARTJAHR = 2027;
 const JAHRE = 30;
+/* Wer den Antrag erst 2028 oder später stellt, baut auch später um. Bis
+   dahin sind Gas-, Öl- und Strompreis gestiegen, ebenso CO₂-Preis und
+   Anteil klimaneutraler Brennstoffe. versatz: Jahre nach STARTJAHR. */
+function versatz(e) { return PERIODEN[e.periode].jahr - STARTJAHR; }
 
 function rechne(e) {
   const st = STANDARDS[e.standard];
@@ -1857,20 +2111,23 @@ function rechne(e) {
   const investWPNetto = investWP - f.zuschuss;
 
   /* --- Energiemengen ---------------------------------------------- */
-  const endGas = Q / (e.wirkungsgradGas / 100);          /* kWh Erdgas       */
+  /* Gasheizung: Warmwasser hat einen eigenen, schlechteren Nutzungsgrad */
+  const endGas = qHeiz / (e.wirkungsgradGas / 100)
+               + qWW / (e.wirkungsgradGasWW / 100);      /* kWh Heizwert     */
+  const rechnungGas = endGas / HEIZWERT_ANTEIL;          /* kWh Gasrechnung  */
   const endOelKwh = Q / (e.wirkungsgradOel / 100);       /* kWh Heizöl       */
-  const endOelLiter = endOelKwh / e.brennwertOel;        /* Liter Heizöl     */
+  const endOelLiter = endOelKwh / e.heizwertOel;         /* Liter Heizöl     */
   const stromWP = Q / e.jaz;                             /* kWh Strom        */
-  const gasM3 = endGas / e.brennwertGas;                 /* m³ Erdgas        */
+  const gasM3 = endGas / e.heizwertGas;                  /* m³ am Gaszähler  */
 
   /* --- Preise ohne CO₂-Anteil -------------------------------------
      Der eingegebene Gas- beziehungsweise Ölpreis ist der Preis der
-     Rechnung, also einschließlich der CO₂-Abgabe. Für die Fortschreibung
-     wird der CO₂-Anteil herausgerechnet und über die CO₂-Kurve eigens
-     berechnet, sonst zählt er doppelt. */
-  const fOelKwh = F_OEL_LITER / e.brennwertOel;          /* t CO₂ je kWh Öl  */
-  const pGasNetto = e.gaspreis - e.co2Preis * F_GAS_KWH;
-  const pOelNetto = e.oelpreis / e.brennwertOel - e.co2Preis * fOelKwh;
+     Rechnung von 2027, also einschließlich der CO₂-Abgabe. Für die
+     Fortschreibung wird der CO₂-Anteil herausgerechnet und über die
+     CO₂-Kurve eigens berechnet, sonst zählt er doppelt. */
+  const fOelKwh = F_OEL_LITER / e.heizwertOel;           /* t CO₂ je kWh Öl  */
+  const pGasNetto = e.gaspreis - e.co2Preis2027 * F_GAS_KWH * e.co2Mwst;
+  const pOelNetto = e.oelpreis / e.heizwertOel - e.co2Preis2027 * fOelKwh * e.co2Mwst;
 
   /* --- Strompreis der Wärmepumpe ---------------------------------- */
   let pWP = e.wpStrompreisManuell > 0 ? e.wpStrompreisManuell
@@ -1944,30 +2201,46 @@ function rechne(e) {
   else if (e.paragraf14a === "Modul 1 + 3") ersparnis14a = modul3Eff;
 
   /* --- Jahresreihe ------------------------------------------------ */
+  /* Ein Jahr eines Brennstoffs, drei Posten: der Brennstoff ohne
+     CO₂-Preis, der CO₂-Preis auf den fossilen Anteil und der Mehrpreis
+     des klimaneutralen Anteils. mehr: was klimaneutrale Brennstoffe
+     unter dem Strich kosten, verglichen mit rein fossilem Brennstoff
+     samt CO₂-Preis. */
+  const brennstoffJahr = (kwh, ohne, tonnen, co2, anteil, mal) => {
+    const co2Kwh = tonnen * co2 * e.co2Mwst;
+    const aufpreis = anteil > 0 ? anteil * gruenMehr(ohne, co2Kwh, mal) : 0;
+    return { kosten: kwh * (ohne + (1 - anteil) * co2Kwh + aufpreis),
+             mehr: kwh * (aufpreis - anteil * co2Kwh),
+             tonnen: kwh * (1 - anteil) * tonnen };
+  };
+  const spaeter = versatz(e);
   const reihe = [];
   for (let n = 1; n <= JAHRE; n++) {
-    const jahr = STARTJAHR + n - 1;
-    const fFossil = Math.pow(1 + e.steigerungFossil / 100, n - 1);
-    const fStrom  = Math.pow(1 + e.steigerungStrom  / 100, n - 1);
+    const jahr = STARTJAHR + spaeter + n - 1;
+    const fFossil = Math.pow(1 + e.steigerungFossil / 100, spaeter + n - 1);
+    const fStrom  = Math.pow(1 + e.steigerungStrom  / 100, spaeter + n - 1);
     const co2 = co2Preis(jahr, e);
+    const anteilGas = gruenAnteil(jahr, e, e.gruenMal);
+    const anteilOel = gruenAnteil(jahr, e, e.gruenMalOel);
 
-    const brennGas = endGas * pGasNetto * fFossil;
-    const brennOel = endOelKwh * pOelNetto * fFossil;
-    const co2Gas = endGas * F_GAS_KWH * co2;
-    const co2Oel = endOelKwh * fOelKwh * co2;
+    const gas = brennstoffJahr(rechnungGas, pGasNetto * fFossil, F_GAS_KWH, co2,
+                               anteilGas, e.gruenMal);
+    const oel = brennstoffJahr(endOelKwh, pOelNetto * fFossil, fOelKwh, co2,
+                               anteilOel, e.gruenMalOel);
 
     const stromKosten = stromWP * ((1 - s) * pWP * fStrom + s * e.lcoe);
 
-    const kostenGas = brennGas + co2Gas + e.gasGrundpreis + e.wartungGas
+    const kostenGas = gas.kosten + e.gasGrundpreis + e.wartungGas
                     + e.ruecklageFossil / 100 * investGas;
-    const kostenOel = brennOel + co2Oel + e.wartungOel
+    const kostenOel = oel.kosten + e.wartungOel
                     + e.ruecklageFossil / 100 * investOel;
     const kostenWP  = stromKosten + zusatzZaehler + e.wartungWP
                     + e.ruecklageWP / 100 * investWPNetto - ersparnis14a * fStrom;
 
     reihe.push({
-      jahr, n, co2,
-      pGas: pGasNetto * fFossil, pOel: pOelNetto * fFossil * e.brennwertOel,
+      jahr, n, co2, anteilGas, anteilOel,
+      mehrGas: gas.mehr, mehrOel: oel.mehr, tGas: gas.tonnen, tOel: oel.tonnen,
+      pGas: pGasNetto * fFossil, pOel: pOelNetto * fFossil * e.heizwertOel,
       pStrom: pWP * fStrom,
       kostenGas, kostenOel, kostenWP,
       sparGas: kostenGas - kostenWP, sparOel: kostenOel - kostenWP
@@ -1989,8 +2262,12 @@ function rechne(e) {
       wgkGas: wgk(investGas, reihe.slice(0, jahre).map(r => r.kostenGas), Q, e.zins),
       wgkOel: wgk(investOel, reihe.slice(0, jahre).map(r => r.kostenOel), Q, e.zins),
       wgkWP:  wgk(investWPNetto, reihe.slice(0, jahre).map(r => r.kostenWP), Q, e.zins),
-      co2Gas: endGas * F_GAS_KWH * jahre,
-      co2Oel: endOelKwh * fOelKwh * jahre
+      /* CO₂ aus dem fossilen Anteil, in Tonnen, und Mehrkosten durch
+         klimaneutrale Brennstoffe in Euro, beides Summe der Jahre */
+      co2Gas:  reihe.slice(0, jahre).reduce((a, r) => a + r.tGas, 0),
+      co2Oel:  reihe.slice(0, jahre).reduce((a, r) => a + r.tOel, 0),
+      mehrGas: reihe.slice(0, jahre).reduce((a, r) => a + r.mehrGas, 0),
+      mehrOel: reihe.slice(0, jahre).reduce((a, r) => a + r.mehrOel, 0)
     };
   };
 
@@ -1999,7 +2276,7 @@ function rechne(e) {
     Q, qHeiz, qWW, q14, spez, heizlast, vbh, deckung,
     bedarfAusStrom: e.stromWPManuell > 0 && e.waermebedarfManuell <= 0,
     /* Mengen */
-    endGas, gasM3, endOelKwh, endOelLiter, stromWP,
+    endGas, rechnungGas, gasM3, endOelKwh, endOelLiter, stromWP,
     /* Investition */
     investWP, investGas, investOel, investWPNetto,
     kbWP, kbGas, kbOel, fmWP, fmGas, fmOel,
@@ -2010,7 +2287,11 @@ function rechne(e) {
     pGasNetto, pOelNetto, pWP, deckungAnteil: s,
     modul1: modul1Eff, modul2: modul2Eff, modul3: modul3Eff, modul3Gewinn, modul3Verlust, altregelung,
     ersparnis14a, zusatzZaehler,
+    /* Klimaneutrale Brennstoffe: gerechnet oder nicht */
+    gruenGas: e.gruenMal > 0 && (e.bioRechnen || e.quoteRechnen),
+    gruenOel: e.gruenMalOel > 0 && (e.bioRechnen || e.quoteRechnen),
     /* Reihen */
+    startjahr: STARTJAHR + spaeter,
     reihe, cf0Gas, cf0Oel,
     k20: kennzahlen(20), k30: kennzahlen(30)
   };
@@ -2083,6 +2364,10 @@ const SZENARIEN = [
   { id: "stromTief",  aend: [{ feld: "strompreis", faktor: 0.75 }] },
   { id: "co2Hoch",    aend: [{ feld: "co2Faktor",  faktor: 2 }] },
   { id: "co2Tief",    aend: [{ feld: "co2Faktor",  faktor: 0.5 }] },
+  { id: "gruenHoch",  aend: [{ feld: "gruenMal",   wert: GRUEN_HOCH }] },
+  { id: "ohneQuote",  aend: [{ feld: "quoteRechnen", wert: false }] },
+  { id: "ohneGruen",  aend: [{ feld: "quoteRechnen", wert: false },
+                             { feld: "bioRechnen",   wert: false }] },
   { id: "jazHoch",    aend: [{ feld: "jaz",        wert: 4.5 }] },
   { id: "jazTief",    aend: [{ feld: "jaz",        wert: 2.8 }] },
   { id: "ohneFoerd",  aend: [{ feld: "foerderungNutzen", wert: false }] },
@@ -2142,8 +2427,16 @@ function szenarioName(sz, basis) {
       const f0 = rechne(basis).foerderung;
       const f1 = rechne(v).foerderung;
       return "Antrag " + f1.periode.label + " – Fördersatz " +
-             nf0.format(f1.satz) + " statt " + nf0.format(f0.satz) + " %";
+             nf0.format(f1.satz) + " statt " + nf0.format(f0.satz) +
+             " %, Beginn " + f1.periode.jahr + "*";
     }
+    case "gruenHoch":
+      return "Klimaneutrales Gas " + nf1.format(v.gruenMal) + "-mal so teuer wie Erdgas" +
+             (basis.gruenMal > 0 ? " statt " + nf1.format(basis.gruenMal) + "-mal" : "");
+    case "ohneQuote":
+      return "Geplante Quote kommt nicht, nur die Pflicht für neue Heizungen";
+    case "ohneGruen":
+      return "Keine Mehrkosten für klimaneutrale Brennstoffe";
     case "unguenstig":
     case "guenstig": {
       /* Im Kombi-Namen nur die Variantenwerte – die Ausgangswerte stehen
@@ -2174,6 +2467,7 @@ const SENSITIVITAETEN = [
   { feld: "oelpreis",   name: "Ölpreis",                 einheit: "€/l",   werte: [0.90, 1.05, 1.20, 1.35, 1.50, 1.65, 1.80, 2.00] },
   { feld: "strompreis", name: "Haushaltsstrompreis",     einheit: "€/kWh", werte: [0.24, 0.27, 0.2855, 0.33, 0.36, 0.39, 0.43, 0.47] },
   { feld: "co2Faktor",  name: "CO₂-Preis (Faktor)",      einheit: "×",     werte: [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 2.5, 3.0] },
+  { feld: "gruenMal",   name: "Preis für klimaneutrales Gas (Erdgas mit CO₂-Preis = 1)", einheit: "×", werte: [1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.5] },
   { feld: "zins",       name: "Kalkulationszins",        einheit: "%",     werte: [0, 1, 2, 3, 4, 5, 6, 8] }
 ];
 
@@ -2184,9 +2478,9 @@ const nf0 = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 });
 const nf1 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const nf2 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const nf3 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
-/* Strompreise mit bis zu zwei Nachkommastellen in Cent und bis zu vier in
-   Euro: 28,55 ct (0,2855 €/kWh) darf nicht gerundet als 28,5 oder 0,29
-   erscheinen. */
+/* Preise je Kilowattstunde mit bis zu zwei Nachkommastellen in Cent und
+   bis zu vier in Euro: 28,55 ct (0,2855 €/kWh) darf nicht gerundet als
+   28,5 oder 0,29 erscheinen, 0,095 €/kWh nicht als 0,10. */
 const nfCt = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
 const nfKwh = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 
@@ -2334,6 +2628,9 @@ function zeichne() {
   /* --- Kopfergebnis --------------------------------------------------- */
   const g20 = r.k20.gas, o20 = r.k20.oel;
   const besser = g20.npv > 0;
+  /* Klimaneutrale Brennstoffe: eingeschaltet, aber kein Preis bekannt? */
+  const gruenAn = e.bioRechnen || e.quoteRechnen;
+  const oelFehlt = gruenAn && !r.gruenOel, gasFehlt = gruenAn && !r.gruenGas;
   $("#urteil").className = "bignum" + (besser ? "" : " minus");
   $("#urteil").textContent = besser ? "Die Wärmepumpe ist günstiger"
                                     : "Die Gasheizung ist günstiger";
@@ -2344,8 +2641,9 @@ function zeichne() {
   $("#karten").innerHTML = [
     karte("Barwert gegen Gas", eur(g20.npv), "über 20 Jahre, abgezinst mit " +
           nf1.format(e.zins) + " %", g20.npv < 0),
-    karte("Barwert gegen Öl", eur(o20.npv), "über 20 Jahre, abgezinst mit " +
-          nf1.format(e.zins) + " %", o20.npv < 0),
+    karte("Barwert gegen Öl", eur(o20.npv), oelFehlt
+          ? "über 20 Jahre, ohne Mehrkosten für klimaneutrales Heizöl"
+          : "über 20 Jahre, abgezinst mit " + nf1.format(e.zins) + " %", o20.npv < 0),
     karte("Amortisation gegen Gas", jahreText(g20.amort),
           "bis der Mehrpreis eingespielt ist", g20.amort === null),
     karte("Wärmegestehungskosten", nf3.format(r.k20.wgkWP) + " €/kWh",
@@ -2380,6 +2678,37 @@ function zeichne() {
 
   /* --- Investition und Förderung -------------------------------------- */
   const bem = [];
+  if (oelFehlt) {
+    bem.push('<div class="note stop"><span class="tag">Die Ölheizung ist zu günstig ' +
+      "gerechnet.</span> Auch sie braucht einen wachsenden Anteil klimaneutraler " +
+      "Brennstoffe. Einen belegten Preis dafür haben wir nicht gefunden, die " +
+      "Mehrkosten fehlen hier.</div>");
+  }
+  if (gasFehlt) {
+    bem.push('<div class="note stop"><span class="tag">Die Gasheizung ist zu günstig ' +
+      "gerechnet.</span> Für klimaneutrales Gas ist kein Preis eingetragen, die " +
+      "Mehrkosten fehlen hier deshalb.</div>");
+  }
+  if (r.gruenGas && e.quoteRechnen) {
+    const ohne = rechne(Object.assign({}, e, { quoteRechnen: false }));
+    bem.push('<div class="note"><span class="tag">Die geplante Quote für ' +
+      "klimaneutrales Gas ist eingerechnet.</span> Ein Gesetz dafür gibt es noch " +
+      "nicht. Ohne die Quote beträgt der Barwert gegen Gas " +
+      eur(ohne.k20.gas.npv) + ".</div>");
+  }
+  if (!e.bioRechnen) {
+    bem.push('<div class="note"><span class="tag">Die Pflicht für neue Heizungen ist ' +
+      "nicht eingerechnet.</span> Neue Gas- und Ölheizungen brauchen nach § 43 " +
+      "Gebäudemodernisierungsgesetz ab 2029 mindestens 10 % klimaneutrale " +
+      "Brennstoffe, ab 2040 mindestens 60 %.</div>");
+  }
+  if (r.startjahr > STARTJAHR) {
+    bem.push('<div class="note"><span class="tag">Die Rechnung beginnt ' +
+      r.startjahr + ".</span> Energiepreise, CO₂-Preis und der Anteil " +
+      "klimaneutraler Brennstoffe sind bis dahin gestiegen. Was Ihre heutige " +
+      "Heizung bis dahin kostet, ist nicht enthalten. Der Barwert sagt deshalb " +
+      "nicht, ob sich Warten lohnt.</div>");
+  }
   if (f.ueberDeckel > 0) {
     bem.push('<div class="note"><span class="tag">Höchstbetrag erreicht.</span> ' +
       eur(f.ueberDeckel) + " der Investition liegen über den förderfähigen " +
@@ -2453,7 +2782,7 @@ function zeichne() {
     (f.klima ? zeile("&nbsp;&nbsp;Klimageschwindigkeitsbonus", nf0.format(f.klima) + " %") : "") +
     zeile("Zuschuss", "− " + eur(f.zuschuss)) +
     zeile("Wärmepumpe nach Förderung", eur(r.investWPNetto), "total") +
-    (r.heizlast >= 3 && e.investWPManuell <= 0 && !r.formelErsetzt
+    (r.heizlast >= FORMEL_MIN_KW && e.investWPManuell <= 0 && !r.formelErsetzt
       ? zeile(e.kostenbasis === "Formel"
                 ? "Zum Vergleich: BNS-Preistabelle"
                 : "Zum Vergleich: Marktmittel (Kostenkurve)",
@@ -2467,15 +2796,19 @@ function zeichne() {
   $("#energie").innerHTML =
     zeile("Nutzwärmebedarf", nf0.format(r.Q) + " kWh/a") +
     zeile("Heizlast (Richtwert)", nf1.format(r.heizlast) + " kW") +
-    zeile("Erdgas", nf0.format(r.endGas) + " kWh/a · " + nf0.format(r.gasM3) + " m³") +
+    zeile("Erdgas, Heizwert", nf0.format(r.endGas) + " kWh/a · " + nf0.format(r.gasM3) + " m³") +
+    zeile("Erdgas auf der Gasrechnung", nf0.format(r.rechnungGas) + " kWh/a") +
     zeile("Heizöl", nf0.format(r.endOelLiter) + " l/a") +
     zeile("Strom der Wärmepumpe", nf0.format(r.stromWP) + " kWh/a") +
     zeile("davon vom eigenen Dach", nf0.format(r.stromWP * r.deckungAnteil) +
           " kWh/a (" + nf1.format(r.deckung) + " %)") +
-    zeile("CO₂ der Gasheizung", nf1.format(r.endGas * F_GAS_KWH) + " t/a") +
-    zeile("CO₂ der Ölheizung", nf1.format(r.endOelLiter * F_OEL_LITER) + " t/a") +
-    zeile("vermiedenes CO₂ über 20 Jahre", nf0.format(r.endGas * F_GAS_KWH * 20) +
-          " t gegenüber Gas", "total");
+    zeile("CO₂ der Gasheizung", nf1.format(r.reihe[0].tGas) + " t/a") +
+    zeile("CO₂ der Ölheizung", nf1.format(r.reihe[0].tOel) + " t/a") +
+    (r.gruenGas ? zeile("Mehrkosten für klimaneutrales Gas in 20 Jahren",
+                        eur(r.k20.mehrGas)) : "") +
+    (r.gruenOel ? zeile("Mehrkosten für klimaneutrales Heizöl in 20 Jahren",
+                        eur(r.k20.mehrOel)) : "") +
+    zeile("CO₂ der Gasheizung über 20 Jahre", nf0.format(r.k20.co2Gas) + " t", "total");
 
   /* --- Diagramme ------------------------------------------------------ */
   const jahresliste = r.reihe.map(z => z.jahr);
@@ -2506,7 +2839,8 @@ function zeichne() {
   /* --- Jahreswerte ---------------------------------------------------- */
   $("#jahreswerte tbody").innerHTML = r.reihe.map((z, i) =>
     "<tr><th scope=\"row\">" + z.jahr + '</th><td class="num">' +
-    nf0.format(z.co2) + '</td><td class="num">' + eur(z.kostenGas) +
+    nf0.format(z.co2) + '</td><td class="num">' + nf0.format(z.anteilGas * 100) +
+    ' %</td><td class="num">' + eur(z.kostenGas) +
     '</td><td class="num">' + eur(z.kostenOel) + '</td><td class="num">' +
     eur(z.kostenWP) + '</td><td class="num ' + (z.sparGas < 0 ? "neg" : "pos") + '">' +
     eur(z.sparGas) + '</td><td class="num">' + eur(kg[i]) + "</td></tr>").join("");
@@ -2531,7 +2865,7 @@ function zeichne() {
       const a = x.k20.gas.amort;
       const jetzt = Math.abs(e[s.feld] - w) < 1e-9;
       return "<tr" + (jetzt ? ' class="hl"' : "") + '><th scope="row">' +
-        (typeof w === "number" ? (s.feld === "strompreis" ? nfKwh : nf2).format(w) : w) +
+        (typeof w === "number" ? (s.einheit === "€/kWh" ? nfKwh : nf2).format(w) : w) +
         " " + s.einheit +
         '</th><td class="num ' + (x.k20.gas.npv < 0 ? "neg" : "") + '">' +
         eur(x.k20.gas.npv) + '</td><td class="num">' +
@@ -2539,7 +2873,8 @@ function zeichne() {
         (x.k20.oel.npv < 0 ? "neg" : "") + '">' + eur(x.k20.oel.npv) + "</td></tr>";
     }).join("");
     return '<div class="tablewrap"><table><caption>' + s.name +
-      (s.einheit ? " in " + s.einheit : "") + " – Kennzahlen über 20 Jahre</caption>" +
+      (s.einheit && s.einheit !== "×" ? " in " + s.einheit : "") +
+      " – Kennzahlen über 20 Jahre</caption>" +
       '<thead><tr><th scope="col">Wert</th><th scope="col" class="num">Barwert gegen Gas' +
       '</th><th scope="col" class="num">Amortisation</th>' +
       '<th scope="col" class="num">Barwert gegen Öl</th></tr></thead><tbody>' +
@@ -2596,7 +2931,8 @@ function werkseinstellung() {
       else el.value = VORGABE[k];
       return;
     }
-    el.value = el.placeholder === "automatisch" ? "" : VORGABE[k];
+    /* Felder mit Platzhalter („automatisch", „kein Wert") sind ab Werk leer */
+    el.value = el.placeholder ? "" : VORGABE[k];
   });
 }
 /* Der Knopf in der Kopfzeile loest denselben Vorgang aus. Er wird
