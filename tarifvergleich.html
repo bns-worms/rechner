@@ -494,7 +494,7 @@ header.site .wrap{position:relative}
 </div>
 <div class="spalte">
 <div class="feld">
-<div class="labelrow"><label for="f_standard">Zustand des Hauses</label></div>
+<div class="labelrow"><label for="f_standard">Gebäudestandard</label></div>
 <select id="f_standard" data-feld="standard">
 <option value="Passivhaus">Passivhaus</option>
 <option value="Saniert">saniert</option>
@@ -518,7 +518,7 @@ header.site .wrap{position:relative}
 <span class="unit" aria-hidden="true">kWh</span>
 </div>
 </div>
-<div class="tipbox" id="tip_spez">Vorschlag für den gewählten Zustand des Hauses</div>
+<div class="tipbox" id="tip_spez">Vorschlag für den gewählten Gebäudestandard</div>
 <div class="feld">
 <div class="labelrow"><label for="f_wpStrom">Strom für die Wärmepumpe im Jahr</label>
 <button type="button" class="qmark" aria-expanded="false"
@@ -909,7 +909,7 @@ header.site .wrap{position:relative}
 <span class="unit" aria-hidden="true">%</span>
 </div>
 </div>
-<div class="tipbox" id="tip_dWp">Ergibt sich aus Zustand und Größe des Hauses — die Heizung braucht ihren Strom im Winter, die Anlage liefert ihn im Sommer</div>
+<div class="tipbox" id="tip_dWp">Ergibt sich aus Gebäudestandard und Wohnfläche — die Heizung braucht ihren Strom im Winter, die Anlage liefert ihn im Sommer</div>
 </div></fieldset>
       </form>
     </div>
@@ -996,7 +996,7 @@ header.site .wrap{position:relative}
 <span class="unit" aria-hidden="true">ct</span>
 </div>
 </div>
-<div class="tipbox" id="tip_sockel">Für das Netzgebiet Worms eine feste Größe, Stand 2027: Netzentgelt 8,81 + Stromsteuer 0,10 + Aufschlag für besondere Netznutzung 2,03 + Konzessionsabgabe 1,59 + Offshore-Netzumlage 1,14 + KWKG-Umlage 0,45 Cent netto, dazu die Umsatzsteuer. Fällt auf jede zugekaufte Kilowattstunde an. Stromsteuer 0,10 Cent je Kilowattstunde – von Bundestag und Bundesrat bisher nur für 2027 beschlossen; wir rechnen damit weiter, bis das Gesetz geändert wird. Netzentgelt 2027 nach dem vorläufigen Preisblatt der EWR Netz. Ab 2029 plant die Bundesnetzagentur für Haushalte mit eigener Anlage einen Aufschlag auf den Netz-Grundpreis (Entwurf, noch nicht beschlossen).</div>
+<div class="tipbox" id="tip_sockel">Für das Netzgebiet Worms eine feste Größe, Stand 2027: Netzentgelt 8,81 + Stromsteuer 0,10 + Aufschlag für besondere Netznutzung 2,03 + Konzessionsabgabe 1,59 + Offshore-Netzumlage 1,14 + KWKG-Umlage 0,45 Cent netto, dazu die Umsatzsteuer. Fällt auf jede zugekaufte Kilowattstunde an. Stromsteuer 0,10 Cent je Kilowattstunde – von Bundestag und Bundesrat bisher nur für 2027 beschlossen; wir rechnen damit weiter, bis das Gesetz geändert wird. Netzentgelt 2027 nach dem vorläufigen Preisblatt der EWR Netz. Ab 2029 zahlen Haushalte mit eigener Anlage einen Aufschlag von 70 bis 90 % auf den Netz-Grundpreis (Bundesnetzagentur, Beschluss vom 23. Dezember 2026). Er ist bei jedem Stromtarif gleich und ändert den Vergleich nicht.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_normGebuehr">Gebühr des Anbieters im Jahr</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_normGebuehr" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Gebühr des Anbieters im Jahr">?</button></div>
 <div class="unitwrap">
@@ -1344,11 +1344,11 @@ header.site .wrap{position:relative}
         Gründen von Haushalten <em>ohne</em> eigene Solaranlage und ohne
         Elektroauto — für die hier gerechneten Fälle ist das eine Einschränkung,
         die man kennen sollte.</li>
-        <li><strong>Wärmebedarf je Zustand des Hauses</strong> (13 / 80 / 144 / 220
+        <li><strong>Wärmebedarf je Gebäudestandard</strong> (13 / 80 / 144 / 220
         Kilowattstunden je Quadratmeter und Jahr) und <strong>Jahresarbeitszahl
         3,4</strong>: BNS-Wirtschaftlichkeitsrechner Wärmepumpe; die Jahresarbeitszahl
         stammt aus dem Feldtest des Fraunhofer ISE im Gebäudebestand.</li>
-        <li><strong>Anteil des Heizstroms vom eigenen Dach</strong> je Zustand und
+        <li><strong>Anteil des Heizstroms vom eigenen Dach</strong> je Gebäudestandard und
         Wohnfläche: derselbe Rechner.</li>
         <li><strong>Anteil des Haushaltsstroms vom eigenen Dach:</strong>
         veröffentlichtes Kennfeld der HTW Berlin – Weniger, Bergner, Tjaden,
@@ -1363,12 +1363,13 @@ header.site .wrap{position:relative}
         aus dem vorläufigen Preisblatt der EWR Netz ab 1. Januar 2027 vom
         15. Oktober 2026 (Konzessionsabgabe für Gemeinden bis 100.000 Einwohner),
         Umlagen für 2027 nach der Veröffentlichung der Übertragungsnetzbetreiber
-        vom 26. Oktober 2026, Stromsteuer nach dem Beschluss des Bundestags vom
-        27. November 2026. Stromsteuer 0,10 Cent je Kilowattstunde – von Bundestag
+        vom 26. Oktober 2026, Stromsteuer nach dem Haushaltsbegleitgesetz 2027
+        vom 21. Dezember 2026 (BGBl. 2026 I Nr. 393). Stromsteuer 0,10 Cent je Kilowattstunde – von Bundestag
         und Bundesrat bisher nur für 2027 beschlossen; wir rechnen damit weiter, bis das Gesetz
         geändert wird. Netzentgelt 2027 nach dem vorläufigen Preisblatt der EWR
-        Netz. Ab 2029 plant die Bundesnetzagentur für Haushalte mit eigener Anlage
-        einen Aufschlag auf den Netz-Grundpreis (Entwurf, noch nicht beschlossen).
+        Netz. Ab 2029 zahlen Haushalte mit eigener Anlage einen Aufschlag von 70 bis
+        90 % auf den Netz-Grundpreis (Bundesnetzagentur, Beschluss vom
+        23. Dezember 2026). Er ist bei jedem Stromtarif gleich und ändert den Vergleich nicht.
         Diese Beträge fallen auf jede aus dem öffentlichen Netz bezogene
         Kilowattstunde an, unabhängig vom Börsenpreis. Aus demselben vorläufigen
         Preisblatt stammen die Beträge und Zeitfenster des reduzierten
@@ -1479,7 +1480,7 @@ header.site .wrap{position:relative}
    Alle Zahlen sind belegt; die Herkunft steht jeweils im Kommentar.
    ===================================================================== */
 
-const STAND = "26. Dezember 2026";
+const STAND = "27. Dezember 2026";
 
 /* ---------------------------------------------------------------------
    1. Gebaeudestandards
