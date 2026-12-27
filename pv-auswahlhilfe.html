@@ -395,6 +395,31 @@ ul.zuwachs{margin:.35rem 0 0;padding-left:1.2rem;list-style:disc}
 ul.zuwachs li{margin:.12rem 0}
 /* Spalte „Anlage“ in den Tabellen: Text ohne Umbruch, Überschriften dürfen umbrechen */
 th.anlagespalte,td.anlagespalte{white-space:nowrap}
+
+/* ---- Weg des Stroms, Karte Wärmepumpe, Ringe, Grenzen der Seite (Ralf, 27.12.2026) ---- */
+.wegraster{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.2rem;align-items:center}
+.wegraster figure.chart{margin:.4rem 0}
+#wegGrafik svg.graf{max-width:470px}
+@media (max-width:820px){.wegraster{grid-template-columns:minmax(0,1fr);gap:.8rem}}
+#wegGrafik svg text,#wegGrafik svg rect.grund{pointer-events:none}
+svg.graf text.wegname{font-size:13px;font-weight:700;fill:var(--muted)}
+svg.graf text.wegmenge{font-size:15.5px;font-weight:700;fill:var(--ink)}
+svg.graf text.wegklein{font-size:13px;font-weight:600;fill:var(--ink)}
+.wpsatz{margin:.2rem 0 0;line-height:1.55}
+.wegraster+.leghint{margin-top:.9rem}
+.kurven svg.ringbild{max-width:270px}
+svg.graf text.ringzahl{font-size:13px;font-weight:700;fill:var(--ink);pointer-events:none}
+svg.graf text.ringzahl.hell{fill:#fff}
+svg.graf text.ringmitte{font-family:Georgia,"Times New Roman",serif;font-size:31px;font-weight:700;fill:var(--pine-deep)}
+svg.graf text.ringname{font-size:12px;font-weight:700;fill:var(--muted)}
+svg.graf .ringteil:focus-visible{stroke:var(--focus);stroke-width:38}
+.ganzerring{font-weight:600;color:var(--muted);font-size:.88rem}
+.ringliste{max-width:24rem;margin:.5rem auto 0}
+.ringliste .row{flex-wrap:nowrap;font-size:.94rem}
+.ringliste .row .v{white-space:nowrap}
+.ringliste .marke{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:.45rem}
+ul.grenzen{margin:.5rem 0 1.4rem;padding-left:1.2rem;list-style:disc}
+ul.grenzen li{margin:.55rem 0}
 </style>
 <style>/* Button „Zurück zur Rechnerübersicht“ (06.11.2026) */.knopf-oben.knopf-zurueck{position:static;display:inline-block;margin:0 0 1.1rem;text-decoration:none;color:#fff}@media print{.knopf-zurueck{display:none!important}}</style>
 <style>/* Verweis Impressum/Datenschutz */@media print{.bns-rechtliches{display:none!important}}</style>
@@ -447,6 +472,11 @@ th.anlagespalte,td.anlagespalte{white-space:nowrap}
     Norden aus: 90°&nbsp;Ost, 135°&nbsp;Südost, 180°&nbsp;Süd, 225°&nbsp;Südwest, 270°&nbsp;West; 90° und 270° stehen für ein
     Ost-Westdach mit je der Hälfte der Module. Die Dachneigung reicht von 0° (Flachdach, Ausrichtung ohne Bedeutung) bis 60°.
     Die Angaben gelten für alle Abschnitte dieser Seite.</p>
+    <p class="leghint"><strong>Wie viel passt auf Ihr Dach?</strong> Das zeigt das
+    <a href="https://www.energieatlas.rlp.de/earp/daten/solarkataster/solarkataster-photovoltaik" target="_blank" rel="noopener"
+    title="Solarkataster öffnen (neues Fenster)">Solarkataster Rheinland-Pfalz</a> der Energieagentur: Adresse wählen, Dachfläche
+    anklicken, höchste Leistung in kWp ablesen – bei mehreren Dachflächen in der Zeile Ihrer Dachrichtung. Ihre eigene Zahl
+    steht über dem Feld „Anzahl Module“.</p>
     <p class="leghint"><strong>Faustregel für Module und Batterie:</strong> Eine feste Regel für die Batterie gibt es nicht.
     Als Ausgangspunkt nimmt die Seite nach der BNS-Batteriestudie 2,0&nbsp;kWh je 1.000&nbsp;kWh Haushaltsstrom (ohne
     Wärmepumpe), auf 2,5&nbsp;kWh gerundet. Die Anlage ist die größte, bei der Sie mit dieser Batterie noch mindestens
@@ -465,13 +495,30 @@ th.anlagespalte,td.anlagespalte{white-space:nowrap}
   <h2>Ihre Anlage – zum Vergleich 6 Module weniger und mehr</h2>
   <p>In der Mitte steht die Anlage aus Ihren Angaben, links und rechts dieselbe Anlage mit 6 Modulen weniger und mehr.
   So sehen Sie, was eine andere Größe ändert. Solange Sie Module und Batterie nicht selbst wählen, folgt die Anlage in der Mitte
-  der Faustregel aus Abschnitt 1 – ein Ausgangspunkt, keine Empfehlung.</p>
+  der Faustregel aus Abschnitt 1 – ein Ausgangspunkt, keine Empfehlung. In Abschnitt&nbsp;9 steht,
+  <a href="#grenzen">was diese Seite nicht kann</a>.</p>
   <p class="fallzeile" id="ergebnisFall"></p>
   <div class="cards" id="karten"></div>
   <p class="leghint" style="margin-top:.7rem" id="mehrSatz"></p>
   <p class="leghint">Anlagenpreis: Richtwert des BNS-PV-Preisrechners (Stufe Standard, Preisstand
   15. Dezember 2026) für die schlüsselfertige Anlage – Module, Montage, Wechselrichter, Batterie, Planung, Anfahrt, Anschluss,
   Inbetriebnahme und Anmeldung; ohne Wallbox, Zählerschrank-Umbau, Not- und Ersatzstrom. Endpreis ohne Umsatzsteuer. <span id="preisSpanne"></span></p>
+  <div id="wegblock">
+  <h3 class="block">Der Weg des Stroms: Wohin geht Ihr Solarstrom, woher kommt Ihr Strom?</h3>
+  <p>Für Ihre Anlage und ein ganzes Jahr. Je dicker der Pfeil, desto mehr Strom fließt.</p>
+  <div class="wegraster">
+    <figure class="chart">
+      <div id="wegGrafik"></div>
+      <div class="legende" id="wegLegende"></div>
+    </figure>
+    <div class="card accent" id="wpKarte"></div>
+  </div>
+  <p class="leghint" id="wegHinweis">Direkt genutzt ist der Solarstrom, den dieselbe Anlage auch ohne Batterie ins Haus liefert; was mit Batterie
+  dazukommt, läuft über sie. Die Speicherverluste der Batterie sind beim Solarertrag schon abgezogen.</p>
+  <h3 class="block">Warum zwei Prozentzahlen? Autarkie und Eigenverbrauchsquote im Vergleich</h3>
+  <p id="ringSatz"></p>
+  <figure class="chart"><div class="kurven" id="ringe"></div></figure>
+  </div>
   <h3 class="block">Ihre Anlage mit 2,5 kWh weniger oder mehr Batterie</h3>
   <p class="fallzeile" id="batFall"></p>
   <div class="cards" id="kartenBat"></div>
@@ -569,9 +616,30 @@ th.anlagespalte,td.anlagespalte{white-space:nowrap}
 <section class="zone" id="grundlagen">
   <p class="eyebrow"><span class="step">9</span>Grundlagen</p>
   <h2>Was die Zahlen bedeuten und worauf sie beruhen</h2>
+  <h3 class="block" id="grenzen">Was diese Seite nicht kann</h3>
+  <p>Die Werte sind Beispielrechnungen für einen typischen Haushalt in Worms. Fünf Dinge sollten Sie dazu wissen:</p>
+  <ul class="grenzen">
+    <li><strong>Ihr Dach kennt sie nicht.</strong> Wie viel darauf passt, zeigt das
+    <a href="https://www.energieatlas.rlp.de/earp/daten/solarkataster/solarkataster-photovoltaik" target="_blank" rel="noopener" title="Solarkataster öffnen (neues Fenster)">Solarkataster Rheinland-Pfalz</a>:
+    Adresse wählen, Dachfläche anklicken. Schatten von Bäumen, Schornsteinen oder Nachbarhäusern rechnet die Seite nicht mit; er
+    senkt den Ertrag. Alle Module liegen gleich, nur beim Ost-Westdach je zur Hälfte auf beiden Seiten.</li>
+    <li><strong>Ihren Alltag kennt sie nicht.</strong> Gerechnet ist ein typischer Privathaushalt mit Verbrauchsspitzen am Morgen, am
+    Mittag und am Abend. Fälle mit E-Auto oder Klimaanlage sind nicht enthalten. Haushalte mit höherem Stromverbrauch am Tag
+    (E-Auto, Klimaanlage, Poolpumpe) erreichen eine höhere Autarkie als hier angezeigt.</li>
+    <li><strong>Sie zeigt nur ganze Jahre.</strong> Im Sommer deckt die Anlage mehr von Ihrem Verbrauch, im Winter weniger. Gerechnet ist
+    eine neue Anlage; Module und Batterie lassen mit den Jahren nach.</li>
+    <li><strong>Sie rechnet keine größeren Häuser.</strong> Schluss ist bei 4.500&nbsp;kWh Haushaltsstrom,
+    7.000&nbsp;kWh Wärmepumpenstrom, 20&nbsp;kWp und 20&nbsp;kWh Batterie.</li>
+    <li><strong>Sie sagt nicht, ob sich die Anlage lohnt.</strong> Der Anlagenpreis ist ein Richtwert, kein Angebot. Ob sich eine Anlage
+    für Sie lohnt – Stromersparnis, Einspeisevergütung, Rendite –, rechnen die BNS-Berater mit Ihnen durch:
+    <a href="https://bns.worms.de" target="_blank" rel="noopener">bns.worms.de</a>.</li>
+  </ul>
   <details class="info"><summary><span class="ttl">Die Begriffe</span><span class="chev">▾</span></summary><div class="body">
     <p><strong>Autarkie:</strong> Anteil Ihres Jahresverbrauchs, den die eigene Solaranlage mit Batterie deckt.</p>
     <p><strong>Eigenverbrauchsquote:</strong> Anteil des erzeugten Solarstroms, den Sie selbst nutzen. Der Rest wird eingespeist.</p>
+    <p><strong>Direkt genutzt und über die Batterie:</strong> Direkt genutzt ist der Solarstrom, den Ihr Haus im selben Moment
+    verbraucht. Der übrige selbst genutzte Solarstrom wartet in der Batterie, bis er gebraucht wird. Gerechnet ist das als
+    Unterschied zwischen derselben Anlage mit und ohne Batterie.</p>
     <p><strong>Strom aus dem Netz:</strong> was Sie trotz Solaranlage im Jahr zukaufen.</p>
     <p><strong>Solaranteil Wärmepumpe:</strong> Anteil des Wärmepumpenstroms, der von der Solaranlage kommt.</p>
     <p><strong>Zyklen:</strong> wie oft die Batterie im Jahr rechnerisch einmal ganz geladen und entladen wird.</p>
@@ -628,13 +696,6 @@ th.anlagespalte,td.anlagespalte{white-space:nowrap}
     20 kWh liegen über der größten gerechneten Batterie und sind hochgerechnet; die Autarkie weicht
     dabei höchstens ±3,1 % ab. Batteriezyklen und Solaranteil der Wärmepumpe sind dort vorsichtig angesetzt (so wie bei
     der größten gerechneten Batterie).</p>
-  </div></details>
-  <details class="info"><summary><span class="ttl">Grenzen</span><span class="chev">▾</span></summary><div class="body">
-    <p>Die Werte gelten für Anlagen dieser Bauart mit 30° Neigung. Fälle mit E-Auto oder Klimaanlage sind nicht
-    enthalten. Haushalte mit höherem Stromverbrauch am Tag (E-Auto, Klimaanlage, Poolpumpe) erreichen eine höhere Autarkie
-    als hier angezeigt.</p>
-    <p>Ob sich eine Anlage für Sie lohnt – Stromersparnis, Einspeisevergütung, Rendite –, rechnen die BNS-Berater mit Ihnen
-    durch: <a href="https://bns.worms.de" target="_blank" rel="noopener">bns.worms.de</a>.</p>
   </div></details>
   <details class="info"><summary><span class="ttl">So geht es weiter: Beratung und passende Unterlagen</span><span class="chev">▾</span></summary><div class="body">
     <p>Persönliche Beratung – kostenlos, ehrenamtlich und unabhängig: im Rathaus, zu Hause oder beim Infoabend in der VHS. <a href="https://bns-worms.github.io/beratung" title="Beratung im Rathaus, Begleitung zu Hause, Infoabend in der VHS">Beratung &amp; Termine</a></p>
@@ -1578,6 +1639,181 @@ function zeichneKarten(a) {
   zeichneStellschrauben(a);
 }
 
+/* ---------------------------------------------------------------- Weg des Stroms, Karte Wärmepumpe, Ringe
+   Gezeigte Mengen, deren Summen aufgehen: Netzbezug und Ertrag wie auf der Karte, selbst genutzt und eingespeist als Rest
+   daraus. Direkt genutzt ist der selbst genutzte Strom derselben Anlage ohne Batterie; was mit Batterie dazukommt, läuft über
+   sie. Ihre Speicherverluste hat die Simulation schon vom Ertrag abgezogen (Prüfung in seite_bauen.baue). Wie viel davon der
+   Haushalt und wie viel die Wärmepumpe nutzt, folgt aus dem Solaranteil der Wärmepumpe; ob dieser Teil direkt oder über die
+   Batterie kommt, nennt die Simulation nicht. Dieselbe Rechnung steht in weg() in seite_bauen.py. */
+const BATGRUEN = '#5FC48C';   // zweiter Grünton: von den drei Farben der Seite auch bei Farbenfehlsichtigkeit zu unterscheiden
+const rund = (v, x) => v.art === 'gerechnet' ? Math.floor(x + 0.5) : Math.floor(x / 10 + 0.5) * 10;
+const proz = x => +nf0.format(x);
+const mkwh = x => nf0.format(x) + '\u00a0kWh', mproz = x => nf0.format(x) + '\u00a0%';   // Einheit bricht nie allein um
+function bilanz(v, verbrauch) {
+  const netz = rund(v, v.nb), ertrag = rund(v, v.ertrag), eigen = verbrauch - netz;
+  return {verbrauch: verbrauch, netz: netz, ertrag: ertrag, eigen: eigen, einsp: ertrag - eigen};
+}
+function wegMengen(a) {
+  const v = wert(a.r, a.P, a.hh, a.wp, a.b), m = bilanz(v, a.hh + a.wp);
+  m.aut = proz(v.a); m.ev = proz(v.ev);
+  if (D.batNenn[a.b] === 0) {
+    m.direkt = m.eigen; m.autDirekt = m.aut; m.evDirekt = m.ev;
+  } else {
+    m.direkt = Math.min(m.eigen, rund(v, wert(a.r, a.P, a.hh, a.wp, BATS[0]).eigen));
+    m.autDirekt = Math.min(m.aut, proz(m.direkt / m.verbrauch * 100));
+    m.evDirekt = Math.min(m.ev, proz(m.direkt / m.ertrag * 100));
+  }
+  m.bat = m.eigen - m.direkt;
+  m.autBat = m.aut - m.autDirekt; m.autNetz = 100 - m.aut;
+  m.evBat = m.ev - m.evDirekt; m.evEinsp = 100 - m.ev;
+  if (a.wp > 0) {
+    m.wpSolar = rund(v, v.sdg / 100 * a.wp); m.wpNetz = a.wp - m.wpSolar; m.wpProz = proz(v.sdg);
+    m.hhSolar = m.eigen - m.wpSolar; m.hhNetz = a.hh - m.hhSolar;
+  }
+  return m;
+}
+// Sinnbilder, 22 px groß um den Mittelpunkt (x, y)
+const BILDER = {
+  solar: 'M-6,-7H10L6,7H-10ZM-8,0H8M-0.7,-7L-4.7,7M4.7,-7L0.7,7',
+  batterie: 'M-10,-5H7V5H-10ZM7,-2H10V2H7M-6,-2V2M-2,-2V2M2,-2V2',
+  netz: 'M0,-10L-6,10M0,-10L6,10M-9,-4H9M-7,1H7M-4,4L6,10M4,4L-6,10',
+  haus: 'M-10,0L0,-9L10,0M-7,-2V9H7V-2M-2,9V3H2V9'};
+function kasten(svg, x, y, b, bild, leer) {
+  svg.appendChild(el('rect', {x: x, y: y, width: b, height: 54, rx: 10, fill: leer ? FARBE.leer : '#fff', stroke: leer ? FARBE.line : '#337367', 'stroke-width': 1.5}));
+  svg.appendChild(el('path', {d: BILDER[bild], transform: 'translate(' + (x + 20) + ' ' + (y + 27) + ')', fill: 'none', stroke: leer ? '#8A9A93' : '#114B41',
+    'stroke-width': 1.7, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
+}
+// Beschriftung in zwei Zeilen: Name und Menge; feld = Schlüssel für die Browserprüfung
+function schild(svg, x, y, anker, name, menge, feld) {
+  svg.appendChild(el('text', {x: x, y: y, 'text-anchor': anker, class: 'wegname'}, name));
+  const t = el('text', {x: x, y: y + 18, 'text-anchor': anker, class: 'wegmenge'});
+  t.appendChild(el('tspan', {'data-weg': feld}, nf0.format(menge)));
+  t.appendChild(el('tspan', {}, '\u00a0kWh'));
+  svg.appendChild(t);
+}
+// Pfeil, dessen Dicke zur Menge passt (die größte Menge ist 18 px dick)
+function pfeil(svg, x1, y1, x2, y2, menge, groesste, farbe, hinweis) {
+  if (menge <= 0) return;
+  const w = Math.max(2.5, menge / groesste * 18), l = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / l, uy = (y2 - y1) / l;
+  const kopf = 9 + w * 0.45, b = w / 2 + 5, hx = x2 - ux * kopf, hy = y2 - uy * kopf;
+  const p = (x, y, s) => (x - uy * s).toFixed(1) + ',' + (y + ux * s).toFixed(1);
+  svg.appendChild(el('polygon', {class: 'pfeil', fill: farbe, points: [p(x1, y1, w / 2), p(hx, hy, w / 2), p(hx, hy, b), p(x2, y2, 0),
+    p(hx, hy, -b), p(hx, hy, -w / 2), p(x1, y1, -w / 2)].join(' ')}));
+  const s = Math.max(12, w / 2 + 4);   // Hinweisfläche breiter als der Pfeil, damit man sie auch mit dem Finger trifft
+  svg.appendChild(el('polygon', {points: [p(x1, y1, s), p(x2, y2, s), p(x2, y2, -s), p(x1, y1, -s)].join(' '), fill: 'transparent', tabindex: 0,
+    class: 'treffer', 'data-tip': hinweis}));
+}
+function zeichneWeg(a) {
+  const m = wegMengen(a), k = mkwh, mitWp = a.wp > 0, mitBat = D.batNenn[a.b] > 0;
+  const H = mitWp ? 440 : 350, groesste = Math.max(m.direkt, m.bat, m.einsp, m.netz);
+  const svg = el('svg', {viewBox: '0 0 360 ' + H, class: 'graf', role: 'img', 'aria-label': 'Weg des Stroms in einem Jahr: Die Solaranlage erzeugt ' +
+    k(m.ertrag) + '. Davon nutzen Sie ' + k(m.direkt) + ' direkt' + (mitBat ? ' und ' + k(m.bat) + ' über die Batterie' : '') + ', ' + k(m.einsp) +
+    ' gehen ins Netz. Aus dem Netz kaufen Sie ' + k(m.netz) + '. Ihr Verbrauch: ' + k(m.verbrauch) + '.'});
+  pfeil(svg, 180, 58, 180, 286, m.direkt, groesste, FARBE.solar, 'direkt genutzt: ' + k(m.direkt) + '<br>' + mproz(m.evDirekt) + ' des Solarertrags, ' + mproz(m.autDirekt) + ' Ihres Verbrauchs');
+  const tipBat = 'über die Batterie genutzt: ' + k(m.bat) + '<br>' + mproz(m.evBat) + ' des Solarertrags, ' + mproz(m.autBat) + ' Ihres Verbrauchs';
+  pfeil(svg, 130, 58, 72, 150, m.bat, groesste, BATGRUEN, tipBat);
+  pfeil(svg, 72, 206, 124, 286, m.bat, groesste, BATGRUEN, tipBat);
+  pfeil(svg, 226, 58, 284, 150, m.einsp, groesste, FARBE.erzeugung, 'ins Netz eingespeist: ' + k(m.einsp) + '<br>' + mproz(m.evEinsp) + ' des Solarertrags');
+  pfeil(svg, 284, 206, 236, 286, m.netz, groesste, FARBE.netz, 'aus dem Netz gekauft: ' + k(m.netz) + '<br>' + mproz(m.autNetz) + ' Ihres Verbrauchs');
+  kasten(svg, 95, 6, 170, 'solar'); schild(svg, 140, 28, 'start', 'Solaranlage', m.ertrag, 'ertrag');
+  kasten(svg, 4, 152, 122, 'batterie', !mitBat);
+  if (mitBat) schild(svg, 42, 174, 'start', 'Batterie', m.bat, 'bat');
+  else { svg.appendChild(el('text', {x: 42, y: 176, class: 'wegname'}, 'keine')); svg.appendChild(el('text', {x: 42, y: 192, class: 'wegname'}, 'Batterie')); }
+  kasten(svg, 240, 152, 116, 'netz'); svg.appendChild(el('text', {x: 278, y: 184, class: 'wegname'}, 'Stromnetz'));
+  kasten(svg, 85, 288, 190, 'haus'); schild(svg, 130, 310, 'start', mitWp ? 'Ihr Verbrauch' : 'Ihr Haushalt', m.verbrauch, 'verbrauch');
+  // „direkt genutzt“ steht auf dem Pfeil, deshalb mit weißem Grund
+  svg.appendChild(el('rect', {x: 131, y: 158, width: 98, height: 42, rx: 8, fill: '#fff', class: 'grund'}));
+  schild(svg, 180, 175, 'middle', 'direkt genutzt', m.direkt, 'direkt');
+  schild(svg, 356, 75, 'end', 'eingespeist', m.einsp, 'einsp');
+  schild(svg, 356, 236, 'end', 'gekauft', m.netz, 'netz');
+  if (mitWp) {
+    // Verbrauch nach Haushalt und Wärmepumpe: je ein Balken, links der Solarstrom, rechts der Strom aus dem Netz
+    for (const [x, name, menge, solar, netz, fs, fn] of [[4, 'Haushalt', a.hh, m.hhSolar, m.hhNetz, 'hhSolar', 'hhNetz'],
+      [188, 'Wärmepumpe', a.wp, m.wpSolar, m.wpNetz, 'wpSolarBalken', 'wpNetzBalken']]) {
+      const b = 168, bs = b * solar / menge;
+      svg.appendChild(el('line', {x1: x + b / 2, y1: 342, x2: x + b / 2, y2: 360, stroke: FARBE.muted, 'stroke-width': 1}));
+      svg.appendChild(el('text', {x: x, y: 376, class: 'wegname'}, name + ' ' + k(menge)));
+      if (solar > 0) svg.appendChild(el('rect', {x: x, y: 383, width: Math.max(0, bs - (netz > 0 ? 1 : 0)), height: 15, rx: 3, fill: FARBE.solar}));
+      if (netz > 0) svg.appendChild(el('rect', {x: x + bs + (solar > 0 ? 1 : 0), y: 383, width: Math.max(0, b - bs - (solar > 0 ? 1 : 0)), height: 15, rx: 3, fill: FARBE.netz}));
+      [['Solarstrom ', fs, solar, 415], ['aus dem Netz ', fn, netz, 432]].forEach(([text, feld, kwhWert, y]) => {
+        const t = el('text', {x: x, y: y, class: 'wegklein'}, text);
+        t.appendChild(el('tspan', {'data-weg': feld}, nf0.format(kwhWert)));
+        t.appendChild(el('tspan', {}, '\u00a0kWh'));
+        svg.appendChild(t);
+      });
+      svg.appendChild(el('rect', {x: x, y: 364, width: b, height: 74, fill: 'transparent', tabindex: 0, class: 'treffer',
+        'data-tip': name + ': ' + k(menge) + ' im Jahr<br>davon Solarstrom ' + k(solar) + '<br>aus dem Netz ' + k(netz)}));
+    }
+  }
+  $('wegGrafik').replaceChildren(svg);
+  const marke = (f, t) => '<span><i class="marke" style="background:' + f + '"></i>' + t + '</span>';
+  $('wegLegende').innerHTML = marke(FARBE.solar, 'Solarstrom direkt genutzt') + (mitBat ? marke(BATGRUEN, 'Solarstrom über die Batterie') : '') +
+    marke(FARBE.erzeugung, 'ins Netz eingespeist') + marke(FARBE.netz, 'aus dem Netz gekauft');
+  $('wegHinweis').hidden = !mitBat;
+  zeichneWp(a, m);
+  zeichneRinge(m, mitBat);
+}
+// Karte für die Wärmepumpe: ein Satz im Klartext mit Menge, Anteil und Bezugsgröße
+function zeichneWp(a, m) {
+  $('wpKarte').innerHTML = a.wp === 0 ?
+    '<p class="cap">Wärmepumpe</p><p class="wpsatz">Sie haben keine Wärmepumpe angegeben. Tragen Sie in Abschnitt 1 ihren Strom im Jahr ein: ' +
+    'Dann steht hier, wie viel davon Ihre Solaranlage liefert.</p>' :
+    '<p class="cap">Ihre Wärmepumpe</p><p class="big"><span data-weg="wpSolar">' + nf0.format(m.wpSolar) + '</span>\u00a0kWh Solarstrom</p>' +
+    '<p class="wpsatz">nutzt Ihre Wärmepumpe im Jahr. Das sind <strong><span data-weg="wpProz">' + m.wpProz + '</span>\u00a0%</strong> des Stroms, den sie ' +
+    'für Heizung und Warmwasser braucht (' + mkwh(a.wp) + '). Die übrigen <strong><span data-weg="wpNetz">' + nf0.format(m.wpNetz) +
+    '</span>\u00a0kWh</strong> kommen aus dem Netz, denn die Wärmepumpe läuft vor allem im Winter, wenn die Sonne wenig Strom liefert.</p>';
+}
+// Ein Ring: teile = [Name, kWh, Prozent, Farbe, helle Schrift, Schlüssel]; Prozente ergeben zusammen 100
+function ring(kennzahl, prozent, teile) {
+  const svg = el('svg', {viewBox: '0 0 240 212', class: 'graf ringbild', role: 'img', 'aria-label': kennzahl + ' ' + prozent + ' Prozent: ' +
+    teile.map(t => t[0] + ' ' + t[2] + ' Prozent').join(', ')});
+  const r = 84, ort = w => (120 + r * Math.sin(w)).toFixed(2) + ' ' + (106 - r * Math.cos(w)).toFixed(2);
+  let start = 0;
+  for (const [name, menge, p, farbe, hell] of teile) {
+    if (p <= 0) continue;
+    // Bogen von w1 bis w2, dahinter 2 px Lücke; ein voller Ring ist ein Kreis
+    const w1 = start / 50 * Math.PI, w2 = Math.max(w1 + 0.01, (start + p) / 50 * Math.PI - 2 / r);
+    const teil = p >= 100 ? el('circle', {cx: 120, cy: 106, r: r}) : el('path', {d: 'M' + ort(w1) + 'A' + r + ' ' + r + ' 0 ' + (w2 - w1 > Math.PI ? 1 : 0) + ' 1 ' + ort(w2)});
+    for (const [k, w] of [['fill', 'none'], ['stroke', farbe], ['stroke-width', 38], ['tabindex', 0], ['class', 'treffer ringteil'],
+      ['data-tip', name + ': ' + mkwh(menge) + ', ' + mproz(p)]]) teil.setAttribute(k, w);
+    svg.appendChild(teil);
+    if (p >= 7) {
+      const w = (start + p / 2) / 100 * 2 * Math.PI;
+      svg.appendChild(el('text', {x: (120 + r * Math.sin(w)).toFixed(1), y: (106 - r * Math.cos(w) + 4.5).toFixed(1), 'text-anchor': 'middle', class: 'ringzahl' + (hell ? ' hell' : '')}, mproz(p)));
+    }
+    start += p;
+  }
+  const zeilen = kennzahl === 'Eigenverbrauchsquote' ? ['Eigenverbrauchs-', 'quote'] : [kennzahl];
+  const oben = zeilen.length === 2 ? 98 : 105;
+  svg.appendChild(el('text', {x: 120, y: oben, 'text-anchor': 'middle', class: 'ringmitte'}, mproz(prozent)));
+  zeilen.forEach((z, i) => svg.appendChild(el('text', {x: 120, y: oben + 22 + i * 15, 'text-anchor': 'middle', class: 'ringname'}, z)));
+  return svg;
+}
+function zeichneRinge(m, mitBat) {
+  $('ringSatz').innerHTML = 'In beiden Ringen stecken dieselben <strong>' + mkwh(m.eigen) + '</strong> Solarstrom, die Sie selbst nutzen (grün). ' +
+    'Der erste Ring misst sie an Ihrem Verbrauch, der zweite an Ihrem Solarertrag. Deshalb sind es zwei verschiedene Zahlen: ' + mproz(m.aut) +
+    ' Autarkie und ' + mproz(m.ev) + ' Eigenverbrauchsquote. Mit mehr Modulen steigt die Autarkie, und die Eigenverbrauchsquote sinkt.';
+  const box = $('ringe');
+  box.replaceChildren();
+  for (const [kennzahl, prozent, ganz, wessen, teile] of [
+    ['Autarkie', m.aut, m.verbrauch, 'Ihr Verbrauch', [['direkt genutzt', m.direkt, m.autDirekt, FARBE.solar, true, 'autDirekt'],
+      ['über die Batterie', m.bat, m.autBat, BATGRUEN, false, 'autBat'], ['aus dem Netz gekauft', m.netz, m.autNetz, FARBE.netz, true, 'autNetz']]],
+    ['Eigenverbrauchsquote', m.ev, m.ertrag, 'Ihr Solarertrag', [['direkt genutzt', m.direkt, m.evDirekt, FARBE.solar, true, 'evDirekt'],
+      ['über die Batterie', m.bat, m.evBat, BATGRUEN, false, 'evBat'], ['ins Netz eingespeist', m.einsp, m.evEinsp, FARBE.erzeugung, false, 'evEinsp']]]]) {
+    const gezeigt = teile.filter(t => mitBat || t[5] !== 'autBat' && t[5] !== 'evBat');
+    const d = document.createElement('div');
+    d.className = 'kurve';
+    d.innerHTML = '<p class="kurventitel">' + kennzahl + '<br><span class="ganzerring">ganzer Ring = ' + wessen + ': ' + mkwh(ganz) + '</span></p>';
+    d.appendChild(ring(kennzahl, prozent, gezeigt));
+    const liste = document.createElement('div');
+    liste.className = 'ringliste';
+    liste.innerHTML = gezeigt.map(t => '<div class="row"><span class="k"><i class="marke" style="background:' + t[3] + '"></i>' + t[0] + '</span><span class="v">' +
+      mkwh(t[1]) + ' · <span data-weg="' + t[5] + '">' + t[2] + '</span>\u00a0%</span></div>').join('');
+    d.appendChild(liste);
+    box.appendChild(d);
+  }
+}
+
 /* ---------------------------------------------------------------- Stellschrauben: was eine einzelne Änderung bewirkt */
 function stellschrauben(a) {
   const liste = [];
@@ -1741,7 +1977,7 @@ function zeichneRichtung(a) {
   let zeilen = '';
   liste.forEach((g, i) => {
     daecher.forEach((r, k) => {
-      const v = wert(r, g.P, a.hh, a.wp, a.b);
+      const v = wert(r, g.P, a.hh, a.wp, a.b), bz = bilanz(v, a.hh + a.wp);   // dieselben Mengen wie beim Weg des Stroms
       const x = mg.l + i * gruppe + (drei ? (gruppe - 3 * w - 8) / 2 : gruppe * 0.17) + k * (w + (drei ? 4 : 6));
       svg.appendChild(el('text', {x: x + w / 2, y: H - mg.b + 16, 'text-anchor': 'middle', class: 'achse'}, name(r)));
       svg.appendChild(el('rect', {x: x, y: sy(v.eigen), width: w, height: sy(0) - sy(v.eigen), fill: FARBE.solar}));
@@ -1752,9 +1988,9 @@ function zeichneRichtung(a) {
       svg.appendChild(el('text', {x: x + w / 2, y: sy(v.ertrag) - 22, 'text-anchor': 'middle', class: kl}, 'Autarkie'));
       svg.appendChild(el('text', {x: x + w / 2, y: sy(v.ertrag) - 8, 'text-anchor': 'middle', class: kl}, nf0.format(v.a) + ' %'));
       svg.appendChild(el('rect', {x: x - 3, y: sy(v.ertrag) - 4, width: w + 6, height: sy(0) - sy(v.ertrag) + 4, fill: 'transparent', tabindex: 0, class: 'treffer',
-        'data-tip': anlageText(g.n, a.wpm) + ', ' + dachText(r) + '<br>Ertrag ' + kwh(v, v.ertrag) + ' kWh<br>selbst genutzt ' + kwh(v, v.eigen) +
-                    ' kWh<br>eingespeist ' + kwh(v, v.einsp) + ' kWh<br>Autarkie ' + nf0.format(v.a) + ' %, Eigenverbrauchsquote ' + nf0.format(v.ev) + ' %'}));
-      zeilen += '<tr><td>' + anlageText(g.n, a.wpm) + '</td><td>' + (richtungName(r) !== null ? name(r) : name(r) + ' (' + azName(r.az) + ')') + '</td><td class="num">' + kwh(v, v.ertrag) + '</td><td class="num">' + kwh(v, v.eigen) +
+        'data-tip': anlageText(g.n, a.wpm) + ', ' + dachText(r) + '<br>Ertrag ' + kwh(v, v.ertrag) + ' kWh<br>selbst genutzt ' + nf0.format(bz.eigen) +
+                    ' kWh<br>eingespeist ' + nf0.format(bz.einsp) + ' kWh<br>Autarkie ' + nf0.format(v.a) + ' %, Eigenverbrauchsquote ' + nf0.format(v.ev) + ' %'}));
+      zeilen += '<tr><td>' + anlageText(g.n, a.wpm) + '</td><td>' + (richtungName(r) !== null ? name(r) : name(r) + ' (' + azName(r.az) + ')') + '</td><td class="num">' + kwh(v, v.ertrag) + '</td><td class="num">' + nf0.format(bz.eigen) +
                 '</td><td class="num">' + nf1.format(v.a) + ' %</td><td class="num">' + nf1.format(v.ev) + ' %</td></tr>';
     });
     svg.appendChild(el('text', {x: mg.l + i * gruppe + gruppe / 2, y: H - mg.b + 36, 'text-anchor': 'middle', class: 'wert'}, g.rolle + ': ' + nf2.format(g.P) + ' kWp'));
@@ -1934,6 +2170,7 @@ function alles() {
   $('azAnzeige').textContent = '= ' + (a.r.ng === 0 ? 'flach, ohne Bedeutung' :
     (richtungName(a.r) === 'Ost-West' ? 'Ost-Westdach' : azName(a.r.az)));
   zeichneKarten(a);
+  zeichneWeg(a);
   zeichneKarte(a);
   zeichneHeatmap(a);
   zeichneKurven(a);
