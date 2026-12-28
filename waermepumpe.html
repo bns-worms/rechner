@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BNS-Wirtschaftlichkeitsrechner Wärmepumpe</title>
-<meta name="description" content="Wärmepumpe gegenüber Gas-Brennwert und Öl-Brennwert – Stand 27. Dezember 2026, BürgerNetzwerkSolar Worms.">
+<meta name="description" content="Wärmepumpe gegenüber Gas-Brennwert und Öl-Brennwert – Stand 28. Dezember 2026, BürgerNetzwerkSolar Worms.">
 <style>
 :root{
   --pine:#114B41; --pine-deep:#0B332C; --pine-soft:#337367;
@@ -219,9 +219,9 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 @media (prefers-reduced-motion:reduce){*{transition:none!important;
   scroll-behavior:auto!important}}
 /* Zwei Knoepfe nebeneinander in der Kopfzeile: Drucken und Zuruecksetzen.
-   Der Druckknopf oeffnet den Druckdialog des Geraets (Ralf, 17.09.2026).
+   Der Druckknopf oeffnet den Druckdialog des Geraets.
    Die Zeile steht im Textfluss unter der Einleitung, rechtsbuendig, damit
-   sie Ueberschrift und Einleitung nie ueberdeckt (Ralf, 09.11.2026). */
+   sie Ueberschrift und Einleitung nie ueberdeckt. */
 .knopfzeile-oben{position:static;display:flex;gap:.5rem;margin:.9rem 0 1.1rem;
   flex-wrap:wrap;justify-content:flex-end}
 .knopfzeile-oben .knopf-oben{position:static}
@@ -229,7 +229,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
   .knopfzeile-oben{position:static;margin-top:.9rem;justify-content:flex-start}
 }
 /* =====================================================================
-   Druckbild (Ralf, 17.09.2026): „die EIngaben auf eine (oder Doppelseite)
+   Druckbild (17.09.2026): „die EIngaben auf eine (oder Doppelseite)
    und das Ergebnis auf 1 (oder Doppelseite) und das Kompendium/Erklärungen
    auf weitere separate Seiten drucken".
 
@@ -285,7 +285,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
   #ergebnis table{font-size:8.5pt}
   #ergebnis .tablewrap{margin:.3rem 0}
   /* ★ Die letzten Kniffe, damit die Eingaben auf eine Doppelseite passen:
-     gemessen fehlten 45 px (Auftrag Ralf, 18.09.2026). Die Einleitungen der
+     gemessen fehlten 45 px (18.09.2026). Die Einleitungen der
      Feldgruppen erklaeren die Bedienung, nicht die Werte — auf dem Papier
      bleiben sie weg; der Briefkopf faellt kleiner aus. */
   #eingaben .leghint{display:none}
@@ -309,6 +309,23 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
   .qmark[aria-expanded="true"]{background:Highlight;color:HighlightText}
   .legende svg,svg.graf{forced-color-adjust:none}
 }
+
+/* Tabelle „Welcher Gebäudestandard passt zu meinem Haus?“; am Handy steht jede Stufe als eigener Block */
+fieldset{min-width:0}
+#standards{margin:.9rem 0 0}
+#standards table{min-width:0}
+#standards thead th{white-space:normal}
+@media (max-width:640px){
+  #standards .body{padding:0 .8rem 1rem}
+  #standards table,#standards caption,#standards tbody,#standards tr,#standards th,#standards td{display:block;width:auto}
+  #standards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #standards tbody tr{padding:.6rem .8rem;border-bottom:1px solid var(--line)}
+  #standards tbody tr:last-child{border-bottom:none}
+  #standards tbody th,#standards tbody td{padding:.1rem 0;border:none;background:none;text-align:left;white-space:normal}
+  #standards td.num::before{content:"Heizwärme: "}
+  #standards td.num::after{content:" je m² im Jahr"}
+}
+@media print{#standards{display:none!important}}
 </style>
 <style>/* Button „Zurück zur Rechnerübersicht“ (06.11.2026) */.knopf-oben.knopf-zurueck{position:static;display:inline-block;margin:0 0 1.1rem;text-decoration:none;color:#fff}@media print{.knopf-zurueck{display:none!important}}</style>
 <style>/* Verweis Impressum/Datenschutz */@media print{.bns-rechtliches{display:none!important}}</style>
@@ -321,7 +338,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
     <a class="knopf-oben knopf-zurueck" href="https://bns-worms.github.io/rechner/" title="Zur Übersicht aller sieben Rechner des BürgerNetzwerkSolar Worms">← Zurück zur Rechnerübersicht</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/" title="Übersicht mit Quiz, Beratung, Rechnern und Dokumenten">Zur BNS-Übersicht →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Zu den Dokumenten →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/beratung" title="Beratung im Rathaus, Begleitung zu Hause, Infoabend in der VHS">Beratung &amp; Termine →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">← Zurück zu BNS-Webseite</a>
     <div class="headrow">
       <div class="headtxt">
-        <span class="badge">Stand 27. Dezember 2026 · Förderung nach der Bundesrichtlinie BEG EM</span>
+        <span class="badge">Stand 28. Dezember 2026 · Förderung nach der Bundesrichtlinie BEG EM</span>
         <h1>BNS-Wirtschaftlichkeits&shy;rechner Wärme&shy;pumpe</h1>
         <p class="lede">Wärmepumpe gegenüber Gas-Brennwert und Öl-Brennwert. Alle Kosten über 20 und 30 Jahre –
         Investition, Förderung, Brennstoff, Strom, CO₂, klimaneutrales Gas, Wartung
@@ -354,8 +371,10 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <div class="labelrow"><label for="f_standard">Gebäudestandard</label></div>
 <select id="f_standard" data-feld="standard">
 <option value="Passivhaus">Passivhaus</option>
+<option value="Neubaustandard">Neubaustandard</option>
 <option value="Saniert">Saniert</option>
 <option value="Teilsaniert" selected>Teilsaniert</option>
+<option value="Einfacher Standard">Einfacher Standard</option>
 <option value="Unsaniert">Unsaniert</option>
 </select>
 </div>
@@ -413,7 +432,9 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </div>
 </div>
 <div class="tipbox" id="tip_wwSpreizung">Zwischen Kalt- und Warmwasser; 35 Kelvin sind etwa 10 auf 45 °C</div>
-</div></fieldset>
+</div>
+<details class="info" id="standards"><summary><span class="ttl">Welcher Gebäudestandard passt zu meinem Haus?</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body"><div class="tablewrap"><table role="table"><caption>Gebäudestandard nach Baujahr und Merkmalen</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Gebäudestandard</th><th scope="col" role="columnheader">Baujahr oder Sanierung</th><th scope="col" role="columnheader">Woran Sie es erkennen</th><th scope="col" role="columnheader" class="num">Heizwärme je m² im Jahr</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Unsaniert</th><td role="cell">vor 1978, seither nicht erneuert</td><td role="cell">Wände und Dach ohne Dämmung, einfaches Glas oder altes Isolierglas</td><td role="cell" class="num">220&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Einfacher Standard</th><td role="cell">1978 bis 1994, seither nicht erneuert</td><td role="cell">4 bis 6 cm Dämmung, zweifaches Isolierglas ohne Wärmeschutz</td><td role="cell" class="num">170&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Teilsaniert</th><td role="cell">1995 bis 2008 oder Altbau, teilweise erneuert</td><td role="cell">8 bis 12 cm Dämmung an Dach oder Fassade, zweifaches Wärmeschutzglas</td><td role="cell" class="num">144&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Saniert</th><td role="cell">2009 bis 2022 oder Altbau, rundum erneuert</td><td role="cell">14 bis 20 cm Dämmung, dreifach verglaste Fenster</td><td role="cell" class="num">80&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Neubaustandard</th><td role="cell">ab 2023 oder auf diesen Stand saniert</td><td role="cell">sehr gut gedämmt (Effizienzhaus 55), meist mit Wärmepumpe und Solaranlage</td><td role="cell" class="num">35&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Passivhaus</th><td role="cell">Passivhaus-Standard, jedes Baujahr</td><td role="cell">25 bis 40 cm Dämmung, keine Wärmebrücken, Lüftung mit Wärmerückgewinnung</td><td role="cell" class="num">13&nbsp;kWh</td></tr></tbody></table></div><p>Die meisten Häuser sind gemischt. Sind Dach und Fenster neu, die Fassade aber nicht, wählen Sie „Teilsaniert“: Die Fassade ist die größte Fläche. Auch Sanierungen altern: Ein Altbau, der 1998 rundum saniert wurde, zählt heute als teilsaniert.</p></div></details>
+</fieldset>
 <fieldset>
 <legend>B&nbsp;&nbsp;Investitionskosten</legend>
 <p class="leghint">Drei Wege zum Preis: die BNS-Preistabelle, eine kalibrierte Kostenformel oder das eigene Angebot.</p>
@@ -467,10 +488,11 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </div>
 </div>
 <div class="tipbox" id="tip_zaehlerplatzUmbau">Kundenanlage, nicht im Preisblatt des Netzbetreibers. Externe Box 1.000 bis 1.500 €, neuer Zählerschrank 2.500 €. Zählt zur Investition und ist damit förderfähig, soweit der Förderdeckel noch Luft hat</div>
-</div></fieldset>
+</div>
+</fieldset>
 <fieldset>
 <legend>C&nbsp;&nbsp;Förderung</legend>
-<p class="leghint">Die Sätze folgen der Förderrichtlinie des Bundes vom 17.08.2026 (BEG EM) mit den Konditionen ab 21.07.2026. Die Stufen wechseln am 1. Februar und am 1. August: Ein Antrag im Januar 2027 zählt noch zum 2. Halbjahr 2026.</p>
+<p class="leghint">Die Sätze folgen der Förderrichtlinie des Bundes vom 17.08.2026 (BEG EM) mit den Konditionen ab 21.07.2026. Die Stufen wechseln am 1. Februar und am 1. August. Für Anträge bis zum 31. Januar 2027 gelten noch die höheren Sätze der ersten Stufe.</p>
 <div class="reihe">
 <div class="feld">
 <div class="labelrow"><label for="f_foerderungNutzen">Förderung beantragen</label></div>
@@ -482,7 +504,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <div class="feld feld-xl">
 <div class="labelrow"><label for="f_periode">Antragszeitpunkt</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_periode" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Antragszeitpunkt">?</button></div>
 <select id="f_periode" data-feld="periode">
-<option value="2. Halbjahr 2026 (ab 21.07.)">2. Halbjahr 2026 (ab 21.07.)</option>
+<option value="Januar 2027 (bis 31.01.)">Januar 2027 (bis 31.01.)</option>
 <option value="1. Halbjahr 2027" selected>1. Halbjahr 2027</option>
 <option value="2. Halbjahr 2027">2. Halbjahr 2027</option>
 <option value="1. Halbjahr 2028">1. Halbjahr 2028</option>
@@ -534,7 +556,8 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <select id="f_wertschoepfung" disabled><option>Einzelheiten stehen aus</option></select>
 </div>
 <div class="tipbox" id="tip_wertschoepfung">Die Förderrichtlinie vom 17.08.2026 senkt die Grundförderung für Wärmepumpen ab dem ersten Quartal 2027 von 30 % auf 15 %. Geräte mit Ursprung in der EU bekommen dafür 15 % Wertschöpfungsbonus und bleiben so bei 30 %. Das Bundeswirtschaftsministerium plant den Start zum 1. Juli 2027; nach seinem Entwurf zählen auch Länder mit Freihandelsabkommen oder Zollunion. Die Einzelheiten stehen noch aus. Der Rechner rechnet deshalb für alle Antragszeitpunkte mit 30 % Grundförderung. Geräte ohne diesen Ursprung erhalten ab dem Start nur 15 %.</div>
-</div></fieldset>
+</div>
+</fieldset>
 <fieldset>
 <legend>D&nbsp;&nbsp;Energiepreise</legend>
 <p class="leghint">Die Preise der letzten Rechnung eintragen – einschließlich CO₂-Abgabe. Sie gelten für 2027. Der CO₂-Anteil wird herausgerechnet und getrennt fortgeschrieben.</p>
@@ -557,15 +580,15 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <div class="feld">
 <div class="labelrow"><label for="f_oelpreis">Heizölpreis</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_oelpreis" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Heizölpreis">?</button></div>
 <div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_oelpreis" data-feld="oelpreis" value="1.35" step="0.001">
+<input type="number" inputmode="decimal" id="f_oelpreis" data-feld="oelpreis" value="1.15" step="0.001">
 <span class="unit" aria-hidden="true">€/l</span>
 </div>
 </div>
-<div class="tipbox" id="tip_oelpreis">1,35 €/l ist der angesetzte mittlere Einkaufspreis – nicht der aktuelle Marktpreis von rund 1,50 bis 1,60 €/l (Ende August 2026). Öl wird ein- bis zweimal im Jahr getankt; für die Rechnung zählt der über die Jahre erwartbare Mittelwert. Wer jetzt zur Spitze kaufen muss, trägt den eigenen Preis ein.</div>
+<div class="tipbox" id="tip_oelpreis">1,15 €/l ist der angesetzte mittlere Einkaufspreis – nicht der aktuelle Marktpreis von rund 1,58 €/l (Dezember 2026). Öl wird ein- bis zweimal im Jahr getankt; für die Rechnung zählt der über die Jahre erwartbare Mittelwert. Wer jetzt zur Spitze kaufen muss, trägt den eigenen Preis ein.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_strompreis">Haushaltsstrompreis</label></div>
 <div class="unitwrap">
-<input type="number" inputmode="decimal" id="f_strompreis" data-feld="strompreis" value="0.2855" step="0.001">
+<input type="number" inputmode="decimal" id="f_strompreis" data-feld="strompreis" value="0.302" step="0.001">
 <span class="unit" aria-hidden="true">€/kWh</span>
 </div>
 </div>
@@ -585,7 +608,8 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </div>
 </div>
 <div class="tipbox" id="tip_steigerungStrom">Voreingestellt ist ein gleichbleibender Strompreis, wie im Basisfall der BNS-Batteriestudie. Wer mit steigenden Preisen rechnen will, trägt zum Beispiel 2 ein – das ist der zweite Fall der Studie.</div>
-</div></fieldset>
+</div>
+</fieldset>
 <fieldset>
 <legend>E&nbsp;&nbsp;Wirkungsgrade</legend>
 <p class="leghint">Die Jahresarbeitszahl ist die wichtigste Stellschraube der Wärmepumpe: Flächenheizung 3,5 bis 4,5, Heizkörper 2,8 bis 3,5.</p>
@@ -636,7 +660,8 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <span class="unit" aria-hidden="true">kWh/l</span>
 </div>
 </div>
-</div></fieldset>
+</div>
+</fieldset>
 <fieldset>
 <legend>F&nbsp;&nbsp;CO₂-Preis und klimaneutrale Brennstoffe</legend>
 <p class="leghint">2027 gilt der gesetzliche CO₂-Preis, danach der Marktpreis im europäischen Emissionshandel. Neue Gas- und Ölheizungen brauchen außerdem ab 2029 einen wachsenden Anteil klimaneutraler Brennstoffe. Eine Quote für die Lieferanten ist geplant, aber noch kein Gesetz.</p>
@@ -695,7 +720,8 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </div>
 </div>
 <div class="tipbox" id="tip_gruenMalOel">1,5 würde bedeuten: Klimaneutrales Heizöl kostet anderthalbmal so viel wie Heizöl mit CO₂-Preis. Einen belegten Wert haben wir nicht gefunden. Bleibt das Feld leer, rechnet der Rechner dafür nichts. Die Ölheizung sieht dann zu günstig aus.</div>
-</div></fieldset>
+</div>
+</fieldset>
 <fieldset>
 <legend>G&nbsp;&nbsp;Wartung und Rücklagen</legend>
 <p class="leghint">Kosten im Jahr mit Mehrwertsteuer. Die Rücklage spart auf den späteren Ersatz.</p>
@@ -738,7 +764,8 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <span class="unit" aria-hidden="true">% p. a.</span>
 </div>
 </div>
-</div></fieldset>
+</div>
+</fieldset>
 <fieldset>
 <legend>H&nbsp;&nbsp;Strombezug der Wärmepumpe</legend>
 <p class="leghint">Ein eigener Zählpunkt bringt einen günstigeren Arbeitspreis, kostet aber Grundgebühr. § 14a EnWG senkt zusätzlich das Netzentgelt – pauschal (Modul 1), prozentual (Modul 2) oder zeitvariabel (Modul 1 + 3).</p>
@@ -822,7 +849,8 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </div>
 </div>
 <div class="tipbox" id="tip_messMehrkosten">Intelligentes Messsystem statt moderner Messeinrichtung. § 29 Abs. 1 Nr. 2a MsbG verlangt es bei jeder Vereinbarung nach § 14a — es trifft Modul 1, 2 und 3 gleichermaßen</div>
-</div></fieldset>
+</div>
+</fieldset>
 <fieldset>
 <legend>I&nbsp;&nbsp;Eigene Photovoltaik</legend>
 <p class="leghint">Selbst erzeugter Strom ist billiger als bezogener. Der Deckungsgrad sagt, welcher Teil des Wärmepumpenstroms vom eigenen Dach kommt.</p>
@@ -857,7 +885,8 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </div>
 </div>
 <div class="tipbox" id="tip_lcoe">nicht die Einspeisevergütung</div>
-</div></fieldset>
+</div>
+</fieldset>
 <fieldset>
 <legend>J&nbsp;&nbsp;Finanzparameter</legend>
 <div class="reihe">
@@ -869,7 +898,8 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 </div>
 </div>
 <div class="tipbox" id="tip_zins">3 % entspricht einer risikoarmen Anlage</div>
-</div></fieldset>
+</div>
+</fieldset>
       <div class="knopfzeile">
         <button type="button" class="knopf" id="zuruecksetzen">Auf Voreinstellungen zurücksetzen</button>
         <button type="button" class="knopf" id="drucken">Drucken oder als PDF sichern</button>
@@ -980,15 +1010,16 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
     Szenarien und Sensitivitäten neu.</p>
     <ul class="tick">
     <li>Der <b>?-Button</b> neben einem Feldnamen blendet die Erläuterung zu genau
-    diesem Feld ein und wieder aus. Beim Drucken werden alle Erläuterungen
-    mitgedruckt.</li>
+    diesem Feld ein und wieder aus.</li>
     <li>Felder mit dem Platzhalter <b>„automatisch“</b> dürfen leer bleiben –
     dann rechnet der Rechner den Wert selbst aus. Ein eigener Eintrag hat immer
     Vorrang.</li>
     <li><b>„Auf Voreinstellungen zurücksetzen“</b> stellt alle Felder auf den
     geprüften Ausgangszustand zurück.</li>
-    <li><b>„Drucken oder als PDF sichern“</b> öffnet den Druckdialog; dabei werden
-    alle aufklappbaren Abschnitte geöffnet.</li>
+    <li><b>„Drucken oder als PDF sichern“</b> öffnet den Druckdialog. Gedruckt
+    werden Ihre Eingaben, das Ergebnis, die Szenarien und die Erläuterungen am Ende. Die Texte
+    hinter den ?-Buttons werden nicht gedruckt. Die Jahreszahlen kommen mit, wenn Sie „Die
+    Zahlen hinter den Kurven“ vorher aufklappen.</li>
     <li>Die Datei läuft ohne Internetverbindung und speichert nichts – nach dem
     Schließen des Browserfensters sind die Eingaben weg. Für eine dauerhafte
     Aufzeichnung drucken Sie das Ergebnis.</li>
@@ -1033,6 +1064,8 @@ Quartal 2027 von 30 % auf 15 %; Geräte mit Ursprung in der EU erhalten dafür 1
 <b>Wertschöpfungsbonus</b> und bleiben so bei 30 %. Das Bundeswirtschaftsministerium
 plant den Start zum 1. Juli 2027. <b>Die Einzelheiten stehen noch aus</b>; der Rechner
 rechnet deshalb für alle Antragszeitpunkte mit 30 % Grundförderung.</li>
+<li>Zuschuss gibt es nur für <b>ältere Häuser</b>: Der Bauantrag muss beim Förderantrag mindestens
+fünf Jahre zurückliegen.</li>
 <li>Spätestens bis zur Inbetriebnahme müssen Sie beim Messstellenbetreiber ein
 <b>intelligentes Messsystem mit Steuerbox</b> bestellen, falls noch keines da ist. Ohne
 Bestellung gibt es keinen Zuschuss. Ab dem 1. Juli 2027 gelten außerdem strengere
@@ -1048,10 +1081,11 @@ mit den letzten Sätzen weiter; ob es dann noch einen Zuschuss gibt, ist offen.<
 auf die Rechnungssumme. Bei einem Angebot über 36.000 € bleiben schon 8.000 €
 unbezuschusst – der Fördersatz gilt nur für die ersten 28.000 €.</p></div></details>
 <details class="info"><summary><span class="ttl">Woher die Kosten kommen</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
-<p>Es gibt drei Wege, und sie kontrollieren sich gegenseitig:</p>
+<p>Es gibt drei Wege:</p>
 <p><b>BNS-Preistabelle</b> – die eigene Preiserhebung bei vier Herstellern,
 Preisstand 2026, mit Stützpunkten bei 120, 150 und 180 m² je Gebäudestandard.
-Zwischenwerte werden linear interpoliert. Diese Basis bildet ab, dass ein großer
+Zwischenwerte werden linear interpoliert. Die Preise für „Neubaustandard“ und
+„Einfacher Standard“ sind nach der Heizlast aus den beiden Nachbarstufen gerechnet. Diese Basis bildet ab, dass ein großer
 Teil der Kosten gar nicht von der Heizlast abhängt. Sie ist die Voreinstellung
 und beschreibt gehobene Mittelklasse-Angebote.</p>
 <p><b>Marktmittel (Kostenkurve)</b> – die kalibrierte Kostenkurve aus dem
@@ -1059,10 +1093,10 @@ BNS-Förderrechner (Stand August 2026): <b>28.500 € + 750 €/kW</b> für die
 Wärmepumpe, extern belegt über Gerätepreise und einen Geräteanteil von 35 bis
 50 %, gültig für 4 bis 20 kW. Für Gas (13.224 € + 108 €/kW) und Öl
 (16.949 € + 113 €/kW) ist sie aus der Preistabelle abgeleitet.</p>
-<p>Beide Wege sind unabhängig voneinander entstanden. Bei 100 bis 200 m² Wohnfläche
-liegen sie höchstens rund 9 % auseinander; je nach Haus ist mal der eine, mal der
-andere Wert höher. Das ist kein Fehler einer der beiden Quellen, sondern die normale
-Marktspanne. <b>Unterhalb von 4 kW Heizlast</b>, zum Beispiel im Passivhaus, gibt es
+<p>Die Kurve ist aus unserer Preistabelle abgeleitet und an 320 echte Angebote angepasst, die
+die Verbraucherzentrale Rheinland-Pfalz ausgewertet hat. Bei 100 bis 200 m² Wohnfläche und
+mindestens 4 kW Heizlast liegen beide Wege höchstens rund 14 % auseinander; je nach
+Haus ist mal der eine, mal der andere Wert höher. <b>Unterhalb von 4 kW Heizlast</b>, zum Beispiel im Passivhaus, gibt es
 kein Seriengerät und die Kurve ist nicht belegt;
 dort verwendet der Rechner automatisch die Preistabelle, auch wenn
 „Marktmittel“ gewählt ist.</p>
@@ -1092,14 +1126,17 @@ Iran-Konflikt um die Straße von Hormus hat die Großhandelspreise im Juli um 18
 20 Prozent steigen lassen, und auch die 2027er-Terminkontrakte liegen 11 bis
 12 Prozent höher – die Störung wirkt also mittelfristig. Die Vorgaben liegen
 deshalb über dem Vorkrisenniveau, aber bewusst unterhalb der aktuellen Spitzen:
-Gas 11,5 ct/kWh (Bestandstarife bis 13 ct), Heizöl 1,35 €/l als <b>mittlerer
-Einkaufspreis</b> – nicht der aktuelle Marktpreis von rund 1,50 bis 1,60 €/l
-(Ende August 2026). Heizöl wird ein- bis zweimal im Jahr getankt; über 20 oder
+Gas 11,5 ct/kWh (Bestandstarife bis 13 ct), Heizöl 1,15 €/l als <b>mittlerer
+Einkaufspreis</b> – nicht der aktuelle Marktpreis von rund 1,58 €/l
+(Dezember 2026). In den ruhigen Jahren November 2023 bis Oktober 2025 kostete Heizöl
+im Mittel 1,02 €/l; mit dem CO₂-Preis von 2027 wären es 1,08 €/l
+(Zahlen der EU-Kommission). Heizöl wird ein- bis zweimal im Jahr getankt; über 20 oder
 30 Jahre zählt der erwartbare Mittelwert, nicht die Tageslage. Wer die Spitze
-durchrechnen will: Das Szenario „Heizöl 1,89 €/l“ und die Sensitivitätsreihe
+durchrechnen will: Das Szenario „Heizöl 1,61 €/l“ und die Sensitivitätsreihe
 bis 2,00 €/l zeigen die Wirkung. Beim Strom
-gilt der für 2027 erreichbare Neukunden-Festpreis von 28,55 ct, nicht der Bestands-Durchschnitt
-von 37 ct – dieselbe Regel auf beiden Seiten des Vergleichs. Für die kommenden Jahre
+gilt der durchschnittliche Neukunden-Festpreis von 30,2 ct, nicht der Bestands-Durchschnitt
+von 37 ct: das Mittel der ruhigen Jahre November 2023 bis Oktober 2025 nach der Bundesnetzagentur, umgerechnet auf Worms 2027. Krisenzeiten sind nicht eingerechnet;
+im November 2026 lagen neue Verträge rund 7 ct höher. Für die kommenden Jahre
 rechnet der Rechner beim Strom mit gleichbleibendem Preis, wie der Basisfall der
 BNS-Batteriestudie; wer steigende Strompreise erwartet, trägt eine eigene Steigerung ein.</p>
 <p>Stromsteuer 0,10 Cent je Kilowattstunde – von Bundestag und Bundesrat bisher nur
@@ -1259,7 +1296,7 @@ Inflationsrate niedriger.</p></div></details>
 </main>
 
 <footer class="wrap">
-  <p><b>BürgerNetzwerkSolar Worms</b> · Stand 27. Dezember 2026</p>
+  <p><b>BürgerNetzwerkSolar Worms</b> · Stand 28. Dezember 2026</p>
   <p>Diese Berechnung ist eine unverbindliche Orientierungshilfe des BürgerNetzwerkSolar Worms; das Netzwerk arbeitet neutral und herstellerunabhängig, gibt keine Kaufempfehlungen und ergreift nicht Partei für Anbieter oder Produkte. Sie ersetzt weder eine Heizlastberechnung nach DIN EN 12831 noch ein Fachangebot, eine Energieberatung oder eine Steuer- und Rechtsberatung. Fördersätze, Energiepreise und CO₂-Preise können sich kurzfristig ändern; die Angaben zur Förderung geben den Stand vom 25. Dezember 2026 wieder und sind kein Förderbescheid. Eine Haftung für Vollständigkeit, Richtigkeit und Aktualität sowie für Entscheidungen, die auf diesen Werten beruhen, ist ausgeschlossen.</p>
   <p class="bns-rechtliches bns-wegweiser"><b>Weiter zu:</b> <a href="https://bns-worms.github.io/" title="Übersicht mit Quiz, Beratung, Rechnern und Dokumenten">BNS-Übersicht</a> · <a href="https://bns-worms.github.io/rechner/" title="Zur Übersicht der sieben Rechner">Rechner</a> · <a href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Dokumente</a> · <a href="https://bns-worms.github.io/dokumente/quiz" title="Das große Sonnenstrom-Quiz">Quiz</a> · <a href="https://terminplaner.dfn.de/public/bookings/05de3164-5eac-43c3-9a25-02535b52ae37" title="Termin für die Solarberatung im Rathaus buchen – Buchungsliste der Stadt Worms (neues Fenster)" target="_blank" rel="noopener">Rathausberatung</a> · <a href="https://www.umbuzoo.de/q/BuergernetzwerkSolarWorms/de/#page=0" title="In die Interessiertenkartei der Stadt Worms eintragen (neues Fenster)" target="_blank" rel="noopener">Beratung zu Hause</a> · <a href="https://www.vhs-worms.de/kurssuche/liste?kfs_stichwort_schlagwort=B%C3%BCrgerNetzwerk+Solar&amp;orderby=nr&amp;orderbyasc=1" title="Termine und Anmeldung bei der VHS Worms (neues Fenster)" target="_blank" rel="noopener">VHS-Infoabende</a> · <a href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">bns.worms.de</a></p>
   <p class="bns-rechtliches"><a href="https://bns-worms.github.io/rechner/impressum" target="_blank" rel="noopener" title="Öffnet in neuem Fenster">Impressum, Datenschutz und Haftungsausschluss</a> · Dieser Rechner setzt keine Cookies und speichert keine Eingaben.</p>
@@ -1280,7 +1317,7 @@ Inflationsrate niedriger.</p></div></details>
    alle Zinssätze und Steigerungsraten als Prozent pro Jahr.
    ===================================================================== */
 
-const STAND = "27. Dezember 2026";
+const STAND = "28. Dezember 2026";
 
 /* ---------------------------------------------------------------------
    1. Gebäudestandards
@@ -1288,19 +1325,30 @@ const STAND = "27. Dezember 2026";
    Spezifischer Wärmebedarf, Vollbenutzungsstunden und spezifische
    Heizlast sind untereinander verträglich gewählt:
    Wärmebedarf ÷ Vollbenutzungsstunden = Heizlast.
-      13 ÷ 1000 = 13 W/m²   ·   80 ÷ 1600 = 50 W/m²
-     144 ÷ 1800 = 80 W/m²   ·  220 ÷ 2200 = 100 W/m²
+      13 ÷ 1000 = 13 W/m²    ·   35 ÷ 1300 = 26,9 W/m²
+      80 ÷ 1600 = 50 W/m²    ·  144 ÷ 1800 = 80 W/m²
+     170 ÷ 1950 = 87,2 W/m²  ·  220 ÷ 2200 = 100 W/m²
 
-   Der solare Deckungsgrad ist nur der Vorschlagswert; die genauere
-   Ermittlung nach Wohnfläche steht in DECKUNG_OHNE_BEV / _MIT_BEV.
+   Baujahre und Merkmale: Baualtersklassen nach den Wärmeschutz-
+   verordnungen, der EnEV und dem Gebäudemodernisierungsgesetz.
+   Die Reihenfolge in STANDARD_LISTE bestimmt auch, wo die Preise
+   im Kostenblatt stehen: drei Werte je Standard.
 --------------------------------------------------------------------- */
 const STANDARDS = {
-  "Passivhaus":  { kuerzel: "PH", spez: 13,  vbh: 1000, heizlast: 13,  deckung: 50 },
-  "Saniert":     { kuerzel: "SA", spez: 80,  vbh: 1600, heizlast: 50,  deckung: 30 },
-  "Teilsaniert": { kuerzel: "TS", spez: 144, vbh: 1800, heizlast: 80,  deckung: 20 },
-  "Unsaniert":   { kuerzel: "UN", spez: 220, vbh: 2200, heizlast: 100, deckung: 10 }
+  "Passivhaus":         { kuerzel: "PH", spez: 13,  vbh: 1000, heizlast: 13,   jahre: "Passivhaus-Standard, jedes Baujahr",
+    merkmal: "25 bis 40 cm Dämmung, keine Wärmebrücken, Lüftung mit Wärmerückgewinnung" },
+  "Neubaustandard":     { kuerzel: "NB", spez: 35,  vbh: 1300, heizlast: 26.9, jahre: "ab 2023 oder auf diesen Stand saniert",
+    merkmal: "sehr gut gedämmt (Effizienzhaus 55), meist mit Wärmepumpe und Solaranlage" },
+  "Saniert":            { kuerzel: "SA", spez: 80,  vbh: 1600, heizlast: 50,   jahre: "2009 bis 2022 oder Altbau, rundum erneuert",
+    merkmal: "14 bis 20 cm Dämmung, dreifach verglaste Fenster" },
+  "Teilsaniert":        { kuerzel: "TS", spez: 144, vbh: 1800, heizlast: 80,   jahre: "1995 bis 2008 oder Altbau, teilweise erneuert",
+    merkmal: "8 bis 12 cm Dämmung an Dach oder Fassade, zweifaches Wärmeschutzglas" },
+  "Einfacher Standard": { kuerzel: "ES", spez: 170, vbh: 1950, heizlast: 87.2, jahre: "1978 bis 1994, seither nicht erneuert",
+    merkmal: "4 bis 6 cm Dämmung, zweifaches Isolierglas ohne Wärmeschutz" },
+  "Unsaniert":          { kuerzel: "UN", spez: 220, vbh: 2200, heizlast: 100,  jahre: "vor 1978, seither nicht erneuert",
+    merkmal: "Wände und Dach ohne Dämmung, einfaches Glas oder altes Isolierglas" }
 };
-const STANDARD_LISTE = ["Passivhaus", "Saniert", "Teilsaniert", "Unsaniert"];
+const STANDARD_LISTE = ["Passivhaus", "Neubaustandard", "Saniert", "Teilsaniert", "Einfacher Standard", "Unsaniert"];
 
 /* ---------------------------------------------------------------------
    2. Investitionskosten
@@ -1326,7 +1374,7 @@ const STANDARD_LISTE = ["Passivhaus", "Saniert", "Teilsaniert", "Unsaniert"];
       Verbraucherzentrale Rheinland-Pfalz (28.000 € + 830 €/kW, zwei
       Stichproben à 160 reale Angebote 2024/25 und 2025/26 – der
       Angebotsmarkt von Worms). Sie liegt damit innerhalb von 3 % zu
-      BEIDEN unabhängigen Referenzen.
+      BEIDEN Referenzen.
 
       Das Niveau ist zusätzlich über die Gerätepreise belegt (Split
       6.300 € bei 6 kW bis 10.800 € bei 12 kW; Monoblock deutscher
@@ -1344,7 +1392,8 @@ const STANDARD_LISTE = ["Passivhaus", "Saniert", "Teilsaniert", "Unsaniert"];
 
       Für Gas und Öl gibt es keine veröffentlichte Kurve; die hier
       verwendeten Werte sind aus dem BNS-Kostenblatt abgeleitet
-      (Regression über alle 12 Stützpunkte, Abweichung höchstens 4,5 %).
+      (Ausgleichsgerade über die 12 Stützpunkte der vier erhobenen
+      Gebäudestandards; ab 4 kW höchstens rund 6 % Abweichung).
 
       WICHTIG: Unterhalb von 4 kW gibt es kein Seriengerät – dort ist
       jede lineare Kurve Extrapolation. Der Rechner fällt in diesem
@@ -1365,37 +1414,39 @@ const FORMEL_MIN_KW = 4;
 const HERSTELLER = ["BUDERUS", "BOSCH", "VAILLANT", "VIESSMANN", "Durchschnitt"];
 
 /* Kostenblatt: Gesamtpreise je Hersteller, Heizungsart und Stützpunkt.
-   Reihenfolge der zwölf Werte:
-   PH 120/150/180 · SA 120/150/180 · TS 120/150/180 · UN 120/150/180
+   Reihenfolge der 18 Werte:
+   je 120/150/180 m² für PH · NB · SA · TS · ES · UN (STANDARD_LISTE).
+   NB (Neubaustandard) und ES (Einfacher Standard) sind aus den
+   Nachbarstufen gerechnet, gerade nach der Heizlast.
    Preisstand 2026 (Lohnindex 1,040 · Bauindex 1,032 · WP-Technik 0,970
    · traditionelle Technik 1,040 auf die Basispreise 2025). */
 const KOSTENBLATT = {
   "BUDERUS": {
-    gas: [12790, 13393, 14224, 13029, 13601, 14484, 13393, 13964, 14899, 13809, 14380, 15367],
-    oel: [16458, 17133, 18016, 16541, 17237, 18172, 16977, 17679, 18691, 17341, 18068, 19263],
-    wp:  [29659, 31580, 34273, 31235, 33922, 36863, 33094, 35684, 38924, 34505, 37446, 41089]
+    gas: [12790, 13393, 14224, 12880, 13471, 14322, 13029, 13601, 14484, 13393, 13964, 14899, 13542, 14113, 15067, 13809, 14380, 15367],
+    oel: [16458, 17133, 18016, 16489, 17172, 18075, 16541, 17237, 18172, 16977, 17679, 18691, 17108, 17819, 18896, 17341, 18068, 19263],
+    wp:  [29659, 31580, 34273, 30252, 32461, 35248, 31235, 33922, 36863, 33094, 35684, 38924, 33601, 36317, 39701, 34505, 37446, 41089]
   },
   "BOSCH": {
-    gas: [12946, 13497, 14276, 13237, 13809, 14640, 13705, 14276, 15159, 14017, 14588, 15575],
-    oel: [16666, 17341, 18224, 16749, 17445, 18380, 17237, 17939, 19003, 17653, 18380, 19627],
-    wp:  [29952, 31873, 34664, 31430, 34117, 37253, 33387, 35928, 39217, 34896, 37739, 41382]
+    gas: [12946, 13497, 14276, 13056, 13614, 14413, 13237, 13809, 14640, 13705, 14276, 15159, 13817, 14388, 15308, 14017, 14588, 15575],
+    oel: [16666, 17341, 18224, 16697, 17380, 18283, 16749, 17445, 18380, 17237, 17939, 19003, 17386, 18097, 19227, 17653, 18380, 19627],
+    wp:  [29952, 31873, 34664, 30508, 32717, 35638, 31430, 34117, 37253, 33387, 35928, 39217, 33929, 36578, 39994, 34896, 37739, 41382]
   },
   "VAILLANT": {
-    gas: [12530, 13081, 13860, 12821, 13393, 14224, 13081, 13653, 14536, 13393, 13965, 14900],
-    oel: [16250, 16925, 17808, 16333, 17029, 17964, 16666, 17367, 18380, 17030, 17757, 19003],
-    wp:  [28738, 30976, 33571, 30631, 33318, 36356, 32386, 34927, 38216, 33901, 36640, 40185]
+    gas: [12530, 13081, 13860, 12640, 13198, 13997, 12821, 13393, 14224, 13081, 13653, 14536, 13193, 13765, 14667, 13393, 13965, 14900],
+    oel: [16250, 16925, 17808, 16281, 16964, 17867, 16333, 17029, 17964, 16666, 17367, 18380, 16797, 17507, 18604, 17030, 17757, 19003],
+    wp:  [28738, 30976, 33571, 29450, 31857, 34619, 30631, 33318, 36356, 32386, 34927, 38216, 32930, 35542, 38923, 33901, 36640, 40185]
   },
   "VIESSMANN": {
-    gas: [13777, 14431, 15314, 14172, 14847, 15782, 14484, 15211, 16302, 14796, 15523, 16718],
-    oel: [17757, 18432, 19419, 17840, 18536, 19575, 18329, 19004, 20147, 18849, 19524, 20875],
-    wp:  [31339, 33778, 36667, 33622, 36511, 39745, 35775, 38413, 41995, 37577, 40420, 44551]
+    gas: [13777, 14431, 15314, 13926, 14588, 15490, 14172, 14847, 15782, 14484, 15211, 16302, 14596, 15323, 16451, 14796, 15523, 16718],
+    oel: [17757, 18432, 19419, 17788, 18471, 19478, 17840, 18536, 19575, 18329, 19004, 20147, 18516, 19191, 20408, 18849, 19524, 20875],
+    wp:  [31339, 33778, 36667, 32198, 34806, 37825, 33622, 36511, 39745, 35775, 38413, 41995, 36422, 39133, 42913, 37577, 40420, 44551]
   }
 };
 /* Durchschnitt aller vier Hersteller – aus den Einzelwerten berechnet,
    damit er nicht davon abweichen kann. */
 KOSTENBLATT["Durchschnitt"] = { gas: [], oel: [], wp: [] };
 for (const art of ["gas", "oel", "wp"]) {
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < STANDARD_LISTE.length * 3; i++) {
     let s = 0;
     for (const h of ["BUDERUS", "BOSCH", "VAILLANT", "VIESSMANN"]) s += KOSTENBLATT[h][art][i];
     KOSTENBLATT["Durchschnitt"][art].push(Math.round(s / 4));
@@ -1429,19 +1480,26 @@ function kostenFormel(art, heizlastKw) {
    entsprechend.
 
    Näherung aus Jahressimulationen, keine Stundenrechnung.
+   Neubaustandard und Einfacher Standard sind aus den Nachbarstufen
+   gerechnet: Der Kehrwert des Anteils verläuft gerade nach der
+   Heizwärme je Quadratmeter.
 --------------------------------------------------------------------- */
 const DECKUNG_FLAECHEN = [100, 120, 140, 160, 180, 200];
-const DECKUNG_OHNE_BEV = {   /* PH, SA, TS, UN – je Wohnflächenstufe in % */
-  "Passivhaus":  [76, 81, 85, 88, 91, 93],
-  "Saniert":     [37, 40, 42, 44, 47, 49],
-  "Teilsaniert": [25, 28, 31, 34, 37, 39],
-  "Unsaniert":   [18, 20, 22, 25, 27, 29]
+const DECKUNG_OHNE_BEV = {   /* je Wohnflächenstufe in % */
+  "Passivhaus":         [76, 81, 85, 88, 91, 93],
+  "Neubaustandard":     [56, 61, 64, 66, 70, 72],
+  "Saniert":            [37, 40, 42, 44, 47, 49],
+  "Teilsaniert":        [25, 28, 31, 34, 37, 39],
+  "Einfacher Standard": [22, 25, 27, 30, 33, 35],
+  "Unsaniert":          [18, 20, 22, 25, 27, 29]
 };
 const DECKUNG_MIT_BEV = {
-  "Passivhaus":  [61, 66, 71, 76, 80, 84],
-  "Saniert":     [28, 31, 34, 38, 41, 44],
-  "Teilsaniert": [18, 21, 24, 28, 31, 34],
-  "Unsaniert":   [12, 14, 17, 20, 22, 25]
+  "Passivhaus":         [61, 66, 71, 76, 80, 84],
+  "Neubaustandard":     [44, 48, 52, 57, 61, 65],
+  "Saniert":            [28, 31, 34, 38, 41, 44],
+  "Teilsaniert":        [18, 21, 24, 28, 31, 34],
+  "Einfacher Standard": [15, 18, 21, 25, 27, 30],
+  "Unsaniert":          [12, 14, 17, 20, 22, 25]
 };
 
 function deckungsgrad(standard, flaeche, mitBev) {
@@ -1590,11 +1648,11 @@ function gruenMehr(ohne, co2, mal) {
      30.000 € 80 %.
 
    jahr: In diesem Jahr beginnt die Rechnung. Die Stufen wechseln am
-   1. Februar und am 1. August; ein Antrag im Januar 2027 zählt noch zum
-   2. Halbjahr 2026, deshalb beginnt auch diese Zeile 2027.
+   1. Februar und am 1. August; die erste Zeile gilt für Anträge bis zum
+   31. Januar 2027, deshalb beginnt auch sie 2027.
 --------------------------------------------------------------------- */
 const PERIODEN = [
-  { id: 0, label: "2. Halbjahr 2026 (ab 21.07.)", jahr: 2027, cap: 28000, klima: 16, grund: 30, wsb: 0 },
+  { id: 0, label: "Januar 2027 (bis 31.01.)",    jahr: 2027, cap: 28000, klima: 16, grund: 30, wsb: 0 },
   { id: 1, label: "1. Halbjahr 2027",             jahr: 2027, cap: 27250, klima: 12, grund: 15, wsb: 15 },
   { id: 2, label: "2. Halbjahr 2027",             jahr: 2027, cap: 26500, klima:  8, grund: 15, wsb: 15 },
   { id: 3, label: "1. Halbjahr 2028",             jahr: 2028, cap: 25750, klima:  4, grund: 15, wsb: 15 },
@@ -1666,8 +1724,8 @@ function berechneFoerderung(e) {
 
   return {
     periode: p, zveEff, inc, stufe, klima, klimaMoeglich,
-    grund: p.grund + p.wsb, maxSatz, roh, satz, foerderfaehig, zuschuss,
-    ueberDeckel: Math.max(0, e.investWP - p.cap),
+    grund: an ? p.grund + p.wsb : 0, maxSatz, roh, satz, foerderfaehig, zuschuss,
+    ueberDeckel: an ? Math.max(0, e.investWP - p.cap) : 0,
     gekappt: Math.max(0, roh - satz),
     investNetto: e.investWP - zuschuss
   };
@@ -1773,12 +1831,13 @@ const STEUERBOX = 50;
    7. Voreinstellungen
 
    Energiepreise: Erdgas 0,115 €/kWh (Stand 23.08.2026, Hormus-Lage,
-   Revision) und Haushaltsstrom 0,2855 €/kWh (Neukunden-Festpreis 2027
-   in Worms) sind die nach einem Tarifwechsel ERREICHBAREN Festpreise
+   Revision) und Haushaltsstrom 0,302 €/kWh (durchschnittlicher Neukunden-
+   Festpreis ruhiger Jahre, umgerechnet auf Worms 2027) sind Preise für
+   neue Verträge
    (BNS-Dauerregel:
    nie mit dem Bestands-Durchschnitt rechnen, auf beiden Seiten des
-   Vergleichs gleich verfahren). Heizöl 1,35 €/l ist das Marktmittel
-   nach dem Preisschub vom Juli 2026.
+   Vergleichs gleich verfahren). Heizöl 1,15 €/l ist der angesetzte
+   mittlere Einkaufspreis.
 
    Die Steigerungsraten sind bewusst getrennt: 3,0 % für Gas und Öl
    OHNE den CO₂-Anteil (der wird über die CO₂-Kurve eigens gerechnet
@@ -1855,14 +1914,17 @@ const VORGABE = {
      Gas 11,5 ct als nach Tarifwechsel erreichbarer Festpreis
      (Neukunden August 2026: 9,3–9,9 ct, plus eingepreiste Terminkurve;
      Bestandstarife bis 13 ct).
-     Heizöl 1,35 €/l als MITTLERER Einkaufspreis – nicht der aktuelle
-     Marktpreis von rund 1,50–1,60 €/l (Ende 08/2026). Öl wird 1–2 Mal
+     Heizöl 1,15 €/l als MITTLERER Einkaufspreis – nicht der aktuelle
+     Marktpreis von rund 1,58 €/l (Woche ab 21.12.2026). Zum Vergleich: ruhige Jahre 11/2023
+     bis 10/2025 im Mittel 1,02 €/l, mit dem CO₂-Preis 2027 1,08 €/l
+     (EU-Kommission, Weekly Oil Bulletin, 104 Wochen). Öl wird 1–2 Mal
      jährlich getankt; über die Betrachtungsdauer zählt der erwartbare
      Jahresmittelwert, nicht die Tageslage. Die Spitze deckt das
-     Szenario „Heizöl 1,89 €/l" und die Sensitivität bis 2,00 €/l ab.
-     Strom 28,55 ct = erreichbarer Neukunden-Festpreis 2027 in Worms –
-     nicht der Bestands-Durchschnitt von 37 ct (Regel: immer mit dem
-     erreichbaren Festpreis rechnen, auf beiden Seiten des Vergleichs).
+     Szenario „Heizöl 1,61 €/l" und die Sensitivität bis 2,00 €/l ab.
+     Strom 30,2 ct = durchschnittlicher Neukunden-Festpreis der ruhigen
+     Jahre 11/2023 bis 10/2025 (Bundesnetzagentur), umgerechnet auf Worms
+     2027 – nicht der Bestands-Durchschnitt von 37 ct
+     (Herleitung wie im Tarif-Vergleichsrechner).
      Er enthält die Preisbestandteile 2027 für Worms, netto je kWh:
      Netzentgelt 8,81 ct (Preisblatt der EWR Netz),
      Stromsteuer 0,10 ct, Aufschlag für besondere Netznutzung (§ 19
@@ -1871,7 +1933,7 @@ const VORGABE = {
      14,121 ct netto = 16,804 ct brutto. Die Stromsteuer von 0,10 ct ist
      im Gesetz nur für 2027 beschlossen; der Rechner rechnet damit weiter,
      bis das Gesetz geändert wird. */
-  gaspreis: 0.115, gasGrundpreis: 200, oelpreis: 1.35, strompreis: 0.2855,
+  gaspreis: 0.115, gasGrundpreis: 200, oelpreis: 1.15, strompreis: 0.302,
   steigerungFossil: 3.0, steigerungStrom: 0.0,
 
   /* E Effizienz.
@@ -2465,8 +2527,8 @@ function szenarioName(sz, basis) {
 const SENSITIVITAETEN = [
   { feld: "jaz",        name: "Jahresarbeitszahl",       einheit: "",      werte: [2.5, 2.8, 3.1, 3.4, 3.8, 4.2, 4.6, 5.0] },
   { feld: "gaspreis",   name: "Gaspreis",                einheit: "€/kWh", werte: [0.08, 0.095, 0.115, 0.13, 0.145, 0.16, 0.18, 0.20] },
-  { feld: "oelpreis",   name: "Ölpreis",                 einheit: "€/l",   werte: [0.90, 1.05, 1.20, 1.35, 1.50, 1.65, 1.80, 2.00] },
-  { feld: "strompreis", name: "Haushaltsstrompreis",     einheit: "€/kWh", werte: [0.24, 0.27, 0.2855, 0.33, 0.36, 0.39, 0.43, 0.47] },
+  { feld: "oelpreis",   name: "Ölpreis",                 einheit: "€/l",   werte: [0.85, 1.00, 1.15, 1.30, 1.45, 1.60, 1.80, 2.00] },
+  { feld: "strompreis", name: "Haushaltsstrompreis",     einheit: "€/kWh", werte: [0.24, 0.27, 0.302, 0.33, 0.36, 0.39, 0.43, 0.47] },
   { feld: "co2Faktor",  name: "CO₂-Preis (Faktor)",      einheit: "×",     werte: [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 2.5, 3.0] },
   { feld: "gruenMal",   name: "Preis für klimaneutrales Gas (Erdgas mit CO₂-Preis = 1)", einheit: "×", werte: [1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.5] },
   { feld: "zins",       name: "Kalkulationszins",        einheit: "%",     werte: [0, 1, 2, 3, 4, 5, 6, 8] }
@@ -2480,8 +2542,8 @@ const nf1 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFr
 const nf2 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const nf3 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 /* Preise je Kilowattstunde mit bis zu zwei Nachkommastellen in Cent und
-   bis zu vier in Euro: 28,55 ct (0,2855 €/kWh) darf nicht gerundet als
-   28,5 oder 0,29 erscheinen, 0,095 €/kWh nicht als 0,10. */
+   bis zu vier in Euro: 30,25 ct (0,3025 €/kWh) darf nicht gerundet als
+   30,2 oder 0,30 erscheinen, 0,095 €/kWh nicht als 0,10. */
 const nfCt = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
 const nfKwh = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 
@@ -2710,6 +2772,11 @@ function zeichne() {
       "Heizung bis dahin kostet, ist nicht enthalten. Der Barwert sagt deshalb " +
       "nicht, ob sich Warten lohnt.</div>");
   }
+  if (e.standard === "Neubaustandard" && e.foerderungNutzen !== false) {
+    bem.push('<div class="note stop"><span class="tag">Zuschuss nur für Häuser ab fünf ' +
+      "Jahren.</span> Liegt der Bauantrag beim Förderantrag noch keine fünf Jahre zurück, " +
+      "stellen Sie „Förderung beantragen“ auf „Nein“.</div>");
+  }
   if (f.ueberDeckel > 0) {
     bem.push('<div class="note"><span class="tag">Höchstbetrag erreicht.</span> ' +
       eur(f.ueberDeckel) + " der Investition liegen über den förderfähigen " +
@@ -2722,9 +2789,14 @@ function zeichne() {
   }
   if (r.formelErsetzt) {
     bem.push('<div class="note"><span class="tag">Preistabelle verwendet.</span> ' +
-      "Bei " + nf1.format(r.heizlast) + " kW Heizlast ist die Marktmittel-Kurve " +
-      "nicht belegt. Der Rechner verwendet automatisch die Preistabelle des " +
-      "BNS (" + eur(r.investWP) + ").</div>");
+      "Die Marktmittel-Kurve gilt erst ab " + FORMEL_MIN_KW + " kW Heizlast, Ihr Haus hat " +
+      nf2.format(r.heizlast) + " kW. " + (e.investWPManuell > 0
+        ? "Gas- und Ölheizung kommen deshalb aus der Preistabelle des BNS. Für die Wärmepumpe gilt Ihr Angebot."
+        : "Der Rechner verwendet deshalb die Preistabelle des BNS (" + eur(r.kbWP) + ").") + "</div>");
+  }
+  if (e.kostenbasis === "Formel" && r.heizlast > 20 && e.investWPManuell <= 0) {
+    bem.push('<div class="note stop"><span class="tag">Über 20 kW Heizlast ist die Kostenkurve ' +
+      "nicht belegt.</span> Bitte holen Sie ein Angebot ein und tragen Sie es ein.</div>");
   }
   if (e.wpZaehlpunkt) {
     const vorteil = r.stromWP * (1 - r.deckungAnteil) * e.wpTarifAbschlag - e.zusatzZaehler;
@@ -2744,8 +2816,10 @@ function zeichne() {
       bem.push('<div class="note"><span class="tag">' + varianten14a[0][0] +
         " wäre günstiger.</span> Modul 1 bringt " + eur(r.modul1) +
         " im Jahr, Modul 2 " + eur(r.modul2) + ", Modul 1 + 3 " + eur(r.modul3) +
-        (e.wpZaehlpunkt ? ", die Altregelung " + eur(r.altregelung) : "") +
-        ".</div>");
+        (e.wpZaehlpunkt ? ", die Altregelung " + eur(r.altregelung) : "") + "." +
+        (varianten14a[0][0] === "Modul 2" && !e.wpZaehlpunkt
+          ? " Modul 2 geht nur mit einem eigenen Zähler für die Wärmepumpe. Dessen Kosten sind hier nicht abgezogen."
+          : "") + "</div>");
     }
     if (e.paragraf14a === "Altregelung") {
       bem.push('<div class="note"><span class="tag">Die Altregelung endet ' +
@@ -2778,7 +2852,7 @@ function zeichne() {
     zeile("Wärmepumpe (Rechnungsbetrag)", eur(r.investWP)) +
     zeile("davon förderfähig", eur(f.foerderfaehig)) +
     zeile("Fördersatz", nf0.format(f.satz) + " %") +
-    zeile("&nbsp;&nbsp;Grundförderung", nf0.format(f.grund) + " %") +
+    (f.grund > 0 ? zeile("&nbsp;&nbsp;Grundförderung", nf0.format(f.grund) + " %") : "") +
     (f.inc ? zeile("&nbsp;&nbsp;Einkommensbonus", nf0.format(f.inc) + " %") : "") +
     (f.klima ? zeile("&nbsp;&nbsp;Klimageschwindigkeitsbonus", nf0.format(f.klima) + " %") : "") +
     zeile("Zuschuss", "− " + eur(f.zuschuss)) +
@@ -2906,7 +2980,7 @@ window.addEventListener("resize", () => {
 $$(".qmark").forEach(b => {
   const t = document.getElementById(b.getAttribute("aria-controls"));
   if (!t) return;
-  /* Ausschalten schliesst SOFORT (Vorgabe Ralf 25.11.2026): Nach dem Klick
+  /* Ausschalten schliesst SOFORT: Nach dem Klick
      stehen Mauszeiger und Fokus noch auf dem Knopf und hielten die Erklaerung
      bisher offen. Das Schweben ruht deshalb, bis der Knopf verlassen wird. */
   let gesperrt = false;
@@ -2983,23 +3057,7 @@ $("#zuruecksetzen").addEventListener("click", () => {
   werkseinstellung();
   zeichne();
 });
-$("#drucken").addEventListener("click", () => {
-  $$("details.info").forEach(d => d.open = true);
-  window.print();
-});
-/* Auch beim Druck über Strg+P oder das Browsermenü müssen die
-   Aufklapp-Abschnitte offen sein – die CSS-Druckregel allein kann ein
-   geschlossenes details-Element nicht sichtbar machen. Nach dem Druck
-   werden nur die Abschnitte wieder geschlossen, die vorher zu waren. */
-let vorDruckOffen = null;
-window.addEventListener("beforeprint", () => {
-  vorDruckOffen = $$("details.info").map(d => d.open);
-  $$("details.info").forEach(d => d.open = true);
-});
-window.addEventListener("afterprint", () => {
-  if (vorDruckOffen) $$("details.info").forEach((d, i) => d.open = vorDruckOffen[i]);
-  vorDruckOffen = null;
-});
+$("#drucken").addEventListener("click", () => window.print());
 /* --- Sitzung: nichts speichern -------------------------------------------
    Der Rechner legt nichts im Browser ab: keine Cookies, kein lokaler und
    kein Sitzungsspeicher. Jeder neue Aufruf und jedes Neuladen beginnt mit

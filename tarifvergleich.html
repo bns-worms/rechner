@@ -417,6 +417,23 @@ header.site .wrap{position:relative}
 @media (max-width:640px){
   .knopf-oben{position:static;display:inline-block;margin-top:.9rem}
 }
+
+/* Tabelle „Welcher Gebäudestandard passt zu meinem Haus?“; am Handy steht jede Stufe als eigener Block */
+fieldset{min-width:0}
+#standards{margin:.9rem 0 0}
+#standards table{min-width:0}
+#standards thead th{white-space:normal}
+@media (max-width:640px){
+  #standards .body{padding:0 .8rem 1rem}
+  #standards table,#standards caption,#standards tbody,#standards tr,#standards th,#standards td{display:block;width:auto}
+  #standards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #standards tbody tr{padding:.6rem .8rem;border-bottom:1px solid var(--line)}
+  #standards tbody tr:last-child{border-bottom:none}
+  #standards tbody th,#standards tbody td{padding:.1rem 0;border:none;background:none;text-align:left;white-space:normal}
+  #standards td.num::before{content:"Heizwärme: "}
+  #standards td.num::after{content:" je m² im Jahr"}
+}
+@media print{#standards{display:none!important}}
 </style>
 <style>/* Button „Zurück zur Rechnerübersicht“ (06.11.2026) */.knopf-oben.knopf-zurueck{position:static;display:inline-block;margin:0 0 1.1rem;text-decoration:none;color:#fff}@media print{.knopf-zurueck{display:none!important}}</style>
 <style>/* Verweis Impressum/Datenschutz */@media print{.bns-rechtliches{display:none!important}}</style>
@@ -429,7 +446,7 @@ header.site .wrap{position:relative}
     <a class="knopf-oben knopf-zurueck" href="https://bns-worms.github.io/rechner/" title="Zur Übersicht aller sieben Rechner des BürgerNetzwerkSolar Worms">← Zurück zur Rechnerübersicht</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/" title="Übersicht mit Quiz, Beratung, Rechnern und Dokumenten">Zur BNS-Übersicht →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Zu den Dokumenten →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/beratung" title="Beratung im Rathaus, Begleitung zu Hause, Infoabend in der VHS">Beratung &amp; Termine →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">← Zurück zu BNS-Webseite</a>
     <div class="headrow">
       <div class="headtxt">
-        <span class="badge">Stand 26. Dezember 2026 · Netzgebiet Worms</span>
+        <span class="badge">Stand 28. Dezember 2026 · Netzgebiet Worms</span>
         <h1>BNS-Stromtarif-Vergleichsrechner</h1>
         <p class="lede">Lohnt sich ein dynamischer Stromtarif mit stündlich oder
         viertelstündlich wechselndem Preis für Ihren Haushalt — und wo liegt Ihre
@@ -494,14 +511,17 @@ header.site .wrap{position:relative}
 </div>
 <div class="spalte">
 <div class="feld">
-<div class="labelrow"><label for="f_standard">Gebäudestandard</label></div>
+<div class="labelrow"><label for="f_standard">Gebäudestandard</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_standard" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Gebäudestandard">?</button></div>
 <select id="f_standard" data-feld="standard">
 <option value="Passivhaus">Passivhaus</option>
-<option value="Saniert">saniert</option>
-<option value="Teilsaniert" selected>teilweise saniert</option>
-<option value="Unsaniert">nicht saniert</option>
+<option value="Neubaustandard">Neubaustandard</option>
+<option value="Saniert">Saniert</option>
+<option value="Teilsaniert" selected>Teilsaniert</option>
+<option value="Einfacher Standard">Einfacher Standard</option>
+<option value="Unsaniert">Unsaniert</option>
 </select>
 </div>
+<div class="tipbox" id="tip_standard">Nicht sicher? Die Tabelle unter diesen Feldern zeigt Baujahre und Merkmale der sechs Standards.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_spez">Wärmebedarf je Quadratmeter</label>
 <button type="button" class="qmark" aria-expanded="false"
@@ -563,9 +583,9 @@ header.site .wrap{position:relative}
 <span class="unit" aria-hidden="true">kWh</span>
 </div>
 </div>
-<div class="tipbox" id="tip_waerme">Wohnfläche mal Wärmebedarf je Quadratmeter</div>
+<div class="tipbox" id="tip_waerme">Wohnfläche mal Wärmebedarf je Quadratmeter, dazu 520 kWh je Person für warmes Wasser, wenn es von der Heizung kommt</div>
 </div>
-</div></fieldset>
+</div><details class="info" id="standards"><summary><span class="ttl">Welcher Gebäudestandard passt zu meinem Haus?</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body"><div class="tablewrap"><table role="table"><caption>Gebäudestandard nach Baujahr und Merkmalen</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Gebäudestandard</th><th scope="col" role="columnheader">Baujahr oder Sanierung</th><th scope="col" role="columnheader">Woran Sie es erkennen</th><th scope="col" role="columnheader" class="num">Heizwärme je m² im Jahr</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Unsaniert</th><td role="cell">vor 1978, seither nicht erneuert</td><td role="cell">Wände und Dach ohne Dämmung, einfaches Glas oder altes Isolierglas</td><td role="cell" class="num">220&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Einfacher Standard</th><td role="cell">1978 bis 1994, seither nicht erneuert</td><td role="cell">4 bis 6 cm Dämmung, zweifaches Isolierglas ohne Wärmeschutz</td><td role="cell" class="num">170&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Teilsaniert</th><td role="cell">1995 bis 2008 oder Altbau, teilweise erneuert</td><td role="cell">8 bis 12 cm Dämmung an Dach oder Fassade, zweifaches Wärmeschutzglas</td><td role="cell" class="num">144&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Saniert</th><td role="cell">2009 bis 2022 oder Altbau, rundum erneuert</td><td role="cell">14 bis 20 cm Dämmung, dreifach verglaste Fenster</td><td role="cell" class="num">80&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Neubaustandard</th><td role="cell">ab 2023 oder auf diesen Stand saniert</td><td role="cell">sehr gut gedämmt (Effizienzhaus 55), meist mit Wärmepumpe und Solaranlage</td><td role="cell" class="num">35&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Passivhaus</th><td role="cell">Passivhaus-Standard, jedes Baujahr</td><td role="cell">25 bis 40 cm Dämmung, keine Wärmebrücken, Lüftung mit Wärmerückgewinnung</td><td role="cell" class="num">13&nbsp;kWh</td></tr></tbody></table></div><p>Die meisten Häuser sind gemischt. Sind Dach und Fenster neu, die Fassade aber nicht, wählen Sie „Teilsaniert“: Die Fassade ist die größte Fläche. Auch Sanierungen altern: Ein Altbau, der 1998 rundum saniert wurde, zählt heute als teilsaniert.</p></div></details></fieldset>
 <fieldset>
 <legend>Haushalt und Fahrzeug</legend>
 <p class="leghint">Der Strom für Licht, Geräte und Kochen — ohne Heizung. Der Vorschlag stammt aus einer bundesweiten Auswertung echter Einfamilienhäuser.</p>
@@ -584,10 +604,10 @@ header.site .wrap{position:relative}
 <div class="labelrow"><label for="f_warmwasser">Warmes Wasser kommt</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_warmwasser" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Warmes Wasser kommt">?</button></div>
 <select id="f_warmwasser" data-feld="warmwasser">
 <option value="nein" selected>von der Heizung</option>
-<option value="ja">aus Boiler oder Durchlauferhitzer (Strom)</option>
+<option value="ja">aus Strom (z. B. Boiler)</option>
 </select>
 </div>
-<div class="tipbox" id="tip_warmwasser">Elektrisch erwärmtes Wasser hebt den Haushaltsstrom deutlich.</div>
+<div class="tipbox" id="tip_warmwasser">Aus Strom heißt: Boiler oder Durchlauferhitzer. Elektrisch erwärmtes Wasser hebt den Haushaltsstrom deutlich.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_haushalt">Haushaltsstrom im Jahr</label>
 <button type="button" class="qmark" aria-expanded="false"
@@ -643,16 +663,16 @@ header.site .wrap{position:relative}
 <div class="feld feld-xl">
 <div class="labelrow"><label for="f_lademodus">Wann laden Sie das Auto meistens?</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_lademodus" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Wann laden Sie das Auto meistens?">?</button></div>
 <select id="f_lademodus" data-feld="lademodus">
-<option value="ueberschuss" selected>tagsüber, wenn die Sonne scheint</option>
+<option value="ueberschuss" selected>tagsüber bei Sonne</option>
 <option value="wochenende">nur am Wochenende</option>
-<option value="abend">abends oder nachts und am Wochenende</option>
+<option value="abend">abends oder nachts</option>
 </select>
 </div>
-<div class="tipbox" id="tip_lademodus">Wer tagsüber lädt, holt einen weit größeren Teil des Autostroms vom eigenen Dach (63 statt 29 Prozent) — das verändert das Ergebnis spürbar. Beim Laden nur am Wochenende liegt der Anteil dazwischen.</div>
+<div class="tipbox" id="tip_lademodus">„Abends oder nachts“ gilt auch, wenn Sie am Wochenende dazu laden. Wer tagsüber lädt, holt einen weit größeren Teil des Autostroms vom eigenen Dach (63 statt 29 Prozent) — das verändert das Ergebnis spürbar. Beim Laden nur am Wochenende liegt der Anteil dazwischen.</div>
 </div></fieldset>
 <fieldset>
 <legend>Photovoltaik und Speicher</legend>
-<p class="leghint">Nur der Strom, den Sie nach Abzug Ihrer eigenen Erzeugung noch zukaufen, wird von einem Stromtarif überhaupt berührt. Ohne eigene Anlage beide Felder auf „eigener Wert" stellen und 0 eintragen.</p>
+<p class="leghint">Nur der Strom, den Sie nach Abzug Ihrer eigenen Erzeugung noch zukaufen, wird von einem Stromtarif überhaupt berührt. Ohne eigene Solaranlage wählen Sie bei „Leistung der Solaranlage“ „eigen“ und tragen 0 ein. Der Speicher steht dann von selbst auf 0.</p>
 <div class="reihe">
 <div class="feld">
 <div class="labelrow"><label for="f_kwp">Leistung der Solaranlage</label>
@@ -674,11 +694,11 @@ header.site .wrap{position:relative}
 <div class="feld feld-xl">
 <div class="labelrow"><label for="f_pvNeu">Neue Solaranlage ab 2027?</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_pvNeu" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Neue Solaranlage ab 2027?">?</button></div>
 <select id="f_pvNeu" data-feld="pvNeu">
-<option value="nein" selected>nein — Anlage bis Ende 2026 in Betrieb</option>
+<option value="nein" selected>nein — vor 2027 in Betrieb</option>
 <option value="ja">ja — speist erst ab 2027 ein</option>
 </select>
 </div>
-<div class="tipbox" id="tip_pvNeu">Nach dem neuen Gesetz sind digitaler Zähler und Steuergerät schon bei Solaranlagen über 2 Kilowatt Pflicht, bisher über 7 Kilowatt. Bei „ja" rechnet der Rechner dafür 50 Euro für den Zähler und 50 Euro für das Steuergerät, zusammen 100 Euro im Jahr (Anlagen bis 15 Kilowatt). Mit Wärmepumpe, Elektroauto oder Speicher setzt er diese 100 Euro schon heute an. Bei „nein" rechnet er mit der bisherigen Grenze. Stand 18. Dezember 2026 (vom Bundestag am 10. Dezember 2026 beschlossen; Bundesrat am 18. Dezember 2026 passiert; Genehmigung der EU-Kommission steht noch aus).</div>
+<div class="tipbox" id="tip_pvNeu">Nach dem neuen Gesetz sind digitaler Zähler und Steuergerät schon bei Solaranlagen über 2 Kilowatt Pflicht, bisher über 7 Kilowatt. Bei „ja" rechnet der Rechner dafür 50 Euro für den Zähler und 50 Euro für das Steuergerät, zusammen 100 Euro im Jahr (Anlagen bis 15 Kilowatt). Mit Wärmepumpe, Elektroauto oder Speicher setzt er diese 100 Euro schon heute an. Bei „nein" rechnet er mit der bisherigen Grenze. Das Gesetz (EEG 2027) ist am 23. Dezember 2026 verkündet und gilt ab 1. Januar 2027.</div>
 <div class="feld feld-xl">
 <div class="labelrow"><label for="f_speicher">Nutzbare Größe des Batteriespeichers</label>
 <button type="button" class="qmark" aria-expanded="false"
@@ -712,12 +732,12 @@ header.site .wrap{position:relative}
 <div class="feld feld-voll">
 <div class="labelrow"><label for="f_wpFlex">Wie lange kann die Heizung pausieren?</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_wpFlex" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Wie lange kann die Heizung pausieren?">?</button></div>
 <select id="f_wpFlex" data-feld="wpFlex">
-<option value="15">kaum — das Haus kühlt schnell aus</option>
-<option value="30" selected>ein paar Stunden — der übliche Fall</option>
-<option value="50">einen halben Tag — gut gedämmt, Fußbodenheizung</option>
+<option value="15">kaum — kühlt schnell aus</option>
+<option value="30" selected>ein paar Stunden (üblich)</option>
+<option value="50">einen halben Tag</option>
 </select>
 </div>
-<div class="tipbox" id="tip_wpFlex">Je länger die Wärmepumpe warten kann, ohne dass es im Haus kühler wird, desto mehr Heizstrom lässt sich in billige Stunden verlegen. Fußbodenheizungen und gut gedämmte Häuser halten die Wärme länger.</div>
+<div class="tipbox" id="tip_wpFlex">Je länger die Wärmepumpe warten kann, ohne dass es im Haus kühler wird, desto mehr Heizstrom lässt sich in billige Stunden verlegen. Einen halben Tag schaffen gut gedämmte Häuser mit Fußbodenheizung.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_vHH">verlegbar: Haushaltsgeräte</label>
 <button type="button" class="qmark" aria-expanded="false"
@@ -777,12 +797,12 @@ header.site .wrap{position:relative}
 <div class="feld feld-voll">
 <div class="labelrow"><label for="f_m3modul">Welchen Weg haben Sie gewählt?</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_m3modul" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Welchen Weg haben Sie gewählt?">?</button></div>
 <select id="f_m3modul" data-feld="m3modul">
-<option value="m1" selected>Modul 1 — fester Abschlag im Jahr</option>
-<option value="m2">Modul 2 — niedrigerer Preis je Kilowattstunde</option>
-<option value="m13">Modul 1 + 3 — fester Abschlag und zusätzlich zeitabhängiges Netzentgelt</option>
+<option value="m1" selected>Modul 1 — fester Abschlag</option>
+<option value="m2">Modul 2 — billigere kWh</option>
+<option value="m13">Modul 1 + 3 — nach Uhrzeit</option>
 </select>
 </div>
-<div class="tipbox" id="tip_m3modul">Der Netzbetreiber nennt die drei Wege Modul 1, Modul 2 und Modul 3. Wer nichts wählt, bekommt automatisch den festen Abschlag. Das zeitabhängige Netzentgelt gibt es nur zusätzlich zum festen Abschlag und nur mit einem intelligenten Messsystem — angemeldet wird es beim Netzbetreiber, nicht beim Stromanbieter.</div>
+<div class="tipbox" id="tip_m3modul">Modul 1 ist ein fester Abschlag im Jahr. Wer nichts wählt, bekommt ihn automatisch. Modul 2 ist ein niedrigerer Preis je Kilowattstunde für die Geräte. Modul 3 ist ein Netzentgelt, das von der Uhrzeit abhängt. Das zeitabhängige Netzentgelt gibt es nur zusätzlich zum festen Abschlag und nur mit einem intelligenten Messsystem. Fragen Sie Ihren Stromanbieter: Er muss zustimmen und beantragt es beim Netzbetreiber. Kann er das zeitabhängige Netzentgelt nicht abrechnen, geht es mit ihm nicht.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_m3steuer">Netzbezug der steuerbaren Geräte im Jahr</label>
 <button type="button" class="qmark" aria-expanded="false"
@@ -837,8 +857,8 @@ header.site .wrap{position:relative}
 <div class="feld feld-voll">
 <div class="labelrow"><label for="f_m3laden">Lädt Ihr Speicher nachts aus dem Netz?</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_m3laden" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Lädt Ihr Speicher nachts aus dem Netz?">?</button></div>
 <select id="f_m3laden" data-feld="m3laden">
-<option value="nein" selected>nein — er wird nur von der Solaranlage geladen</option>
-<option value="ja">ja — er kann den Abend aus Nachtstrom decken</option>
+<option value="nein" selected>nein — nur Solarstrom</option>
+<option value="ja">ja — für den Abend</option>
 </select>
 </div>
 <div class="tipbox" id="tip_m3laden">Ein Speicher, der nachts günstig lädt und abends entlädt, verwandelt das zeitabhängige Netzentgelt aus einer Wette in eine sichere Sache: Er nimmt den Strom in der billigsten Stunde und vermeidet ihn in der teuersten. Ohne diese Fähigkeit entscheidet allein Ihr Tagesablauf.</div>
@@ -921,24 +941,25 @@ header.site .wrap{position:relative}
       <span class="chev" aria-hidden="true">▾</span></summary>
     <div class="body">
       <p>Alle Preise gelten für das Netzgebiet Worms und sind belegt: Steuern,
-      Abgaben, Netzentgelt und der feste Strompreis mit dem Stand 2027,
-      Börsenpreis und Gebühren nach Erhebungen aus dem Jahr 2026. Sie müssen
+      Abgaben und Netzentgelt mit dem Stand 2027, Börsenpreis und fester
+      Strompreis als Mittel ruhiger Jahre ohne Krisenzeiten, Gebühren nach
+      Erhebungen aus dem Jahr 2026. Sie müssen
       nichts davon ändern — für ein anderes Netzgebiet
       oder ein konkretes Angebot finden Sie hier die Stellschrauben.</p>
       <form id="form3" onsubmit="return false" autocomplete="off">
 <fieldset>
 <legend>Der feste Strompreistarif</legend>
-<p class="leghint">Der Vergleichsmaßstab: ein bonusfreier Neukundentarif. Er hat einen festen Arbeitspreis je Kilowattstunde und einen Grundpreis, der unabhängig vom Verbrauch anfällt. Beides zusammen ergibt die Jahreskosten. Ein Vorteil des festen Tarifs steht dabei auf der Kippe: Solange keine Pflicht zum digitalen Zähler besteht, genügt ihm die Messung, die schon in seinem Grundpreis steckt: 13,53 Euro im Jahr laut Preisblatt der EWR-Grundversorgung. Der dynamische Tarif braucht dagegen immer den digitalen Zähler. Das neue Gesetz senkt die Pflichtgrenze für Solaranlagen von 7 auf 2 Kilowatt, Stand 18. Dezember 2026 (vom Bundestag am 10. Dezember 2026 beschlossen; Bundesrat am 18. Dezember 2026 passiert; Genehmigung der EU-Kommission steht noch aus). Einbauen müssen den Zähler nicht Sie, sondern der Messstellenbetreiber; Sie stellen nur Platz und einen normgerechten Zählerplatz bereit. Bei einer neuen Anlage über 2 Kilowatt ist dieser Vorteil des festen Tarifs weg. Stellen Sie dafür bei „Photovoltaik und Speicher" die Frage „Neue Solaranlage ab 2027?" auf „ja".</p>
+<p class="leghint">Der Vergleichsmaßstab: ein durchschnittlicher Festpreis für Neukunden. Er hat einen festen Arbeitspreis je Kilowattstunde und einen Grundpreis, der unabhängig vom Verbrauch anfällt. Beides zusammen ergibt die Jahreskosten. Ein Vorteil des festen Tarifs steht dabei auf der Kippe: Solange keine Pflicht zum digitalen Zähler besteht, genügt ihm die Messung, die schon in seinem Grundpreis steckt: 13,53 Euro im Jahr laut Preisblatt der EWR-Grundversorgung. Der dynamische Tarif braucht dagegen immer den digitalen Zähler. Das EEG 2027 senkt die Pflichtgrenze für Solaranlagen ab 1. Januar 2027 von 7 auf 2 Kilowatt. Einbauen müssen den Zähler nicht Sie, sondern der Messstellenbetreiber; Sie stellen nur Platz und einen normgerechten Zählerplatz bereit. Bei einer neuen Anlage über 2 Kilowatt ist dieser Vorteil des festen Tarifs weg. Stellen Sie dafür bei „Photovoltaik und Speicher" die Frage „Neue Solaranlage ab 2027?" auf „ja".</p>
 <div class="reihe">
 <div class="feld">
-<div class="labelrow"><label for="f_festpreis">Arbeitspreis</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_festpreis" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Arbeitspreis">?</button></div>
+<div class="labelrow"><label for="f_festpreis">Arbeitspreis mit Umsatzsteuer</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_festpreis" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Arbeitspreis mit Umsatzsteuer">?</button></div>
 <div class="unitwrap">
 <input type="number" inputmode="decimal" id="f_festpreis" data-feld="festpreis"
- value="28.55" step="0.01" min="5" max="80">
+ value="30.2" step="0.01" min="5" max="80">
 <span class="unit" aria-hidden="true">ct</span>
 </div>
 </div>
-<div class="tipbox" id="tip_festpreis">Je Kilowattstunde, für 2027 gerechnet. Im August 2026 lagen die bonusfreien Wormser Neukundenangebote zwischen 29,65 und 30,97 Cent. 2027 sinken Steuern, Abgaben und Netzentgelt zusammen um 1,10 Cent je Kilowattstunde. Hier steht deshalb das günstigste Angebot, 29,65 Cent, abzüglich dieser 1,10 Cent.</div>
+<div class="tipbox" id="tip_festpreis">Je Kilowattstunde, ohne Grundpreis. Vorgegeben ist ein üblicher Preis ruhiger Jahre: das Mittel für Neukunden von November 2023 bis Oktober 2025 nach der Bundesnetzagentur, umgerechnet auf die Wormser Netzentgelte und Abgaben 2027. Krisenzeiten sind nicht eingerechnet, beim Börsenpreis ebenso. Im November 2026 lagen neue Verträge rund 7 Cent höher. Haben Sie ein Angebot, tragen Sie dessen Arbeitspreis ein.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_festGebuehr">Gebühr des Lieferanten im Jahr</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_festGebuehr" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Gebühr des Lieferanten im Jahr">?</button></div>
 <div class="unitwrap">
@@ -974,20 +995,40 @@ header.site .wrap{position:relative}
 <div class="labelrow"><label for="f_boerse">Börsenpreis im Mittel, netto</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_boerse" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Börsenpreis im Mittel, netto">?</button></div>
 <div class="unitwrap">
 <input type="number" inputmode="decimal" id="f_boerse" data-feld="boerse"
- value="10.2" step="0.1" min="0" max="60">
+ value="8.24" step="0.01" min="0" max="60">
 <span class="unit" aria-hidden="true">ct</span>
 </div>
 </div>
-<div class="tipbox" id="tip_boerse">Mittel Januar bis Juli 2026 laut SMARD, dem Strommarktdaten-Portal der Bundesnetzagentur.</div>
+<div class="tipbox" id="tip_boerse">Ohne Umsatzsteuer. Mittel aller Stunden von November 2023 bis Oktober 2025 laut SMARD, dem Strommarktdaten-Portal der Bundesnetzagentur. Krisenzeiten mit Ausnahmepreisen sind nicht eingerechnet. Zurzeit ist der Preis viel höher: im November 2026 im Mittel 23,7 Cent. Wer die heutige Lage rechnen will, trägt diesen Wert ein und beim festen Tarif ein heutiges Angebot.</div>
+<div class="feld feld-voll">
+<div class="labelrow"><label for="f_verdienst">Wie verdient der Anbieter?</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_verdienst" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Wie verdient der Anbieter?">?</button></div>
+<select id="f_verdienst" data-feld="verdienst">
+<option value="aufschlag" selected>Aufschlag je kWh (üblich)</option>
+<option value="pauschale">nur feste Gebühr oder Abo</option>
+<option value="anteil">Anteil an Ihrer Ersparnis</option>
+<option value="prozent">Prozentsatz vom Börsenpreis</option>
+</select>
+</div>
+<div class="tipbox" id="tip_verdienst">Den Börsenpreis reicht jeder Anbieter weiter. Sein eigenes Geld verdient er auf einem dieser vier Wege. Welcher es ist, steht im Angebot oder im Preisblatt. Ihre Auswahl setzt den Aufschlag je Kilowattstunde passend; ändern können Sie ihn weiterhin selbst.</div>
+<p class="leghint feld-voll" id="verdienst_text" aria-live="polite"></p>
+<div class="feld">
+<div class="labelrow"><label for="f_aufschlagProz">Prozentsatz im Angebot</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_aufschlagProz" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Prozentsatz im Angebot">?</button></div>
+<div class="unitwrap">
+<input type="number" inputmode="decimal" id="f_aufschlagProz" data-feld="aufschlagProz"
+ value="20.4" step="0.5" min="0" max="100">
+<span class="unit" aria-hidden="true">%</span>
+</div>
+</div>
+<div class="tipbox" id="tip_aufschlagProz">Bei diesem Modell verlangt der Anbieter einen Prozentsatz des Börsenpreises. Der Rechner macht daraus Cent je Kilowattstunde. Vorgegeben sind 20,4 Prozent, weil das den üblichen 2 Cent entspricht. Steigt der Börsenpreis, verdient der Anbieter mit.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_aufschlag">Beschaffungskosten des Anbieters je kWh</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_aufschlag" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Beschaffungskosten des Anbieters je kWh">?</button></div>
 <div class="unitwrap">
 <input type="number" inputmode="decimal" id="f_aufschlag" data-feld="aufschlag"
- value="0" step="0.05" min="0" max="15">
+ value="2.0" step="0.05" min="0" max="15">
 <span class="unit" aria-hidden="true">ct</span>
 </div>
 </div>
-<div class="tipbox" id="tip_aufschlag">Manche Anbieter schlagen auf den Börsenpreis noch etwas auf. Sie nennen es „Beschaffungskomponente", „weitere Beschaffungskosten" oder „Ausgleichskomponente" — einen gesetzlich festgelegten Namen gibt es dafür nicht, das Energiewirtschaftsgesetz kennt keinen. Ein Anbieter nennt ihn sogar „Vergütung": Damit ist NICHT die Einspeisevergütung gemeint, die Ihnen Geld bringt, sondern ein Betrag, den Sie zahlen. Suchen Sie im Angebot also nach allen Begriffen. Von fünf am 2. September 2026 geprüften Anbietern erhoben zwei einen solchen Aufschlag: einer 2,15 Cent je Kilowattstunde immer, einer 1,5 Cent nur bei Abschluss über ein Vergleichsportal — über die eigene Seite verlangt derselbe Anbieter stattdessen 20 Prozent Ihrer Ersparnis. Drei erklärten ausdrücklich keinen Aufschlag. Das ist kein Kleinbetrag: 2,15 Cent auf 6.200 Kilowattstunden sind 133 Euro im Jahr — mehr, als der dynamische Tarif in diesem Fall überhaupt einbringt. Der Aufschlag entscheidet die Frage, nicht die Grundgebühr. Wenn im Angebot nichts dazu steht: nachfragen. Dieser Aufschlag wirkt nur auf den dynamischen Tarif — der Anbieter des Komplettpakets gibt an, keinen zu erheben. Prüfen lässt sich das nur am vollständigen Preisblatt, das er online nicht veröffentlicht; fordern Sie es vor einem Abschluss an.</div>
+<div class="tipbox" id="tip_aufschlag">Die meisten Anbieter schlagen auf den Börsenpreis noch etwas auf. Sie nennen es „Beschaffungskomponente", „weitere Beschaffungskosten" oder „Ausgleichskomponente" — einen gesetzlich festgelegten Namen gibt es dafür nicht, das Energiewirtschaftsgesetz kennt keinen. Ein Anbieter nennt ihn sogar „Vergütung": Damit ist NICHT die Einspeisevergütung gemeint, die Ihnen Geld bringt, sondern ein Betrag, den Sie zahlen. Suchen Sie im Angebot also nach allen Begriffen. Üblich sind rund 2 Cent je Kilowattstunde mit Umsatzsteuer, deshalb steht hier 2,0. Von 17 bundesweiten Tarifen im Finanztip-Vergleich vom 8. Dezember 2026 verlangen 16 einen Aufschlag, zwischen 0,83 und 2,93 Cent; nur einer verlangt keinen und nimmt dafür eine höhere feste Gebühr. Ein Anbieter hat seinen Aufschlag für 2027 von 2,15 auf 2,49 Cent erhöht. Achten Sie darauf, ob der Betrag die Umsatzsteuer enthält: 1,5 Cent ohne sind 1,79 Cent mit. Das ist kein Kleinbetrag: 2,49 Cent auf 6.200 Kilowattstunden sind 154 Euro im Jahr, mehr als die übliche Grundgebühr von 60 bis 72 Euro. Wenn im Angebot nichts dazu steht: nachfragen. Dieser Aufschlag wirkt nur auf den dynamischen Tarif — der Anbieter des Komplettpakets gibt an, keinen zu erheben. Prüfen lässt sich das nur am vollständigen Preisblatt, das er online nicht veröffentlicht; fordern Sie es vor einem Abschluss an.</div>
 <div class="feld">
 <div class="labelrow"><label for="f_sockel">Steuern, Abgaben und Netzentgelt</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_sockel" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Steuern, Abgaben und Netzentgelt">?</button></div>
 <div class="unitwrap">
@@ -1050,7 +1091,7 @@ header.site .wrap{position:relative}
 <div class="feld">
 <div class="labelrow"><label for="f_steuerungAlt">Was würden Sie ohne die Automatik tun?</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_steuerungAlt" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Was würden Sie ohne die Automatik tun?">?</button></div>
 <select id="f_steuerungAlt" data-feld="steuerungAlt">
-<option value="selbst">täglich selbst auf die Preise schauen</option>
+<option value="selbst">täglich selbst nachsehen</option>
 <option value="uhr" selected>eine feste Uhrzeit einstellen</option>
 <option value="garnicht">gar nichts verlegen</option>
 </select>
@@ -1059,13 +1100,13 @@ header.site .wrap{position:relative}
 </div></fieldset>
 <fieldset>
 <legend>Der Stromtarif eines Speicherherstellers</legend>
-<p class="leghint">Manche Speicherhersteller verkaufen inzwischen auch Strom — mit stündlich wechselndem Preis, ohne Aufschlag je Kilowattstunde, dafür mit einer höheren Grundgebühr und einer optionalen Preisoptimierung, die den Speicher in billigen Stunden lädt. Dieser Weg setzt einen Batteriespeicher voraus. Rechnen Sie ihn nur mit, wenn Sie ein solches Angebot vorliegen haben — die Voreinstellungen stammen aus einem im September 2026 öffentlich beworbenen Angebot.</p>
+<p class="leghint">Manche Speicherhersteller verkaufen inzwischen auch Strom — mit stündlich wechselndem Preis, einer höheren Grundgebühr und einer optionalen Preisoptimierung, die den Speicher in billigen Stunden lädt. Das geprüfte Angebot nennt „Beschaffungskosten“, aber keinen Betrag dafür; gerechnet wird ohne, fragen Sie danach. Dieser Weg setzt einen Batteriespeicher voraus. Rechnen Sie ihn nur mit, wenn Sie ein solches Angebot vorliegen haben — die Voreinstellungen stammen aus einem im September 2026 öffentlich beworbenen Angebot.</p>
 <div class="reihe">
 <div class="feld feld-voll">
 <div class="labelrow"><label for="f_herstellerAn">Diesen Weg mitrechnen?</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_herstellerAn" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Diesen Weg mitrechnen?">?</button></div>
 <select id="f_herstellerAn" data-feld="herstellerAn">
 <option value="nein" selected>nein</option>
-<option value="ja">ja — als vierte Zeile im Vergleich</option>
+<option value="ja">ja — als vierte Zeile</option>
 </select>
 </div>
 <div class="tipbox" id="tip_herstellerAn">Ohne Batteriespeicher bleibt dieser Weg außen vor: Die Preisoptimierung hat dann nichts zu steuern, und die höhere Grundgebühr stünde ohne Gegenwert da.</div>
@@ -1335,7 +1376,7 @@ header.site .wrap{position:relative}
         und mehr Personen führt der BDEW keine Zeile; hochgerechnet über das
         Verhältnis der Haushaltssummen des Stromspiegels. Für private Poolpumpen
         gibt es in keiner belastbaren Quelle einen Jahreswert und auch kein
-        EU-Energielabel; wer einen Pool hat, trägt die Menge unter „eigener Wert"
+        EU-Energielabel; wer einen Pool hat, trägt die Menge unter „eigen“
         ein.</li>
         <li><strong>Was Haushalte tatsächlich verlegen würden</strong> (64 bis
         70 Prozent Waschmaschine, 51 bis 61 Prozent Geschirrspüler, 38 bis
@@ -1344,8 +1385,8 @@ header.site .wrap{position:relative}
         Gründen von Haushalten <em>ohne</em> eigene Solaranlage und ohne
         Elektroauto — für die hier gerechneten Fälle ist das eine Einschränkung,
         die man kennen sollte.</li>
-        <li><strong>Wärmebedarf je Gebäudestandard</strong> (13 / 80 / 144 / 220
-        Kilowattstunden je Quadratmeter und Jahr) und <strong>Jahresarbeitszahl
+        <li><strong>Wärmebedarf je Gebäudestandard</strong> (13 / 35 / 80 / 144 /
+        170 / 220 Kilowattstunden je Quadratmeter und Jahr) und <strong>Jahresarbeitszahl
         3,4</strong>: BNS-Wirtschaftlichkeitsrechner Wärmepumpe; die Jahresarbeitszahl
         stammt aus dem Feldtest des Fraunhofer ISE im Gebäudebestand.</li>
         <li><strong>Anteil des Heizstroms vom eigenen Dach</strong> je Gebäudestandard und
@@ -1374,21 +1415,29 @@ header.site .wrap{position:relative}
         Kilowattstunde an, unabhängig vom Börsenpreis. Aus demselben vorläufigen
         Preisblatt stammen die Beträge und Zeitfenster des reduzierten
         Netzentgelts nach § 14a.</li>
-        <li><strong>Fester Strompreis</strong> 28,55 Cent je Kilowattstunde, Stand
-        2027: der niedrigste Arbeitspreis der bonusfreien Wormser
-        Neukundenangebote vom 26. August 2026 (29,65 Cent), vermindert um die
-        1,10 Cent, um die Steuern, Abgaben und Netzentgelt 2027 sinken.</li>
-        <li><strong>Börsenpreis</strong> 10,2 Cent je Kilowattstunde netto im Mittel
-        Januar bis Juli 2026: SMARD, das Strommarktdaten-Portal der
-        Bundesnetzagentur.</li>
+        <li><strong>Fester Strompreis</strong> 30,2 Cent je Kilowattstunde mit
+        Umsatzsteuer, Preisstand 2027: Mittel der Neukundenpreise von November 2023
+        bis Oktober 2025 nach der Bundesnetzagentur (SMARD, modellierte Strompreise,
+        Abruf 10. Dezember 2026). Davon der Anteil für Beschaffung, Vertrieb und Marge
+        von 13,26 Cent netto, abzüglich der Gebühr des Lieferanten von 83 Euro auf
+        3.500 Kilowattstunden, dazu die Wormser Netzentgelte, Steuern und Abgaben 2027.</li>
+        <li><strong>Börsenpreis</strong> 8,24 Cent je Kilowattstunde netto: Mittel aller
+        Stunden von November 2023 bis Oktober 2025, SMARD, das
+        Strommarktdaten-Portal der Bundesnetzagentur. Krisenzeiten sind bei beiden
+        Preisen nicht eingerechnet. November 2026: 23,7 Cent netto (Abruf
+        28. Dezember 2026).</li>
         <li><strong>Gebühren und Aufschläge dynamischer Anbieter:</strong> eigene
-        Erhebung vom 1. September 2026 ausschließlich auf Anbieterseiten und in
+        Erhebung vom 2. September 2026 ausschließlich auf Anbieterseiten und in
         deren Preisblättern und Geschäftsbedingungen. Die Gebühr für den
         Liefervertrag beträgt bei den Anbietern, die sie getrennt ausweisen,
-        4,58 bis 5,99 Euro im Monat, also 55 bis 72 Euro im Jahr. Zwei von fünf
-        Anbietern erheben zusätzlich einen Aufschlag auf den Börsenpreis von
-        1,8 beziehungsweise 2,15 Cent je Kilowattstunde, drei erklären
-        ausdrücklich keinen. Einen gesetzlich festgelegten Namen hat dieser
+        4,99 bis 6,00 Euro im Monat, also 60 bis 72 Euro im Jahr. Üblicher
+        Aufschlag von rund 2 Cent je Kilowattstunde: Vergleich dynamischer
+        Stromtarife von Finanztip, Stand 8. Dezember 2026, mit Angaben von
+        17 bundesweiten Tarifen. 16 davon verlangen einen Aufschlag zwischen
+        0,83 und 2,93 Cent mit Umsatzsteuer; der mittlere Wert aller 17 liegt bei
+        1,99 Cent. Der Aufschlag von 2,49 Cent ab 2027 (2026: 2,15 Cent) stammt
+        von der Seite eines Anbieters vom 7. Dezember 2026. Einen gesetzlich
+        festgelegten Namen hat dieser
         Aufschlag nicht — die Anbieter nennen ihn „Beschaffungskomponente",
         „weitere Beschaffungskosten" oder „Ausgleichskomponente". Der Netznutzungs-Grundpreis von rund 122 Euro im
         Jahr ist bei allen Tarifen gleich und bleibt deshalb außen vor.</li>
@@ -1456,7 +1505,7 @@ header.site .wrap{position:relative}
   keine Kaufempfehlungen und ergreift nicht Partei für Anbieter oder Produkte; es
   übernimmt keinerlei Haftung für den Inhalt oder die Richtigkeit der darin
   getroffenen Aussagen.</p>
-  <p>Autor: Ralf Jacoby, BürgerNetzwerkSolar Worms · Stand 26. Dezember 2026 ·
+  <p>Autor: Ralf Jacoby, BürgerNetzwerkSolar Worms · Stand 28. Dezember 2026 ·
   Worms, Rheinland-Pfalz</p>
   <p class="bns-rechtliches bns-wegweiser"><b>Weiter zu:</b> <a href="https://bns-worms.github.io/" title="Übersicht mit Quiz, Beratung, Rechnern und Dokumenten">BNS-Übersicht</a> · <a href="https://bns-worms.github.io/rechner/" title="Zur Übersicht der sieben Rechner">Rechner</a> · <a href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Dokumente</a> · <a href="https://bns-worms.github.io/dokumente/quiz" title="Das große Sonnenstrom-Quiz">Quiz</a> · <a href="https://terminplaner.dfn.de/public/bookings/05de3164-5eac-43c3-9a25-02535b52ae37" title="Termin für die Solarberatung im Rathaus buchen – Buchungsliste der Stadt Worms (neues Fenster)" target="_blank" rel="noopener">Rathausberatung</a> · <a href="https://www.umbuzoo.de/q/BuergernetzwerkSolarWorms/de/#page=0" title="In die Interessiertenkartei der Stadt Worms eintragen (neues Fenster)" target="_blank" rel="noopener">Beratung zu Hause</a> · <a href="https://www.vhs-worms.de/kurssuche/liste?kfs_stichwort_schlagwort=B%C3%BCrgerNetzwerk+Solar&amp;orderby=nr&amp;orderbyasc=1" title="Termine und Anmeldung bei der VHS Worms (neues Fenster)" target="_blank" rel="noopener">VHS-Infoabende</a> · <a href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">bns.worms.de</a></p>
   <p class="bns-rechtliches"><a href="https://bns-worms.github.io/rechner/impressum" target="_blank" rel="noopener" title="Öffnet in neuem Fenster">Impressum, Datenschutz und Haftungsausschluss</a> · Dieser Rechner setzt keine Cookies und speichert keine Eingaben.</p>
@@ -1480,7 +1529,7 @@ header.site .wrap{position:relative}
    Alle Zahlen sind belegt; die Herkunft steht jeweils im Kommentar.
    ===================================================================== */
 
-const STAND = "27. Dezember 2026";
+const STAND = "28. Dezember 2026";
 
 /* ---------------------------------------------------------------------
    1. Gebaeudestandards
@@ -1494,12 +1543,18 @@ const STAND = "27. Dezember 2026";
    im Gebaeudebestand (11/2025).
 --------------------------------------------------------------------- */
 const STANDARDS = {
-  "Passivhaus":  13,
-  "Saniert":     80,
-  "Teilsaniert": 144,
-  "Unsaniert":   220
+  "Passivhaus":         13,
+  "Neubaustandard":     35,
+  "Saniert":            80,
+  "Teilsaniert":        144,
+  "Einfacher Standard": 170,
+  "Unsaniert":          220
 };
 const JAZ_STANDARD = 3.4;
+/* Warmes Wasser: 35 Liter je Person und Tag, um 35 Kelvin erwaermt, 520 kWh
+   Waerme je Person und Jahr (Ralf 25.12.2026), wie im Rechner Waermepumpe.
+   Es kommt nur dazu, wenn die Heizung auch das Wasser erwaermt. */
+const WARMWASSER_JE_PERSON = 35 * 365 * 1.163 * 35 / 1000;
 
 /* ---------------------------------------------------------------------
    2. Solarer Deckungsgrad des Waermepumpenstroms
@@ -1511,16 +1566,20 @@ const JAZ_STANDARD = 3.4;
 --------------------------------------------------------------------- */
 const DECKUNG_FLAECHEN = [100, 120, 140, 160, 180, 200];
 const DECKUNG_OHNE_BEV = {
-  "Passivhaus":  [76, 81, 85, 88, 91, 93],
-  "Saniert":     [37, 40, 42, 44, 47, 49],
-  "Teilsaniert": [25, 28, 31, 34, 37, 39],
-  "Unsaniert":   [18, 20, 22, 25, 27, 29]
+  "Passivhaus":         [76, 81, 85, 88, 91, 93],
+  "Neubaustandard":     [56, 61, 64, 66, 70, 72],
+  "Saniert":            [37, 40, 42, 44, 47, 49],
+  "Teilsaniert":        [25, 28, 31, 34, 37, 39],
+  "Einfacher Standard": [22, 25, 27, 30, 33, 35],
+  "Unsaniert":          [18, 20, 22, 25, 27, 29]
 };
 const DECKUNG_MIT_BEV = {
-  "Passivhaus":  [61, 66, 71, 76, 80, 84],
-  "Saniert":     [28, 31, 34, 38, 41, 44],
-  "Teilsaniert": [18, 21, 24, 28, 31, 34],
-  "Unsaniert":   [12, 14, 17, 20, 22, 25]
+  "Passivhaus":         [61, 66, 71, 76, 80, 84],
+  "Neubaustandard":     [44, 48, 52, 57, 61, 65],
+  "Saniert":            [28, 31, 34, 38, 41, 44],
+  "Teilsaniert":        [18, 21, 24, 28, 31, 34],
+  "Einfacher Standard": [15, 18, 21, 25, 27, 30],
+  "Unsaniert":          [12, 14, 17, 20, 22, 25]
 };
 
 /* ---------------------------------------------------------------------
@@ -1623,8 +1682,8 @@ const HAUSHALT_MIT_WW  = { 1: 2100, 2: 3200, 3: 4100, 4: 4700, 5: 6000 };
                    Das Gesetz senkt sie nur fuer 2027; gerechnet wird damit
                    weiter, bis das Gesetz geaendert wird.
 
-   Ungesteuerter Endpreis = Boersenmittel 10,2 ct netto x 1,19 + 16,80 ct
-   = 28,94 ct.
+   Ungesteuerter Endpreis = Boersenmittel 8,24 ct netto x 1,19 + 16,80 ct
+   = 26,61 ct, ohne Aufschlag des Anbieters.
 
    Fixkosten: Beim NORMALEN dynamischen Tarif wie beim Komplettpaket fallen
    intelligentes Messsystem und Steuerbox an — sie haengen am Haushalt, nicht
@@ -1663,11 +1722,14 @@ const TARIF = {
      wesentlich verschieden — die urspruengliche Annahme des Studienpakets
      traegt im Kern. Verschieden ist allein die Messung.
      --------------------------------------------------------------- */
-  /* Fester Arbeitspreis 28,55 ct brutto, Preisstand 2027: der niedrigste
-     Arbeitspreis der bonusfreien Wormser Neukundenangebote der Marktabfrage
-     vom 26.08.2026 (Band 29,65 bis 30,97 ct), vermindert um die Senkung des
-     Sockels von 17,905 auf 16,804 ct brutto: 29,65 - 1,101 = 28,549 ct. */
-  festpreis:   0.2855,
+  /* Fester Arbeitspreis 30,2 ct brutto, Preisstand 2027 (Ralf 28.12.2026: „Dann nimm
+     die 30,2 ct"): durchschnittlicher Neukunden-Festpreis der ruhigen Jahre
+     11/2023 bis 10/2025 nach der Bundesnetzagentur (SMARD, modellierte Strompreise,
+     Beschaffung, Vertrieb und Marge 13,26 ct netto), abzueglich 83 EUR Gebuehr des
+     Lieferanten auf 3.500 kWh (1,99 ct), plus Sockel Worms 2027 (14,121 ct), mal
+     1,19 = 30,21 ct. Gegenprobe Verivox 2024/2025: 30,23 ct. Beleg: Fachprompt,
+     [festpreis-28-12]. */
+  festpreis:   0.302,
   /* Stuendlich wechselnder Preis: NICHT frei gesetzt, sondern gerechnet.
      Boersenmittel netto x 1,19 Umsatzsteuer + Sockel. Der Sockel ist fuer
      das Netzgebiet Worms eine feste Groesse (Netzentgelt 8,81 + Stromsteuer
@@ -1675,22 +1737,24 @@ const TARIF = {
      1,59 + Offshore-Netzumlage 1,143 + KWKG-Umlage 0,451 = 14,121 ct netto,
      mit Umsatzsteuer 16,804 ct, gerundet 16,80 ct; Belege in Abschnitt 7
      oben). ★ Die Summanden stehen ungerundet, damit die Rechnung im Text
-     sichtbar aufgeht. */
-  boerse:      0.102,
+     sichtbar aufgeht.
+     Boersenmittel 8,24 ct netto: alle Stunden 11/2023 bis 10/2025 (SMARD 4169), ohne
+     Krisenzeiten (Ralf 28.12.2026). Fest- und Boersenpreis stammen damit aus derselben Zeit. */
+  boerse:      0.0824,
   sockel:      0.1680,
   /* Aufschlag des Anbieters auf den Boersenpreis, je Kilowattstunde.
-     Erhebung 02.09.2026, zwei von fuenf geprueften Anbietern erheben ihn:
-       2,15 ct brutto — immer, als „weitere Beschaffungskosten" im
-         Arbeitspreis;
-       1,5 ct brutto — NUR bei Abschluss ueber ein
-         Vergleichsportal; ueber die eigene Seite verlangt derselbe
-         Anbieter stattdessen 20 % der Ersparnis.
-     Drei Anbieter erklaeren ausdruecklich keinen Aufschlag.
-     Voreinstellung 0 — wer ein Angebot mit Aufschlag prueft, traegt ihn
-     ein. ★ Die Erfolgsbeteiligung von 20 % ist eine ANDERE Bauform: Sie
+     Voreinstellung 2,0 ct brutto (Ralf 28.12.2026: „2,0 Cent als Default
+     vorgeben"). Beleg: Finanztip-Vergleich dynamischer Tarife, Stand
+     08.12.2026, 17 bundesweite Tarife, 16 davon mit Aufschlag von 0,83 bis
+     2,93 ct UND Monatsgebuehr, Median aller 17 bei 1,99 ct. Ein Anbieter
+     verlangt ab 2027 2,49 ct (2026: 2,15 ct, beides brutto); 1,5 ct eines
+     anderen sind netto, brutto 1,79 ct. Belege: Fachprompt,
+     [aufschlag-ueblich-28-12].
+     ★ Die Erfolgsbeteiligung von 20 % ist eine ANDERE Bauform: Sie
      wirkt auf den Gewinn, nicht je Kilowattstunde, und kann den Vorteil
-     nie ins Negative drehen. Dieses Modell bildet sie nicht ab. */
-  aufschlag:   0,
+     nie ins Negative drehen. Dieses Modell bildet sie nicht ab; die Seite
+     sagt das bei der Auswahl „Wie verdient der Anbieter?". */
+  aufschlag:   0.02,
   vorteilHH:   0.06,   /* nutzbarer Preisvorteil im JAHRESMITTEL          */
   vorteilWP:   0.05,   /* im Winter — kleinere Spreads (Studie A, 5.3.1)   */
   /* Anteil des Jahresverbrauchs, der in die fuenf Monate Mitte Oktober bis
@@ -1957,8 +2021,10 @@ function optimiererNutzen(netzWinter, speicher) {
    Aufschlag"; ihm einen anzurechnen waere falsch. Das hat eine Folge, die
    man kennen muss: Ein Aufschlag arbeitet dem Komplettpaket zu, weil sein
    eigener Nachteil ein FESTER Betrag ist (Abo und Box), der Aufschlag aber
-   mit der Menge waechst. Oberhalb von rund 6.000 bis 8.000 Kilowattstunden
-   Zukauf ist ein Anbieter MIT Aufschlag teurer als das Paket.
+   mit der Menge waechst. Spaetestens ab (Abo 180 + Box 70 - Gebuehr 68) /
+   Aufschlag ist ein Anbieter MIT Aufschlag teurer als das Paket: bei 2,0 ct
+   ab 9.100, bei 2,49 ct ab 7.309 Kilowattstunden Zukauf. Der Vorteil der
+   Automatik zieht die Grenze je nach Haushalt weiter nach unten.
    Beleg: Fundliste_Dynamiktarife_2026-09-02.md, Abschnitt 3. */
 function dynPreis() {
   return TARIF.boerse * 1.19 + TARIF.sockel + TARIF.aufschlag;
@@ -2032,7 +2098,8 @@ function zaehlerKosten(gesamt, kwp, hat14a, pvNeu) {
      oder bei einem steuerbaren Geraet nach § 14a. Sonst freiwillig — ein
      dynamischer Tarif setzt es aber voraus.
 
-     Das neue Recht (Bundestag 10.12.2026; Bundesrat am 18. Dezember 2026 passiert; Genehmigung der EU-Kommission steht noch aus) ersetzt die 7 durch 2 Kilowatt. Der
+     Das EEG 2027 (verkuendet am 23. Dezember 2026, in Kraft ab 1. Januar 2027)
+     ersetzt die 7 durch 2 Kilowatt. Der
      Wortlaut nennt keine Ausnahme fuer aeltere Anlagen; gerechnet wird es nur
      bei der Auswahl „ja" (Ralf 13.12.2026). */
   const pflicht = gesamt > 6000 || kwp > grenze || hat14a;
@@ -2114,7 +2181,8 @@ function rechne(e) {
   const hatWp = !!STANDARDS[e.standard];
   const spez = hatWp ? oder(e.spez, STANDARDS[e.standard]) : 0;
   const jaz = oder(e.jaz, JAZ_STANDARD) || JAZ_STANDARD;
-  const waerme = hatWp ? oder(e.waerme, spez * e.flaeche) : 0;
+  const warmwasser = e.warmwasser ? 0 : WARMWASSER_JE_PERSON * e.personen;
+  const waerme = hatWp ? oder(e.waerme, spez * e.flaeche + warmwasser) : 0;
   const wp = hatWp ? oder(e.wpStrom, waerme / jaz) : 0;
 
   /* --- Haushalt und Elektroauto ---------------------------------------- */
@@ -2346,6 +2414,11 @@ function rechne(e) {
     ? mehrfixNormal / nennerNormal : (mehrfixNormal <= 0 ? 0 : Infinity);
   const schwellePaket = (mehrfixPaket > 0 && nennerPaket > 0)
     ? mehrfixPaket / nennerPaket : (mehrfixPaket <= 0 ? 0 : Infinity);
+  /* Weniger feste Kosten, aber mehr je Kilowattstunde: Dann lohnt sich der
+     Tarif nicht AB, sondern nur BIS zu einem Zukauf. */
+  const obergrenze = (fix, nenner) => fix < 0 && nenner < 0 ? fix / nenner : null;
+  const grenzeNormal = obergrenze(mehrfixNormal, nennerNormal);
+  const grenzePaket = obergrenze(mehrfixPaket, nennerPaket);
 
   return {
     spez, waerme, jaz, wp, haushalt, bev, jeHundert, kwp, speicher, gesamt,
@@ -2365,7 +2438,7 @@ function rechne(e) {
     fixJeKwhFest: netz > 0 ? fixFest / netz : Infinity,
     fixJeKwhNormal: netz > 0 ? fixNormal / netz : Infinity,
     fixJeKwhPaket: netz > 0 ? fixPaket / netz : Infinity,
-    noetigNormal, noetigPaket, schwelleNormal, schwellePaket,
+    noetigNormal, noetigPaket, schwelleNormal, schwellePaket, grenzeNormal, grenzePaket,
     m3modul, m3steuer, m3nacht, m3abend, m3laden, v14a, netzQ, entlastung
   };
 }
@@ -2435,6 +2508,10 @@ function umschalten() {
     const anzeige = $('a_' + k), eingabe = $('h_' + k);
     if (anzeige) anzeige.hidden = !auto;
     if (eingabe) eingabe.hidden = auto;
+    /* Zurueck auf „auto“: einen nur uebernommenen Automatikwert vergessen,
+       einen selbst eingetippten behalten */
+    const el = F(k);
+    if (auto && el && !el.dataset.selbst) el.value = '';
   });
 }
 
@@ -2444,16 +2521,76 @@ function umschalten() {
    Tarif nichts. */
 const STEUERUNG = { selbst: 0.005, uhr: 0.013, garnicht: 0.013 };
 
+/* --- Wie verdient der Anbieter? ------------------------------------------
+   Ralf 28.12.2026: 2,0 Cent vorgeben, dazu die Auswahl des Preismodells.
+   Die Auswahl setzt den Aufschlag je kWh. Beim Modell „nur feste Gebuehr“
+   setzt sie auch die Gebuehr auf 173 Euro (14,40 Euro im Monat, der einzige
+   Tarif dieser Art im Finanztip-Vergleich vom 08.12.2026): 0 Cent mit der
+   normalen Gebuehr gibt es dort nicht, das Ergebnis waere zu schoen.
+   Eine selbst eingetragene Gebuehr bleibt immer stehen, ein selbst
+   eingetragener Aufschlag kommt beim Zurueckschalten wieder. */
+const PREISMODELL = {
+  aufschlag: { aufschlag: '2.0', gebuehr: '68' },
+  pauschale: { aufschlag: '0', gebuehr: '173' },
+  anteil:    { aufschlag: '0', gebuehr: '68' },
+  prozent:   { aufschlag: '2.0', gebuehr: '68' }
+};
+let modellVorher = F('verdienst').value;
+let modellMerker = {};
+function preismodellWechseln() {
+  const neu = F('verdienst').value;
+  if (neu === modellVorher) return;
+  modellMerker[modellVorher] = F('aufschlag').value;
+  F('aufschlag').value = modellMerker[neu] ?? PREISMODELL[neu].aufschlag;
+  const g = F('normGebuehr');
+  if (!g.dataset.selbst) g.value = PREISMODELL[neu].gebuehr;
+  modellVorher = neu;
+}
+/* Nach dem Zurueck-Knopf stellt der Browser Auswahl und Werte selbst her:
+   Zustand uebernehmen, nichts ueberschreiben. */
+function preismodellAbgleichen() {
+  const g = F('normGebuehr');
+  modellVorher = F('verdienst').value;
+  if (g.value !== PREISMODELL[modellVorher].gebuehr) g.dataset.selbst = '1';
+}
+function preismodellZeigen() {
+  const m = F('verdienst').value, proz = m === 'prozent';
+  [['aufschlag', proz], ['aufschlagProz', !proz]].forEach(([k, weg]) => {
+    F(k).closest('.feld').hidden = weg;
+    if (weg) {
+      $('tip_' + k).classList.remove('open', 'schwebt');
+      F(k).closest('.feld').querySelector('.qmark').setAttribute('aria-expanded', 'false');
+    }
+  });
+  $('verdienst_text').textContent = {
+    aufschlag: 'So machen es 16 von 17 bundesweiten Tarifen: ein Aufschlag je Kilowattstunde '
+      + 'und dazu eine Gebühr im Monat. Üblich sind rund 2 Cent, deshalb ist dieser Wert vorgegeben.',
+    pauschale: 'Hier gibt es keinen Aufschlag je Kilowattstunde, dafür ist die feste Gebühr höher. '
+      + 'Der eine Tarif dieser Art im Vergleich kostet 173 Euro im Jahr. '
+      + (F('normGebuehr').dataset.selbst
+         ? 'Unten bleibt die Gebühr stehen, die Sie selbst eingetragen haben.'
+         : 'Dieser Betrag steht jetzt unten als Gebühr; tragen Sie den Wert aus Ihrem Angebot ein.'),
+    anteil: 'Hier behält der Anbieter statt eines Aufschlags einen Teil Ihrer Ersparnis, bei einem '
+      + 'bekannten Angebot 20 Prozent. Diesen Teil rechnet die Seite nicht mit; er geht noch '
+      + 'von Ihrem Vorteil ab.',
+    prozent: nf1.format(zahl('aufschlagProz') ?? 20.4) + ' Prozent vom Börsenpreis ('
+      + ct(TARIF.boerse * 1.19) + ' mit Umsatzsteuer) sind ' + ct(TARIF.aufschlag)
+      + ' Aufschlag je Kilowattstunde. Tragen Sie den Prozentsatz aus Ihrem Angebot ein.'
+  }[m];
+}
+
 function tarifeUebernehmen() {
-  TARIF.festpreis = (zahl('festpreis') ?? 28.55) / 100;
+  TARIF.festpreis = (zahl('festpreis') ?? 30.2) / 100;
   TARIF.festGebuehr = zahl('festGebuehr') ?? 83;
   TARIF.zaehler = zahl('zaehler') ?? 0;
   TARIF.normGebuehr = zahl('normGebuehr') ?? 68;
   TARIF.paketAbo = zahl('paketAbo') ?? 180;
   TARIF.paketBox = zahl('paketBox') ?? 70;
-  TARIF.boerse = (zahl('boerse') ?? 10.2) / 100;
+  TARIF.boerse = (zahl('boerse') ?? 8.24) / 100;
   TARIF.sockel = (zahl('sockel') ?? 16.80) / 100;
-  TARIF.aufschlag = (zahl('aufschlag') ?? 0) / 100;
+  TARIF.aufschlag = F('verdienst').value === 'prozent'
+    ? TARIF.boerse * 1.19 * (zahl('aufschlagProz') ?? 20.4) / 100
+    : (zahl('aufschlag') ?? 2.0) / 100;
   TARIF.vorteilHH = (zahl('vorteil') ?? 6) / 100;
   TARIF.vorteilWP = (zahl('vorteilWp') ?? 5) / 100;
   TARIF.steuerung = STEUERUNG[F('steuerungAlt').value] ?? 0.013;
@@ -2493,7 +2630,9 @@ function eingaben() {
 
 function aktualisieren() {
   umschalten();
+  preismodellWechseln();
   tarifeUebernehmen();
+  preismodellZeigen();
   const e = eingaben();
   const r = rechne(e);
   const hatWp = e.standard !== 'keine';
@@ -2632,6 +2771,9 @@ function aktualisieren() {
     : (v <= 0 ? '<span class="pos">lohnt sich immer</span>'
       : (v <= koennen ? '<span class="pos">schaffen Sie</span>'
                       : '<span class="neg">schaffen Sie nicht</span>'));
+  /* Ab oder bis zu welchem Zukauf sich ein Tarif lohnt */
+  const zukauf = (s, g) => g !== null ? 'nur bis rund ' + kwh50(g)
+    : (s <= 0 ? 'bei jeder Menge' : (isFinite(s) ? 'ab rund ' + kwh50(s) : 'bei keiner Menge'));
   const menge = v => !isFinite(v) ? 'unerreichbar'
                     : (v <= 0 ? 'nichts' : kwh50(v));
   $('t_grenzen').innerHTML =
@@ -2639,7 +2781,7 @@ function aktualisieren() {
     + '<thead><tr><th scope="col">Tarif</th>'
     + '<th class="num" scope="col">müssten Sie verlegen</th>'
     + '<th class="num" scope="col">können Sie verlegen</th>'
-    + '<th class="num" scope="col">ab welchem Zukauf lohnt er sich</th>'
+    + '<th class="num" scope="col">bei welchem Zukauf lohnt er sich</th>'
     + '<th class="num" scope="col">Ergebnis</th></tr></thead><tbody>'
     + '<tr><th scope="row">Fester Strompreis</th>'
       + '<td class="num">nichts</td><td class="num">–</td><td class="num">–</td>'
@@ -2647,12 +2789,12 @@ function aktualisieren() {
     + '<tr><th scope="row">Dynamischer Tarif</th><td class="num">'
       + menge(r.noetigNormal) + '</td><td class="num">'
       + kwh50(r.verschiebbarNormal) + '</td><td class="num">'
-      + kwh50(r.schwelleNormal) + '</td><td class="num">'
+      + zukauf(r.schwelleNormal, r.grenzeNormal) + '</td><td class="num">'
       + urteil(r.noetigNormal, r.verschiebbarNormal) + '</td></tr>'
     + '<tr><th scope="row">Komplettpaket</th><td class="num">'
       + menge(r.noetigPaket) + '</td><td class="num">'
       + kwh50(r.verschiebbar) + '</td><td class="num">'
-      + kwh50(r.schwellePaket) + '</td><td class="num">'
+      + zukauf(r.schwellePaket, r.grenzePaket) + '</td><td class="num">'
       + urteil(r.noetigPaket, r.verschiebbar) + '</td></tr>'
     + '</tbody>';
 
@@ -2719,9 +2861,9 @@ function aktualisieren() {
     ? 'Sie kaufen rechnerisch keinen Strom zu — dann wirkt kein Stromtarif.'
     : 'Von dem Strom, den Sie zukaufen, sind rund <strong>' + proz(r.anteil)
       + '</strong> zeitlich verlegbar. Bleibt dieser Anteil gleich, lohnt sich der '
-      + 'stündlich wechselnde Preis ab rund <strong>' + kwh50(r.schwelleNormal)
-      + '</strong> zugekauftem Strom im Jahr, das Komplettpaket erst ab rund '
-      + '<strong>' + kwh50(r.schwellePaket) + '</strong>. Sie kaufen heute '
+      + 'stündlich wechselnde Preis <strong>' + zukauf(r.schwelleNormal, r.grenzeNormal)
+      + '</strong> zugekauftem Strom im Jahr, das Komplettpaket '
+      + '<strong>' + zukauf(r.schwellePaket, r.grenzePaket) + '</strong>. Sie kaufen heute '
       + kwh(r.netz) + ' zu.'
       + (r.hatAngebot && isFinite(r.angebotSchwelle) && r.angebotSchwelle > 0
          ? ' Ihr eigenes Angebot ist gegenüber dem festen Strompreis '
@@ -2822,8 +2964,11 @@ function aktualisieren() {
     h += '<div class="note stop"><span class="tag">Ergebnis:</span> Der feste '
       + 'Strompreis ist für Sie die günstigste Wahl. Beide dynamischen Angebote kosten '
       + 'mehr — der dynamische Tarif ' + vz(dN) + ', das Komplettpaket ' + vz(dP)
-      + ' im Jahr. Sie kaufen zu wenig Strom zu, als dass die festen Jahreskosten '
-      + 'wieder hereinkämen.</div>';
+      + ' im Jahr. ' + (r.grenzeNormal !== null
+        ? 'Beim dynamischen Tarif kostet Sie die Kilowattstunde mehr als beim festen '
+          + 'Preis. Das Komplettpaket holt seine festen Jahreskosten bei Ihrer Menge nicht herein.'
+        : 'Sie kaufen zu wenig Strom zu, als dass die festen Jahreskosten '
+          + 'wieder hereinkämen.') + '</div>';
   } else if (dN < 0 && dP >= 0) {
     h += '<div class="note"><span class="tag">Ergebnis:</span> Der dynamische '
       + 'Stromtarif lohnt sich für Sie: Gegenüber dem festen Strompreis sparen Sie '
@@ -2832,12 +2977,26 @@ function aktualisieren() {
       + eur(dP) + ' mehr</span> und liegt <span class="neg">' + eur(dAb)
       + '</span> über dem einfachen dynamischen Tarif — sein Aufschlag an festen '
       + 'Kosten ist größer als das, was die Automatik zusätzlich herausholt.</div>';
+  } else if (dN >= 0) {
+    h += '<div class="note"><span class="tag">Ergebnis:</span> Nur das Komplettpaket '
+      + 'lohnt sich für Sie: Gegenüber dem festen Strompreis sparen Sie damit '
+      + '<span class="pos">' + eur(-dP) + '</span> im Jahr. Der dynamische Tarif ohne '
+      + 'Automatik kostet <span class="neg">' + eur(dN) + ' mehr</span> als der feste Preis.</div>';
   } else {
     h += '<div class="note good"><span class="tag">Ergebnis:</span> Beide dynamischen '
       + 'Angebote lohnen sich bei Ihnen — gegenüber dem festen Strompreis spart der '
       + 'dynamische Tarif <span class="pos">' + eur(-dN) + '</span> im Jahr, das '
-      + 'Komplettpaket <span class="pos">' + eur(-dP) + '</span>. Zwischen beiden '
-      + 'liegen ' + vz(dAb) + ' zugunsten des einfachen dynamischen Tarifs.</div>';
+      + 'Komplettpaket <span class="pos">' + eur(-dP) + '</span>. '
+      + (dAb === 0 ? 'Beide sind gleich günstig.' : 'Am günstigsten ist '
+        + (dAb > 0 ? 'der einfache dynamische Tarif' : 'das Komplettpaket') + ', mit '
+        + eur(Math.abs(dAb)) + ' Vorsprung.') + '</div>';
+  }
+  if (r.netz > 0) {
+    h += '<div class="note"><span class="tag">Preise zurzeit:</span> Vorgegeben sind Preise '
+      + 'ruhiger Jahre, ohne Krisenzeiten. Im November 2026 kostete Börsenstrom 23,7 Cent netto, '
+      + 'fast das Dreifache. Damit kostet eine Kilowattstunde im dynamischen Tarif rund 47 Cent, '
+      + 'mehr als bei einem neuen Festpreis. Dieses Risiko tragen Sie beim dynamischen Tarif '
+      + 'selbst.</div>';
   }
   if (r.netz > 0 && r.fixJeKwhPaket > 0.10) {
     h += '<div class="note"><span class="tag">Warum:</span> Bei ' + kwh(r.netz)
@@ -2894,6 +3053,10 @@ document.querySelectorAll('.qmark').forEach(b => {
 });
 
 /* --- Bedienung ------------------------------------------------------- */
+AUTOFELDER.forEach(k => { const el = F(k);
+  if (el) el.addEventListener('input', () => { el.dataset.selbst = el.value.trim() === '' ? '' : '1'; }); });
+F('normGebuehr').addEventListener('input', ev => {
+  ev.target.dataset.selbst = ev.target.value.trim() === '' ? '' : '1'; });
 document.querySelectorAll('input,select').forEach(el => {
   el.addEventListener('input', aktualisieren);
   el.addEventListener('change', aktualisieren);
@@ -2919,6 +3082,9 @@ function werkseinstellung() {
   });
   /* Die Automatikfelder starten leer — dann rechnet der Vorschlagswert. */
   AUTOFELDER.forEach(k => { const el = F(k); if (el) el.value = ''; });
+  F('normGebuehr').dataset.selbst = '';
+  modellMerker = {};
+  modellVorher = F('verdienst').value;
 }
 
 /* Der Knopf in der Kopfzeile loest denselben Vorgang aus. Er wird
@@ -2988,7 +3154,7 @@ const art = aufrufart();
    03.09.2026. Die Entscheidung faellt deshalb im pageshow-Handler, der nach
    der Wiederherstellung laeuft und damit gegen sie gewinnt. */
 function zustandHerstellen() {
-  if (art === 'back_forward') return;   /* Zurueck-Knopf: Browser hat recht */
+  if (art === 'back_forward') { preismodellAbgleichen(); return; }   /* Zurueck-Knopf: Browser hat recht */
   werkseinstellung();
 }
 zustandHerstellen();
