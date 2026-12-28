@@ -581,6 +581,8 @@ svg.kurve .fangflaeche{fill:transparent;cursor:crosshair;touch-action:pan-y}
   .vergleich,.laufzeit,.kurvenbox{break-inside:avoid}
   .wahltabelle{display:none!important}
 }
+/* drei schmale Spalten: passt auch aufs Handy */
+#t_cop{min-width:0}
 
 /* Tabelle „Welcher Gebäudestandard passt zu meinem Haus?“; am Handy steht jede Stufe als eigener Block */
 fieldset{min-width:0}
@@ -687,7 +689,7 @@ fieldset{min-width:0}
 <option value="nein">nein</option>
 </select>
 </div>
-<div class="tipbox" id="tip_heizstab">Er hilft nur, wenn die Wärmepumpe an sehr kalten Tagen allein nicht reicht. Für dieselbe Wärme braucht er etwa dreimal so viel Strom wie die Wärmepumpe.</div>
+<div class="tipbox" id="tip_heizstab">Er hilft nur, wenn die Wärmepumpe an sehr kalten Tagen allein nicht reicht. Für dieselbe Wärme braucht er dann zwei- bis dreimal so viel Strom wie die Wärmepumpe.</div>
 <div class="feld" id="w_waermeWeg">
 <div class="labelrow"><label for="f_waermeWeg">Wärmebedarf berechnen aus</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_waermeWeg" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Wärmebedarf berechnen aus">?</button></div>
 <select id="f_waermeWeg" data-feld="waermeWeg">
@@ -697,7 +699,7 @@ fieldset{min-width:0}
 <option value="strom">heutige Zählerstände</option>
 </select>
 </div>
-<div class="tipbox" id="tip_waermeWeg">Wählen Sie, was Sie am besten kennen.<br><b>Früherer Verbrauch:</b> Gas oder Öl eines ganzen Jahres, als noch keine Wärmepumpe lief.<br><b>Heutige Zählerstände:</b> der Strom der Wärmepumpe und bei einer Hybridanlage dazu das Gas oder Öl, das der Kessel noch verbraucht.</div>
+<div class="tipbox" id="tip_waermeWeg">Wählen Sie, was Sie am besten kennen.<br><b>Früherer Verbrauch:</b> Gas oder Öl eines ganzen Jahres, als noch keine Wärmepumpe lief.<br><b>Heutige Zählerstände:</b> der Strom der Wärmepumpe und bei einer Hybridanlage dazu das Gas oder Öl, das der Kessel noch verbraucht.<br>Der Rechner nimmt an, dass es bei diesem Verbrauch 21 °C im Haus waren. War es wärmer oder kühler, lassen Sie die Temperatur am Tag trotzdem auf 21 °C stehen; dann passen Verbrauch und Kosten.</div>
 <div class="feld" id="w_zustand">
 <div class="labelrow"><label for="f_zustand">Gebäudestandard</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_zustand" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Gebäudestandard">?</button></div>
 <select id="f_zustand" data-feld="zustand">
@@ -794,7 +796,7 @@ fieldset{min-width:0}
 <option value="alt">entweder oder</option>
 </select>
 </div>
-<div class="tipbox" id="tip_hybridArt"><b>Das Günstigere heizt:</b> Die Regelung vergleicht die Kosten. Reicht die Wärmepumpe nicht, hilft der Kessel mit.<br><b>Kessel hilft bei Bedarf:</b> Die Wärmepumpe heizt immer. Reicht sie nicht, hilft der Kessel mit (Fachwort: bivalent-parallel).<br><b>Kessel hilft, bei Kälte allein:</b> wie davor, aber unter der Umschalttemperatur heizt nur der Kessel (teilparallel).<br><b>Entweder oder:</b> Über der Umschalttemperatur heizt nur die Wärmepumpe, darunter nur der Kessel (bivalent-alternativ).<br>Welche Einstellung Sie haben, steht in der Regelung unter Betriebsart oder Regelstrategie.</div>
+<div class="tipbox" id="tip_hybridArt"><b>Das Günstigere heizt:</b> Die Regelung vergleicht die Kosten. Reicht die Wärmepumpe nicht, hilft der Kessel mit.<br><b>Kessel hilft bei Bedarf:</b> Die Wärmepumpe heizt immer. Reicht sie nicht, hilft der Kessel mit (Fachwort: bivalent-parallel).<br><b>Kessel hilft, bei Kälte allein:</b> wie davor, aber unter der Umschalttemperatur heizt nur der Kessel (teilparallel).<br><b>Entweder oder:</b> Über der Umschalttemperatur heizt nur die Wärmepumpe, darunter nur der Kessel (bivalent-alternativ). Solange die Wärmepumpe Warmwasser macht, springt der Kessel ein, wenn es sonst zu kühl würde.<br>Welche Einstellung Sie haben, steht in der Regelung unter Betriebsart oder Regelstrategie.</div>
 <div class="feld" id="w_umschaltT">
 <div class="labelrow"><label for="f_umschaltT">Umschalttemperatur draußen</label>
 <button type="button" class="qmark" aria-expanded="false"
@@ -843,7 +845,7 @@ fieldset{min-width:0}
 <span class="unit" aria-hidden="true">°C</span>
 </div>
 </div>
-<div class="tipbox" id="tip_soll">So warm soll es in den Wohnräumen sein.</div>
+<div class="tipbox" id="tip_soll">So warm soll es in den Wohnräumen sein. Gebäudestandard und eingetragener Verbrauch gelten für 21 °C. Mit jedem Grad mehr braucht dasselbe Haus mehr Heizwärme (teilsaniert rund 10 %) und eine etwas größere Wärmepumpe.</div>
 <div class="feld" id="w_nacht">
 <div class="labelrow"><label for="f_nacht">Nachts kühler?</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_nacht" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Nachts kühler?">?</button></div>
 <select id="f_nacht" data-feld="nacht">
@@ -970,13 +972,13 @@ fieldset{min-width:0}
 </div>
 <div class="tipbox" id="tip_warmUm">Um diese Zeit ist es wieder so warm wie am Tag. Die Heizung beginnt von selbst früh genug, bei Frost früher als bei mildem Wetter. Kann Ihre Regelung das nicht, müssen Sie die Heizzeit dort früher einstellen.</div>
 <div class="feld" id="w_mittags">
-<div class="labelrow"><label for="f_mittags">Nachmittags Wärme vorhalten?</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_mittags" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Nachmittags Wärme vorhalten?">?</button></div>
+<div class="labelrow"><label for="f_mittags">Nachmittags Wärme speichern?</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_mittags" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Nachmittags Wärme speichern?">?</button></div>
 <select id="f_mittags" data-feld="mittags">
 <option value="ja" selected>ja</option>
 <option value="nein">nein</option>
 </select>
 </div>
-<div class="tipbox" id="tip_mittags">Am Nachmittag ist es draußen am wärmsten, und oft scheint die Sonne. Dann arbeitet die Wärmepumpe am besten.<br><b>ja:</b> Der Rechner prüft, ob es sich lohnt, dann Wärme auf Vorrat zu heizen.<br><b>nein:</b> Diese Fahrweise entfällt.</div>
+<div class="tipbox" id="tip_mittags">Am Nachmittag ist es draußen am wärmsten, und oft scheint die Sonne. Dann arbeitet die Wärmepumpe am besten.<br><b>ja:</b> Der Rechner prüft, ob es sich lohnt, die Räume dann wärmer zu heizen. Wände, Decken und Möbel speichern die Wärme für den Abend.<br><b>nein:</b> Diese Fahrweise entfällt.</div>
 <div class="feld" id="w_mittagSoll">
 <div class="labelrow"><label for="f_mittagSoll">Nachmittags bis zu</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_mittagSoll" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Nachmittags bis zu">?</button></div>
 <div class="unitwrap">
@@ -987,7 +989,7 @@ fieldset{min-width:0}
 </div>
 <div class="tipbox" id="tip_mittagSoll">Bis zu dieser Temperatur wird es am Nachmittag langsam wärmer. Danach kühlt der Raum von selbst wieder ab.</div>
 <div class="feld" id="w_mittagVon">
-<div class="labelrow"><label for="f_mittagVon">Vorhalten ab</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_mittagVon" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Vorhalten ab">?</button></div>
+<div class="labelrow"><label for="f_mittagVon">Speichern ab</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_mittagVon" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Speichern ab">?</button></div>
 <select id="f_mittagVon" data-feld="mittagVon">
 <option value="0">0:00 Uhr</option>
 <option value="0.5">0:30 Uhr</option>
@@ -1041,7 +1043,7 @@ fieldset{min-width:0}
 </div>
 <div class="tipbox" id="tip_mittagVon">Ab dann wird es langsam wärmer.</div>
 <div class="feld" id="w_mittagBis">
-<div class="labelrow"><label for="f_mittagBis">Vorhalten bis</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_mittagBis" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Vorhalten bis">?</button></div>
+<div class="labelrow"><label for="f_mittagBis">Speichern bis</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_mittagBis" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Speichern bis">?</button></div>
 <select id="f_mittagBis" data-feld="mittagBis">
 <option value="0">0:00 Uhr</option>
 <option value="0.5">0:30 Uhr</option>
@@ -1280,7 +1282,7 @@ fieldset{min-width:0}
 <span class="unit" aria-hidden="true">°C</span>
 </div>
 </div>
-<div class="tipbox" id="tip_vorlauf">So warm verlässt das Heizwasser die Wärmepumpe bei −10 °C draußen (Vorlauftemperatur). An milden Tagen ist es kühler. <b>Automatik:</b> aus Heizflächen und Gebäudestandard. Kennen Sie die Einstellung Ihrer Heizkurve, wählen Sie „eigen“. Jedes Grad weniger spart Strom.</div>
+<div class="tipbox" id="tip_vorlauf">So warm verlässt das Heizwasser die Wärmepumpe bei −10 °C draußen (Vorlauftemperatur). An milden Tagen ist es kühler. <b>Automatik:</b> aus Heizflächen und Gebäudestandard. Kennen Sie die Einstellung Ihrer Heizkurve, wählen Sie „eigen“. Jedes Grad weniger spart Strom. Wie warm das Wasser an milderen Tagen ist, steht unten unter „Leistungszahl und Jahresarbeitszahl“. Der Wert gilt für 21 °C im Haus; für wärmere Räume rechnet der Rechner mit entsprechend wärmerem Heizwasser.</div>
 <div class="feld" id="w_pufferLiter">
 <div class="labelrow"><label for="f_pufferLiter">Heizungs-Puffer</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_pufferLiter" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Heizungs-Puffer">?</button></div>
 <div class="unitwrap">
@@ -1306,7 +1308,7 @@ fieldset{min-width:0}
 <span class="unit" aria-hidden="true">kW</span>
 </div>
 </div>
-<div class="tipbox" id="tip_wpKw">Wärme, die sie bei −7 °C draußen liefert; der Wert steht im Datenblatt. <b>Automatik:</b> so groß, dass sie das Haus allein warm hält. Bei einer Hybridanlage 30 % davon, bei „entweder oder“ 40 %, mindestens 4 kW. Viele Hybridanlagen haben eine größere Wärmepumpe: Tragen Sie Ihren Wert ein, dann stimmt auch die Aufteilung mit dem Kessel.</div>
+<div class="tipbox" id="tip_wpKw">Wärme, die sie bei −7 °C draußen und 35 °C warmem Heizwasser liefert; im Datenblatt steht dieser Wert bei A−7/W35. <b>Automatik:</b> so groß, dass sie das Haus allein warm hält. Bei einer Hybridanlage so groß, dass sie Haus und Warmwasser bis −7 °C draußen allein schafft, mindestens 4 kW. Wärmere Räume und wärmeres Heizwasser verlangen eine größere. Kennen Sie die Leistung Ihres Geräts, wählen Sie „eigen“.</div>
 <div class="feld" id="w_jazEigen">
 <div class="labelrow"><label for="f_jazEigen">Jahresarbeitszahl</label>
 <button type="button" class="qmark" aria-expanded="false"
@@ -1323,7 +1325,7 @@ fieldset{min-width:0}
 <span class="unit" aria-hidden="true"></span>
 </div>
 </div>
-<div class="tipbox" id="tip_jazEigen">So viele Kilowattstunden Wärme macht die Wärmepumpe im Mittel des Jahres aus einer Kilowattstunde Strom. Viele Geräte zeigen sie im Display oder in der App (JAZ). <b>Automatik:</b> Der Rechner bestimmt sie für Ihr Haus und Ihre Heizflächen. Ein teilsaniertes Haus mit Heizkörpern kommt auf 3,4, so viel wie im Mittel eines großen Feldtests.</div>
+<div class="tipbox" id="tip_jazEigen">So viele Kilowattstunden Wärme macht die Wärmepumpe im Mittel des Jahres aus einer Kilowattstunde Strom. Viele Geräte zeigen sie im Display oder in der App (JAZ). <b>Automatik:</b> Der Rechner bestimmt sie für Ihr Haus und Ihre Heizflächen. Ein teilsaniertes Haus mit Heizkörpern kommt auf 3,4, so viel wie im Mittel eines großen Feldtests.<br><b>Hybridanlage:</b> Heizt bei Kälte der Kessel, zeigt das Gerät eine höhere Zahl, weil die kalten Stunden fehlen. Tragen Sie sie nur ein, wenn Sie oben auch das Zusammenspiel mit dem Kessel und die Umschalttemperatur so gewählt haben, wie Ihre Regelung arbeitet.<br>Mit einem eigenen Wert ändert das Heizwasser die Zahl nicht mehr. Sie gilt für 21 °C im Haus; in wärmeren Räumen sinkt sie.</div>
 </div></fieldset>
 <fieldset id="gruppeF" class="kreis wasserkreis">
 <legend>Warmwasser</legend>
@@ -1739,8 +1741,9 @@ fieldset{min-width:0}
         <li><strong>Er beantwortet:</strong> Welche Einstellung der Wärmepumpe kostet in Ihrem Stromtarif am wenigsten,
         ohne dass es kälter wird, als Sie möchten? Und bei einer Hybridanlage: Wie teilen sich Wärmepumpe und Heizkessel
         die Arbeit?</li>
-        <li><strong>Er rechnet mit einem typischen Winter.</strong> Jeder Winter ist anders. Eine strenge Kältewelle kommt
-        nicht vor: Die kälteste Stunde hat −6 °C, der kälteste Tag im Mittel −3 °C.</li>
+        <li><strong>Er rechnet mit einem durchschnittlichen Winter in Worms.</strong> An 14 Tagen wird es kälter als −5 °C, an
+        2 Tagen kälter als −10 °C; die kälteste Stunde hat −11 °C. Jeder Winter ist anders. Eine Kältewelle von einer Woche
+        kommt nicht vor.</li>
         <li><strong>Kleine Unterschiede entscheiden nichts.</strong> Ist der Winter ein Grad wärmer oder kälter oder
         entwickelt sich der Börsenpreis anders, verschieben sich die Abstände zwischen den Fahrweisen um bis zu 11 €.
         Deshalb empfiehlt der Rechner eine Fahrweise erst, wenn sie mindestens 15 € spart.</li>
@@ -1770,12 +1773,14 @@ fieldset{min-width:0}
         Sonne oder Geräte mitheizen. Das ist der Maßstab für alle Vergleiche.</li>
         <li><strong>Nachts absenken:</strong> nachts kühler. Die Heizung beginnt so früh, dass es morgens zur gewünschten
         Zeit wieder warm ist.</li>
-        <li><strong>Nachmittags Wärme vorhalten:</strong> Wärme auf Vorrat, wenn es draußen am wärmsten ist und oft die
-        Sonne scheint.</li>
+        <li><strong>Nachmittags Wärme im Haus speichern:</strong> Die Räume werden wärmer, wenn es draußen am wärmsten ist und
+        oft die Sonne scheint. Wände, Decken und Möbel geben die Wärme am Abend wieder ab. Das geht bei jedem Tarif.</li>
         <li><strong>In teuren Stunden pausieren:</strong> Die Wärmepumpe macht Pause, solange der Strom am teuersten ist.
         Ist der Raum um ein halbes Grad abgekühlt, heizt sie weiter. Diese Fahrweise gibt es nur bei Tarifen mit teuren Stunden.</li>
-        <li><strong>Heizungs-Puffer vor teuren Stunden laden:</strong> Der Puffer wird vorher geladen und heizt das Haus in
-        der teuren Zeit. Diese Fahrweise gibt es nur mit einem Heizungs-Puffer und bei Tarifen mit teuren Stunden.</li>
+        <li><strong>Vor teuren Stunden Wärme im Heizungs-Puffer speichern:</strong> Nicht die Räume, sondern das Heizwasser
+        im Puffer wird vorher wärmer. Es heizt das Haus in der teuren Zeit. Mit einer Solaranlage darf bei viel Sonne auch
+        der Raum ein Grad wärmer werden. Diese Fahrweise gibt es nur mit einem
+        Heizungs-Puffer und bei Tarifen mit teuren Stunden.</li>
         <li><strong>Nur Heizkurve, ohne Thermostate:</strong> Nur die Außentemperatur bestimmt, wie warm das Heizwasser
         ist. Scheint die Sonne, heizt die Anlage trotzdem weiter, und es wird wärmer als nötig.</li>
       </ul>
@@ -1801,6 +1806,33 @@ fieldset{min-width:0}
     </div>
   </details>
 
+  <details class="info" id="copInfo">
+    <summary><span class="ttl">Leistungszahl und Jahresarbeitszahl: der Unterschied</span>
+      <span class="chev" aria-hidden="true">▾</span></summary>
+    <div class="body">
+      <p>Die <strong>Leistungszahl</strong> (CoP) sagt, wie viele Kilowattstunden Wärme die Wärmepumpe in diesem Augenblick aus
+      einer Kilowattstunde Strom macht. Sie ist an kalten Tagen klein und an milden groß. Die
+      <strong>Jahresarbeitszahl</strong> (JAZ) ist das Mittel des ganzen Jahres.</p>
+      <div class="tablewrap"><table id="t_cop">
+        <caption>Heizen mit Ihren Einstellungen</caption>
+        <thead><tr><th scope="col">Draußen</th><th class="num" scope="col">Heizwasser</th><th class="num" scope="col">Leistungszahl</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">−7 °C</th><td class="num" id="hw_m7">–</td><td class="num" id="cop_m7">–</td></tr>
+          <tr><th scope="row">0 °C</th><td class="num" id="hw_0">–</td><td class="num" id="cop_0">–</td></tr>
+          <tr><th scope="row">5 °C</th><td class="num" id="hw_5">–</td><td class="num" id="cop_5">–</td></tr>
+          <tr><th scope="row">10 °C</th><td class="num" id="hw_10">–</td><td class="num" id="cop_10">–</td></tr>
+        </tbody></table></div>
+      <ul class="tick">
+        <li><strong>55 °C an kalten Tagen:</strong> Hat es draußen −7 °C und ist das Heizwasser 55 °C warm, nennen Datenblätter
+        eine Leistungszahl von 2,2 bis 2,6. Der Rechner nimmt 2,1 an.</li>
+        <li><strong>Trotzdem ist die Jahresarbeitszahl höher.</strong> Den größten Teil der Wärme braucht das Haus bei
+        Temperaturen über null. Dann reicht kühleres Heizwasser, wenn die Heizkurve richtig eingestellt ist.</li>
+        <li><strong>Immer 55 °C kostet viel Strom:</strong> Bleibt das Heizwasser den ganzen Winter so heiß, kommt die
+        Wärmepumpe in einem teilsanierten Haus beim Heizen nur auf rund 2,5.</li>
+      </ul>
+    </div>
+  </details>
+
   <details class="info">
     <summary><span class="ttl">Hybridanlage: Wer heizt wann?</span>
       <span class="chev" aria-hidden="true">▾</span></summary>
@@ -1809,12 +1841,16 @@ fieldset{min-width:0}
         <li><strong>Nach dem Preis:</strong> Eine Kilowattstunde Wärme aus dem Gaskessel kostet Gaspreis geteilt durch
         Nutzungsgrad, zum Beispiel 11,5 ct ÷ 90 % = 12,8 ct. Bei der Wärmepumpe ist es Strompreis geteilt durch
         Leistungszahl. Kostet der Strom 30,2 ct, ist sie günstiger, solange sie aus einer Kilowattstunde Strom mehr als
-        2,4 Kilowattstunden Wärme macht. Das schafft sie auch bei Frost meist.</li>
+        2,4 Kilowattstunden Wärme macht. In einem teilsanierten Haus mit Heizkörpern schafft sie das bis etwa −6 °C.</li>
         <li><strong>Nach der Größe:</strong> Je kälter es ist, desto mehr Wärme braucht das Haus und desto weniger liefert
-        die Wärmepumpe. Eine kleine Wärmepumpe braucht deshalb früher Hilfe.</li>
+        die Wärmepumpe. Eine kleine Wärmepumpe braucht deshalb früher Hilfe. Ohne Ihren Eintrag rechnet der Rechner mit
+        einer, die Haus und Warmwasser bis −7 °C allein schafft, mindestens mit 4 kW.</li>
         <li><strong>So rechnet der Rechner die Aufteilung:</strong> Er prüft in jedem Rechenschritt, welcher von beiden
         günstiger heizt und ob die Leistung der Wärmepumpe reicht. Der Kessel springt erst ein, wenn der Raum sonst kühler
         würde. Das warme Wasser macht immer die Wärmepumpe.</li>
+        <li><strong>Die Jahresarbeitszahl der Wärmepumpe steigt nur etwas,</strong> wenn bei Kälte der Kessel heizt: Heizt er
+        unter −2 °C allein, sind es in einem teilsanierten Haus mit Heizkörpern 3,5 statt 3,4. Die meiste Wärme braucht das
+        Haus bei Temperaturen über null. Viel mehr bringt kühleres Heizwasser.</li>
         <li><strong>Solarstrom</strong> vom eigenen Dach zählt dabei mit der Einspeisevergütung. Strom aus dem
         Batteriespeicher zählt bei dieser Entscheidung nicht mit.</li>
       </ul>
@@ -1827,6 +1863,12 @@ fieldset{min-width:0}
     <div class="body">
       <ul class="tick">
         <li><strong>Der Rechner hält den Speicher auf 48 °C.</strong> Jedes Grad mehr kostet Strom.</li>
+        <li><strong>So viel Strom braucht das warme Wasser:</strong> Es muss das ganze Jahr gleich heiß werden. Aus einer
+        Kilowattstunde Strom macht die Wärmepumpe dabei im Januar rund 2,6 Kilowattstunden Wärme, von Mai bis September 4,4,
+        im Mittel des Jahres 3,4. Jede Person mehr kostet rund 150 kWh Strom im Jahr.</li>
+        <li><strong>Mehr Personen senken die Jahresarbeitszahl</strong> nur, wenn die Heizung selbst mit kühlem Heizwasser
+        auskommt: in einem Neubau mit Fußbodenheizung von 4,4 (eine Person) auf 4,0 (sechs Personen). Mit Heizkörpern
+        in einem teilsanierten Haus bleibt sie bei 3,4.</li>
         <li><strong>In Ein- und Zweifamilienhäusern sind 60 °C am Austritt des Speichers eine Empfehlung, keine
         Pflicht.</strong> Eine Pflicht zur Untersuchung auf Legionellen nennt die Trinkwasserverordnung erst, wenn alles
         zusammenkommt: ein Speicher oder Durchflusserwärmer mit mehr als 400 Litern oder mehr als 3 Liter in einer Leitung
@@ -1847,14 +1889,16 @@ fieldset{min-width:0}
       <p>Diese Werte müssen Sie nicht kennen. Hier können Sie nachlesen, was der Rechner annimmt und warum.</p>
       <ul class="tick">
         <li><strong>So viel Wärme verliert das Haus:</strong> Der Rechner stellt sein Modellhaus so ein, dass es bei
-        gleichmäßigem Heizen im Jahr genau die Wärme braucht, die zu Ihren Angaben gehört.</li>
+        gleichmäßigem Heizen auf 21 °C im Jahr genau die Wärme braucht, die zu Ihren Angaben gehört. Stellen Sie die Räume
+        wärmer, braucht dasselbe Haus mehr Wärme und eine größere Wärmepumpe.</li>
         <li><strong>Wärme von Menschen, Geräten und Sonne:</strong> 45 Wattstunden je Quadratmeter und Tag von Menschen und
         Geräten. Dazu die Sonne durch die Fenster: Ihre Fläche ist ein Fünftel der Wohnfläche, 30 % nach Süden, 40 % nach
         Osten und Westen, 30 % nach Norden; Nachbarhäuser und Bäume nehmen ein Fünftel der Sonne weg.</li>
         <li><strong>Wärme in Wänden und Decken:</strong> 22 / 31 / 46 / 72 / 103 Wattstunden je Quadratmeter Wohnfläche und
         Grad, von sehr leicht bis sehr schwer gebaut (europäische Norm EN ISO 13790).</li>
         <li><strong>Heizwasser:</strong> bei −10 °C draußen 50 °C für Heizkörper (unsaniertes Haus 55 °C) und 35 °C für die
-        Fußbodenheizung (Neubaustandard und Passivhaus 30 °C). Bei milderem Wetter ist es entsprechend kühler, höchstens wird es 60 °C warm.</li>
+        Fußbodenheizung (Neubaustandard und Passivhaus 30 °C). Bei milderem Wetter ist es entsprechend kühler, höchstens wird es 60 °C warm. In
+        sehr warmen Räumen oder mit einer heißeren Heizkurve darf es etwas mehr sein.</li>
         <li><strong>Wie gut die Wärmepumpe arbeitet:</strong> Je kleiner der Unterschied zwischen der Luft draußen und dem
         Heizwasser, desto weniger Strom braucht sie. Physikalisch gibt es dafür eine Obergrenze. Echte Geräte erreichen nur
         einen Teil davon. Der Rechner setzt diesen Teil (43 %) so an, dass ein teilsaniertes Haus mit Heizkörpern auf die
@@ -1866,8 +1910,9 @@ fieldset{min-width:0}
         Verlust kleiner.</li>
         <li><strong>Ein- und Ausschalten:</strong> Weniger als ein Viertel ihrer Leistung kann die Wärmepumpe nicht liefern.
         Braucht das Haus noch weniger, schaltet sie ein und aus. Das kostet etwas mehr Strom.</li>
-        <li><strong>Leistung:</strong> Je Grad wärmer liefert die Wärmepumpe 2,5 % mehr Wärme. Für das Warmwasser kommen
-        0,25 kW je Person hinzu.</li>
+        <li><strong>Leistung:</strong> Je Grad wärmer draußen liefert die Wärmepumpe 2,5 % mehr Wärme. Ist das Heizwasser
+        ein Grad wärmer, liefert sie 0,25 % weniger. Heizt sie allein, kommen für das
+        Warmwasser 0,25 kW je Person hinzu.</li>
         <li><strong>Heizstab oder Kessel</strong> springt ein, wenn der Raum 0,3 Grad unter die gewünschte Temperatur fällt und
         die Wärmepumpe allein nicht reicht.</li>
         <li><strong>Heizungs-Puffer:</strong> Vor den teuren Stunden wird er so viel wärmer geladen, wie das Haus in dieser Zeit
@@ -1907,6 +1952,11 @@ fieldset{min-width:0}
         <li><strong>Trübe und sonnige, milde und kalte Tage:</strong> PVGIS, der Solarrechner der Europäischen Kommission,
         typisches Wetterjahr für Worms aus den Jahren 2016 bis 2023, jede Stunde mit Sonnenstrom und Lufttemperatur. Der
         Rechner verschiebt die Lufttemperatur jedes Monats auf den Mittelwert des Wetterdienstes.</li>
+        <li><strong>Kalte Tage:</strong> Im PVGIS-Wetterjahr fehlt strenger Frost. Der Rechner macht kalte Stunden deshalb kälter,
+        bis es an 14 Tagen kälter als −5 °C und an 2 Tagen kälter als −10 °C wird. Das ist das langjährige Mittel, mit dem das
+        Netzwerk für Worms rechnet. Zum Vergleich: Der Wetterdienst maß dort im Winter 2025/26 12 Tage und 1 Tag. Frost gibt es
+        im Rechner an 61 Tagen, beim Wetterdienst im Mittel der Jahre 1991 bis 2020 an 64 Tagen; Dauerfrost den ganzen Tag
+        über nur an 1 Tag, beim Wetterdienst an 9.</li>
         <li><strong>Sonne auf Dach und Fenstern:</strong> PVGIS, Worms, Dach 35° geneigt nach Süden; Fenster nach dem
         Monatsgang senkrechter Flächen nach Süden, Osten, Westen und Norden.</li>
         <li><strong>Fenster:</strong> Verband Fenster + Fassade und Bundesverband Flachglas, Mehr Energie sparen mit neuen
@@ -1952,8 +2002,17 @@ fieldset{min-width:0}
         Brennwert. Der Rechner nimmt ihn für alle alten Heizungen (Annahme).</li>
         <li><strong>Neuer Heizkessel neben einer Wärmepumpe 90 %:</strong> Annahme des Netzwerks. Für eine neue Gasheizung, die
         das ganze Jahr allein heizt, rechnet das Fraunhofer ISE mit 92 % (Projekt Ariadne, Januar 2024).</li>
-        <li><strong>Größe der Wärmepumpe in einer Hybridanlage 30 oder 40 % der Heizlast, mindestens 4 kW:</strong> Festlegung
-        des Netzwerks, wenn keine Leistung eingetragen ist.</li>
+        <li><strong>Leistungszahl bei −7 °C draußen und 55 °C Heizwasser, 2,2 bis 2,6:</strong> technische Datenblätter von acht
+        Luft-Wasser-Wärmepumpen zweier Hersteller, Messung nach EN 14511, gelesen am 28. Dezember 2026. Der Rechner liegt mit 2,1
+        etwas darunter, weil er auf den Feldtest abgestimmt ist und das Abtauen mitrechnet. Rechner mit Prüfstandswerten nennen
+        höhere Jahresarbeitszahlen: der JAZ-Rechner des Bundesverbands Wärmepumpe bei 55 °C zum Beispiel 4,1 bis 4,2 (drei
+        Geräte).</li>
+        <li><strong>Weniger Leistung bei wärmerem Heizwasser:</strong> Bei 55 °C liefern Luft-Wasser-Wärmepumpen im Mittel 5 %
+        weniger als bei 35 °C. Ausgewertet sind die Nennleistungen von rund 1.700 geregelten Geräten mit 4 bis 16 kW aus der
+        Datenbank des europäischen Prüfzeichens Keymark, aufbereitet vom Forschungszentrum Jülich. Viel stärker wirkt
+        wärmeres Heizwasser auf den Stromverbrauch.</li>
+        <li><strong>Größe der Wärmepumpe in einer Hybridanlage, bis −7 °C allein ausreichend, mindestens 4 kW:</strong>
+        Festlegung des Netzwerks, wenn keine Leistung eingetragen ist.</li>
         <li><strong>Batteriespeicher: Wirkungsgrad 83 %, Abnutzung 4,1, 6,3 oder 8,5 ct je entnommener kWh:</strong>
         einheitliche Werte der Batteriestudien des Netzwerks, wie im Tarif-Vergleichsrechner.</li>
         <li><strong>Heizkurve, Nachtabsenkung und selbstlernende Regelung:</strong> Verbraucherzentrale, Heizung optimieren und
@@ -2069,7 +2128,11 @@ var STAND = '28. Dezember 2026';
    Tage und Stunden: typisches Wetterjahr Worms aus PVGIS 2016-2023 (daten.js,
    WETTERJAHR), jede Stunde mit Sonnenstrom und Lufttemperatur. Die Luft wird
    je Monat auf das Monatsmittel des Wetterdienstes verschoben, die Sonne auf
-   den Monatsertrag von PVGIS gebracht; Schwankung und Uhrzeiten bleiben.
+   den Monatsertrag von PVGIS gebracht; die Uhrzeiten bleiben. Im
+   PVGIS-Wetterjahr fehlt strenger Frost (nur an 3 Tagen unter −5 °C). Deshalb
+   liegt jeder Wert unter −1 °C 2,13-mal so weit unter −1 °C; das Monatsmittel
+   bleibt dabei gleich. So wird es an 14 Tagen kälter als −5 °C und an 2 Tagen
+   kälter als −10 °C, wie im langjährigen Mittel in Worms.
    Sonnenfaktor der Fenster (sun): Fensterstrahlung des Monats ÷ Januar,
    Monatsgang der senkrechten Flächen Süd/Ost/West/Nord aus der
    PVGIS-Ertragsmatrix (mittlerer Tag des Monats, Strahlungsdaten 2005-2023;
@@ -2102,6 +2165,8 @@ if (typeof module !== 'undefined' && module.exports) {
    kälteste, ein sonniger und ein trüber (85 bzw. 15 % der Tage haben weniger
    Sonne). */
 var TAG_SONNIG = 0.85, TAG_TRUEB = 0.15;
+var FROST_AB = -1, FROST_FAKTOR = 2.13;     /* °C; so viel weiter liegen kältere Stunden darunter */
+function frost(x) { return x < FROST_AB ? FROST_AB + FROST_FAKTOR * (x - FROST_AB) : x; }
 var _wetter = {};
 function wetter(mo) {
   if (_wetter[mo.m]) return _wetter[mo.m];
@@ -2110,8 +2175,15 @@ function wetter(mo) {
     pv.push(parseInt(z.substr(4 * i, 2), 36)); ta.push(parseInt(z.substr(4 * i + 2, 2), 36) / 10 - 30);
     sp += pv[i]; st += ta[i];
   }
-  var tage = n / 24, f = mo.pv * 1000 * tage / sp, dT = mo.t - st / n, summe = [];
-  for (i = 0; i < n; i++) { pv[i] *= f; ta[i] += dT; }
+  var tage = n / 24, f = mo.pv * 1000 * tage / sp, ziel = mo.t, dT = ziel - st / n, roh = ta, summe = [];
+  for (i = 0; i < n; i++) pv[i] *= f;
+  /* verschieben, bis das Monatsmittel auch mit den kälteren Froststunden stimmt */
+  for (var v = 0; v < 100; v++) {
+    ta = roh.map(function (x) { return frost(x + dT); });
+    var fehlt = ziel - ta.reduce(function (a, b) { return a + b; }) / n;
+    if (Math.abs(fehlt) < 1e-9) break;
+    dT += fehlt;
+  }
   for (d = 0; d < tage; d++) {
     var x = { tag: d, sonne: 0, tmin: 99, tmax: -99, mittel: 0 };
     for (i = 24 * d; i < 24 * d + 24; i++) { x.sonne += pv[i] / 1000; x.mittel += ta[i] / 24; x.tmin = Math.min(x.tmin, ta[i]); x.tmax = Math.max(x.tmax, ta[i]); }
@@ -2121,6 +2193,17 @@ function wetter(mo) {
   var nimm = function (q) { return rang[Math.round(q * (tage - 1))]; };
   return (_wetter[mo.m] = { pv: pv, ta: ta, tage: tage, sonnig: nimm(TAG_SONNIG), trueb: nimm(TAG_TRUEB),
     kalt: summe.slice().sort(function (a, b) { return a.mittel - b.mittel; })[0], alle: summe });
+}
+/* So kalt ist es im gerechneten Winter: Tage mit einer Stunde unter der Grenze
+   und Zahl dieser Stunden, Oktober bis April */
+function kalteZeit(grenze) {
+  var k = { tage: 0, stunden: 0 };
+  HEIZPERIODE.forEach(function (mo) {
+    var w = wetter(mo);
+    w.alle.forEach(function (x) { if (x.tmin < grenze) k.tage++; });
+    w.ta.forEach(function (t) { if (t < grenze) k.stunden++; });
+  });
+  return k;
 }
 
 /* ---------------------------------------------------------------------
@@ -2156,8 +2239,10 @@ var M3_QUARTALE = [1, 4];
    4. Haus, Heizflächen, Heizkessel
    Zustände wie im Wärmepumpenrechner des Netzwerks (Heizwärme je m² und
    Jahr, ohne Warmwasser; Heizlast als Startwert). Die Heizlast im Modell
-   wird so eingestellt, dass die Fahrweise „gleichmäßig" übers Jahr genau
-   diese Heizwärme braucht.
+   wird so eingestellt, dass die Fahrweise „gleichmäßig" bei 21 °C im Haus
+   (SOLL_HAUS) übers Jahr genau diese Heizwärme braucht. Das Haus bleibt
+   dasselbe, wenn man die Räume wärmer stellt: Dann steigen Wärmebedarf,
+   Heizlast und Größe der Wärmepumpe.
 --------------------------------------------------------------------- */
 var ZUSTAENDE = {
   "Passivhaus":         { spez: 13,  heizlast: 13 },
@@ -2207,10 +2292,11 @@ var WW_WAERME = 1.163;             /* Wh je Liter und Kelvin */
    Tarif-Vergleichsrechner (Stromspiegel 2025, Einfamilienhaus) */
 var HAUSHALT = { 1: 1800, 2: 2700, 3: 3500, 4: 3800, 5: 4500 };
 /* Größe der Wärmepumpe, wenn keine Leistung eingetragen ist: Allein deckt sie
-   die ganze Heizlast. In einer Hybridanlage 30 % der Heizlast, im Betrieb
-   „entweder oder" 40 %, mindestens 4 kW — dieselbe Regel wie im Excel-Tool des
-   Netzwerks. Dazu in beiden Fällen der Zuschlag fürs Warmwasser. */
-var WP_ANTEIL = { mono: 1, hybrid: 0.3, alternativ: 0.4 }, WP_MINDEST = 4;   /* kW bei −7 °C */
+   die ganze Heizlast, dazu ein Zuschlag fürs Warmwasser. In einer Hybridanlage
+   ist sie so groß, dass sie Haus und Warmwasser bis −7 °C draußen allein
+   schafft, mindestens 4 kW; darunter hilft der Kessel. */
+var WP_ALLEIN_BIS = -7, WP_MINDEST = 4;   /* °C; kW bei −7 °C draußen und 35 °C Heizwasser */
+var SOLL_HAUS = 21;                       /* °C: für diese Raumtemperatur gelten Gebäudestandard und Verbrauch */
 
 /* Feste Modellgrößen */
 var FEST = {
@@ -2218,7 +2304,8 @@ var FEST = {
   rahmen: 0.7,                     /* Glasanteil */
   fensterSued: 0.30, fensterOstWest: 0.40, fensterNord: 0.30,
   strahlSued: 1.22, strahlOstWest: 0.60, strahlNord: 0.36, /* kWh/(m²·d) vertikal, Januar */
-  leistungJeK: 2.5,                /* % mehr Leistung je Kelvin wärmer */
+  leistungJeK: 2.5,                /* % mehr Leistung je Kelvin wärmer draußen */
+  leistungJeVL: 0.25, vlDatenblatt: 35, /* % weniger Leistung je Kelvin wärmeres Heizwasser; °C, für die die Leistung im Datenblatt gilt */
   wwLeistung: 0.25,                /* kW Leistungszuschlag Warmwasser je Person */
   vorlaufZuschlag: 2,              /* K: der Verflüssiger arbeitet 2 K über dem Vorlauf (alle Fahrweisen) */
   abtauTagVon: 10, abtauTagBis: 17,
@@ -2245,9 +2332,9 @@ var ABTAU = [[-15, 3.5], [-10, 4], [-7.5, 5.5], [-3.5, 7.5], [-1, 10], [0, 12.5]
 var FAHRWEISEN = [
   { id: 'T', name: 'Gleichmäßig heizen', kurz: 'Gleichmäßig' },
   { id: 'A', name: 'Nachts absenken', kurz: 'Nachts absenken' },
-  { id: 'U', name: 'Nachmittags Wärme vorhalten', kurz: 'Nachmittags vorhalten' },
-  { id: 'N', name: 'In teuren Stunden pausieren', kurz: 'Teure Stunden meiden' },
-  { id: 'R', name: 'Heizungs-Puffer vor teuren Stunden laden', kurz: 'Puffer laden' },
+  { id: 'U', name: 'Nachmittags Wärme im Haus speichern', kurz: 'Wärme im Haus speichern' },
+  { id: 'N', name: 'In teuren Stunden pausieren', kurz: 'In teuren Stunden Pause' },
+  { id: 'R', name: 'Vor teuren Stunden Wärme im Heizungs-Puffer speichern', kurz: 'Wärme im Puffer speichern' },
   { id: 'K', name: 'Nur Heizkurve, ohne Thermostate', kurz: 'Nur Heizkurve' }
 ];
 function tarifZeiten(p) { return p.modul3 === 'ja' || p.tarifArt === 'dyn'; }
@@ -2293,7 +2380,7 @@ var INTERN = {
   /* Haus */
   normAussen: -10, normInnen: 20, vorlaufMax: 60, raumhoehe: 2.5, gewinne: 45, verschattung: 0.8,
   /* Wärmepumpe */
-  guete: 0.428, copMax: 8, leistung: null, modulation: 25, cdh: 0.9, abtauTag: 70,
+  guete: 0.429, copMax: 8, leistung: null, modulation: 25, cdh: 0.9, abtauTag: 70,
   /* Warmwasser */
   wwSpreizung: 35, wwHysterese: 5, wwVerlust: 1.5, wwUeber: 5,
   fwHysterese: null, fwVerlust: 2, fwUeber: 2, sgAnhebung: 10, sgSchwelle: 1,
@@ -2387,16 +2474,43 @@ function stundenBis(h, b) { return b > h ? b - h : b + 24 - h; }
    Modul 3 und die zehn Minuten der Kurven genau.
 --------------------------------------------------------------------- */
 var SCHRITTE = 24, VORTAGE = 5;
-/* größte Heizleistung der Wärmepumpe in W bei Außentemperatur a */
-function leistungBei(p, Qn, a, mitWW) {
-  var bei7 = 1 + FEST.leistungJeK / 100 * (-7 - p.normAussen), norm;
-  if (typeof p.wpKw === 'number') norm = p.wpKw * 1000 / bei7;
-  else {
-    norm = Qn * p.leistung + (mitWW ? FEST.wwLeistung * p.personen * 1000 : 0);
-    if (p.hybrid !== 'nein') norm = Math.max(norm, WP_MINDEST * 1000 / bei7);
-  }
-  return Math.max(norm * (1 + FEST.leistungJeK / 100 * (a - p.normAussen)), 0);
+/* Wärmebedarf in W bei Außentemperatur a: Raumwärme wie im Modell (mit der
+   inneren Wärme) und Warmwasser im Mittel eines Tages */
+function bedarfBei(p, Qn, a, mitWW) {
+  return Math.max(Qn / (p.normInnen - p.normAussen) * (p.soll - a) - p.gewinne * p.flaeche / 24, 0) + (mitWW ? p.wwJahr * 1000 / 8760 : 0);
 }
+/* Heizwasser in °C nach der Heizkurve bei Außentemperatur a; für wärmere Räume entsprechend wärmer */
+function vorlaufBei(p, a) {
+  var innen = p.normInnen + p.soll - SOLL_HAUS;
+  return innen + (p.vorlauf - p.normInnen) * Math.pow(Math.max((innen - a) / (p.normInnen - p.normAussen), 0), 1 / p.exponent);
+}
+/* Höchstes Heizwasser: 60 °C; wo die Heizkurve in der kältesten Stunde mehr
+   braucht (wärmere Räume, eigener Eintrag), so viel und 2 Grad zum Aufheizen */
+var KAELTESTE = -11;
+function heizwasserMax(p) { return Math.max(p.vorlaufGrenze, vorlaufBei(p, KAELTESTE) + 2); }
+/* Dasselbe Haus mit derselben Anlage bei 21 °C: dafür gelten Gebäudestandard, Verbrauch und eigene Arbeitszahl */
+function bei21(p, q) {
+  var x = Object.assign({}, p, { soll: SOLL_HAUS, nachtSoll: Math.min(p.nachtSoll, SOLL_HAUS) });
+  if (q !== undefined) x.q = q;
+  x.vorlaufMax = heizwasserMax(x);
+  return x;
+}
+/* So viel ihrer Leistung vom Datenblatt (−7 °C draußen, 35 °C Heizwasser) hat die Wärmepumpe bei Außentemperatur a */
+function leistungsFaktor(p, a) {
+  var kalt = function (t) { return 1 + FEST.leistungJeK / 100 * (t - p.normAussen); };
+  return Math.max(kalt(a) / kalt(-7), 0) * (1 - FEST.leistungJeVL / 100 * (vorlaufBei(p, a) - FEST.vlDatenblatt));
+}
+/* Leistung der Wärmepumpe in W wie im Datenblatt: eingetragen, als Anteil der
+   Heizlast (ohne Kessel die ganze, für die gewünschte Raumtemperatur) oder in
+   einer Hybridanlage so groß, dass sie bis WP_ALLEIN_BIS allein reicht */
+function datenblattLeistung(p, Qn, mitWW) {
+  if (typeof p.wpKw === 'number') return p.wpKw * 1000;
+  if (typeof p.leistung === 'number') return (Qn * p.leistung * (p.soll - p.normAussen) / (SOLL_HAUS - p.normAussen)
+    + (mitWW ? FEST.wwLeistung * p.personen * 1000 : 0)) / leistungsFaktor(p, p.normAussen);
+  return Math.max(bedarfBei(p, Qn, WP_ALLEIN_BIS, mitWW) / leistungsFaktor(p, WP_ALLEIN_BIS), WP_MINDEST * 1000);
+}
+/* größte Heizleistung der Wärmepumpe in W bei Außentemperatur a */
+function leistungBei(p, Qn, a, mitWW) { return datenblattLeistung(p, Qn, mitWW) * leistungsFaktor(p, a); }
 function monat(p, f, mo, opt) {
   opt = opt || {};
   var ns = opt.schritte || SCHRITTE, dt = 1 / ns, NT = 24 * ns;
@@ -2477,7 +2591,7 @@ function monat(p, f, mo, opt) {
   }
 
   var Tww = wwSoll, wwAn = false, TwwStart = null, E = 0, soc = 0, zusatzAn = false, i = -1;
-  var r = { Wel: 0, Wnetz: 0, Wpv: 0, Wbat: 0, Qth: 0, Qww: 0, Www: 0, Qkes: 0, QkesSpitze: 0, Wstab: 0, Wabtau: 0,
+  var r = { Wel: 0, Wnetz: 0, Wpv: 0, Wbat: 0, Qth: 0, Qww: 0, Www: 0, Qkes: 0, QkesSpitze: 0, kesselStd: 0, Wstab: 0, Wabtau: 0,
             kosten: 0, kostenStrom: 0, kostenKessel: 0, kostenSpeicher: 0, Wteuer: 0,
             tmin: 99, kalt: 0, tsum: 0, takt: 0, lauf: 0, ladungen: 0, wwMin: 99, kurven: null, zeiten: tp };
   var leer = function () { return { ti: [], heiz: [], ww: [], stab: [], kessel: [], takt: [], preis: [], ta: [], pvW: [], stufe: [] }; };
@@ -2589,7 +2703,8 @@ function monat(p, f, mo, opt) {
           /* Er läuft weiter, bis die Wärmepumpe wieder allein reicht. */
           if (zusatzAn && th >= grund - FEST.zusatzAus && (rest <= 0 || s > p.soll)) zusatzAn = false;
           if (rest > 0 && zusatzAn) {
-            if (kesselHilft) { Qkes = rest; QkesSpitze = rest; }
+            /* entweder oder: nur solange die Wärmepumpe Warmwasser macht, sonst heizte dann niemand */
+            if (kesselHilft || (sys === 'alt' && Qww > 0)) { Qkes = rest; QkesSpitze = rest; }
             else if (stab && (Qww === 0 || th < grenzA[k])) Qstab = rest;
           }
         }
@@ -2627,7 +2742,7 @@ function monat(p, f, mo, opt) {
         r.Www += elWW * dt / 1000; r.Qww += Qww * dt / 1000; if (Tww < r.wwMin) r.wwMin = Tww;
         r.Wel += e; r.Wnetz += eG; r.Wpv += ePV; r.Wbat += eB;
         r.Qth += Qab * dt / 1000; r.Wstab += Qstab * dt / 1000; r.Qkes += Qkes * dt / 1000;
-        r.QkesSpitze += QkesSpitze * dt / 1000;
+        r.QkesSpitze += QkesSpitze * dt / 1000; if (Qkes > 0) r.kesselStd += dt;
         r.Wabtau += (elHeiz - elOhne) * dt / 1000;
         if (Qwp + Qww > 0) r.lauf += dt;
         if (stufe === 2) r.Wteuer += eG;
@@ -2646,7 +2761,7 @@ function monat(p, f, mo, opt) {
     }
     for (var kn = 1; kn < kvs.length; kn++) r.kurven[kvs[kn]] = kv;          /* derselbe Tag in zwei Rollen */
   }
-  var sums = ['Wel', 'Wnetz', 'Wpv', 'Wbat', 'Qth', 'Qww', 'Www', 'Qkes', 'QkesSpitze', 'Wstab', 'Wabtau',
+  var sums = ['Wel', 'Wnetz', 'Wpv', 'Wbat', 'Qth', 'Qww', 'Www', 'Qkes', 'QkesSpitze', 'kesselStd', 'Wstab', 'Wabtau',
               'kostenStrom', 'kostenKessel', 'kostenSpeicher', 'Wteuer', 'tsum', 'takt', 'lauf', 'ladungen', 'kalt'];
   for (var n = 0; n < sums.length; n++) r[sums[n]] /= W.tage;
   /* Warmwasserspeicher am Ende anders gefüllt als am Anfang: auf gleichen
@@ -2693,7 +2808,7 @@ function sucheHeizlast(wert, ziel, start, genau) {
   return { q: bq, wert: bg + ziel, zuKlein: false, zuGross: ghi < 0 };
 }
 function heizwaermeJahr(p) {
-  var pp = Object.assign({}, p, { hybrid: 'nein', heizstab: 'ja', wpKw: null, leistung: 1 }), s = 0;
+  var pp = Object.assign({}, p, { hybrid: 'nein', heizstab: 'ja', wpKw: null, leistung: 1 }), s = 0;      /* bei der Raumtemperatur p.soll */
   HEIZPERIODE.concat(SOMMER).forEach(function (mo) {
     s += monat(pp, 'T', mo, { ohneWW: true, ohnePV: true }).Qth * mo.tage;
   });
@@ -2701,10 +2816,10 @@ function heizwaermeJahr(p) {
 }
 var _kalibrierCache = {};
 function kalibriere(p, ziel) {
-  var schl = JSON.stringify([ziel, p.vorlauf, p.exponent, p.vorlaufMax, p.normAussen, p.normInnen, p.masse, p.regelzeit,
-    p.raumhoehe, p.gewinne, p.fensterFlaeche / p.flaeche, p.gWert, p.verschattung, p.soll, p.guete, p.copMax, p.modulation, p.cdh, p.startHeizlast]);
+  var schl = JSON.stringify([ziel, p.vorlauf, p.exponent, p.vorlaufGrenze, p.normAussen, p.normInnen, p.masse, p.regelzeit,
+    p.raumhoehe, p.gewinne, p.fensterFlaeche / p.flaeche, p.gWert, p.verschattung, p.guete, p.copMax, p.modulation, p.cdh, p.startHeizlast]);
   if (_kalibrierCache[schl]) return _kalibrierCache[schl];
-  var erg = sucheHeizlast(function (q) { return heizwaermeJahr(Object.assign({}, p, { q: q })); }, ziel, p.startHeizlast, 0.001);
+  var erg = sucheHeizlast(function (q) { return heizwaermeJahr(bei21(p, q)); }, ziel, p.startHeizlast, 0.001);
   erg.spez = erg.wert;
   _kalibrierCache[schl] = erg;
   return erg;
@@ -2714,9 +2829,11 @@ function kalibriere(p, ziel) {
    das Gas oder Öl, das der Kessel daneben verbraucht. Beides zusammen ist
    die Wärme des Hauses mit Warmwasser:
        Strom × Arbeitszahl + Brennstoff × Nutzungsgrad des Kessels.
-   Die Arbeitszahl ist die des Rechners für dieses Haus. Ohne Kessel wird die
-   Heizlast so eingestellt, dass die Wärmepumpe bei gleichmäßiger Fahrweise
-   übers Jahr genau den Zählerstand verbraucht; mit Kessel so, dass die
+   Die Arbeitszahl ist die des Rechners für dieses Haus; mit Kessel die, bei
+   der er wie im Zähler die kältesten Stunden übernimmt (zaehlerJaz). Preise
+   und gewähltes Zusammenspiel ändern die Wärme des Hauses deshalb nicht. Ohne Kessel wird die
+   Heizlast so eingestellt, dass die Wärmepumpe bei gleichmäßiger Fahrweise und
+   21 °C übers Jahr genau den Zählerstand verbraucht; mit Kessel so, dass die
    Wärme des Hauses aufgeht. Wie sich die Wärme auf beide verteilt, rechnet
    das Modell danach selbst.
    Eine eingetragene Solaranlage rechnet mit: Hebt die Wärmepumpe bei
@@ -2730,18 +2847,35 @@ function jahresSummen(p) {
   });
   return s;
 }
+/* Arbeitszahl der Wärmepumpe, wenn der Kessel so viel Wärme liefert wie nach
+   dem Zähler. Je mehr kalte Stunden er übernimmt, desto höher ist sie:
+   gerechnet für fünf Umschalttemperaturen, dazwischen geradlinig. */
+var ZAEHLER_STUFEN = [-99, -2, 2, 6, 10];
+function zaehlerJaz(p, strom, kesselWaerme) {
+  var punkte = ZAEHLER_STUFEN.map(function (u) {
+    var s = jahresSummen(Object.assign({}, p, { hybridArt: 'tpar', umschaltT: u, umschalt: u }));
+    return [s.Qkes / (s.Qth + s.Qww), (s.Qth - s.Qkes + s.Qww) / s.Wel];
+  });
+  var jaz = punkte[0][1];
+  for (var i = 0; i < 20; i++) jaz = stuetz(punkte, kesselWaerme / (strom * jaz + kesselWaerme));
+  return jaz;
+}
 var _zaehlerCache = {};
 function kalibriereZaehler(p, strom, brennstoff) {
   var schl = JSON.stringify([p, strom, brennstoff]);
   if (_zaehlerCache[schl]) return _zaehlerCache[schl];
-  var mit = function (q) { return umschalten(Object.assign({}, p, { q: q })); }, erg;
+  var mit = function (q) { return umschalten(bei21(p, q)); }, erg;
   if (p.hybrid === 'nein') erg = sucheHeizlast(function (q) { return jahresSummen(mit(q)).Wel; }, strom, p.startHeizlast, 0.003);
   else {
-    /* gesucht: Wärme des Modells ÷ Wärme aus den Zählern = 1 */
-    erg = sucheHeizlast(function (q) {
-      var s = jahresSummen(mit(q)), jaz = s.Wel > 0 ? (s.Qth - s.Qkes + s.Qww) / s.Wel : 1;
-      return (s.Qth + s.Qww) / (strom * jaz + brennstoff * p.kesselEta / 100);
-    }, 1, p.startHeizlast, 0.003);
+    /* gesucht: Wärme des Modells = Wärme aus den Zählern; die Arbeitszahl hängt
+       etwas an der Größe des Hauses, deshalb zweimal */
+    var kesselWaerme = brennstoff * p.kesselEta / 100, q = p.startHeizlast, waerme = function (q) { var s = jahresSummen(Object.assign(mit(q), { hybridArt: 'par', umschalt: -99 })); return s.Qth + s.Qww; };
+    for (var lauf = 0; lauf < 2; lauf++) {
+      var jaz = zaehlerJaz(mit(q), strom, kesselWaerme);
+      erg = sucheHeizlast(waerme, strom * jaz + kesselWaerme, q, 0.003);
+      q = erg.q;
+    }
+    erg.jaz = jaz;
   }
   erg.strom = erg.wert;
   erg.spez = heizwaermeJahr(mit(erg.q));
@@ -2788,7 +2922,7 @@ function grundwerte(e) {
   var stoff = p.hybrid === 'oel' ? 'oel' : 'gas';
   p.kesselEta = zahl(e && e.kesselEta, KESSEL_NUTZUNGSGRAD[stoff][p.kessel]);
   p.kesselPreis = stoff === 'oel' ? p.oelPreis * 100 / OEL_KWH : p.gasPreis;      /* ct je kWh Brennstoff */
-  if (p.leistung === null) p.leistung = p.hybrid === 'nein' ? WP_ANTEIL.mono : (p.hybridArt === 'alt' ? WP_ANTEIL.alternativ : WP_ANTEIL.hybrid);
+  if (p.leistung === null && p.hybrid === 'nein') p.leistung = 1;      /* ganze Heizlast; Hybridanlage: siehe datenblattLeistung */
 
   /* Warmwasser */
   var wwJahr = p.personen * p.wwLiter * 365 * WW_WAERME * p.wwSpreizung / 1000;
@@ -2843,6 +2977,7 @@ function grundwerte(e) {
     }
     p.q = ks.q; p.heizwaermeModell = ks.spez; p.heizwaermeZiel = ks.spez;
     p.stromModell = p.hybrid === 'nein' ? ks.strom : null;
+    p.zaehlerJaz = p.hybrid === 'nein' ? null : ks.jaz;                 /* Arbeitszahl, mit der die Zähler umgerechnet sind */
     p.stromZuKlein = ks.zuKlein; p.stromZuGross = ks.zuGross;
   } else {
     heizkreis(p);
@@ -2850,19 +2985,21 @@ function grundwerte(e) {
     p.q = kal.q; p.heizwaermeModell = kal.spez;
     p.verbrauchGross = kal.zuGross;                 /* selbst 400 W/m² Heizlast reichen nicht */
   }
+  /* wärmer oder kühler als 21 °C: dasselbe Haus braucht mehr oder weniger Wärme */
+  if (p.soll !== SOLL_HAUS) p.heizwaermeModell = heizwaermeJahr(p);
   umschalten(p);
-  p.wpKwAuto = leistungBei(Object.assign({}, p, { wpKw: null }), p.q * p.flaeche, -7, p.wwArt !== 'ohne') / 1000;
+  p.wpKwAuto = datenblattLeistung(Object.assign({}, p, { wpKw: null }), p.q * p.flaeche, p.wwArt !== 'ohne') / 1000;
   return p;
 }
 /* Eigene Arbeitszahl: Der Gütegrad der Wärmepumpe wird so eingestellt, dass
-   sie bei gleichmäßiger Fahrweise übers Jahr genau diese Arbeitszahl
-   erreicht. Ohne Eintrag gilt der Gütegrad aus dem Feldtest, und die
+   sie bei gleichmäßiger Fahrweise und 21 °C übers Jahr genau diese Arbeitszahl
+   erreicht; mit Zählerständen einer Hybridanlage im heutigen Betrieb. Ohne Eintrag gilt der Gütegrad aus dem Feldtest, und die
    Arbeitszahl folgt aus Haus und Heizflächen. */
 function parameter(e) {
   var p = grundwerte(e);
   if (typeof p.jazEigen !== 'number') return p;
   for (var i = 0; i < 4; i++) {
-    var s = jahresSummen(p), jaz = s.Wel > 0 ? (s.Qth - s.Qkes + s.Qww) / s.Wel : NaN;
+    var s = p.zaehlerJaz ? null : jahresSummen(umschalten(bei21(p))), jaz = p.zaehlerJaz || (s.Wel > 0 ? (s.Qth - s.Qkes + s.Qww) / s.Wel : NaN);
     if (!(jaz > 0) || Math.abs(jaz / p.jazEigen - 1) < 0.002) break;
     p = grundwerte(Object.assign({}, e, { guete: Math.min(Math.max(p.guete * p.jazEigen / jaz, 0.1), 0.9) }));
   }
@@ -2874,7 +3011,8 @@ function heizkreis(p) {
   p.vorlaufAuto = hf.vorlauf[p.zustandGilt];
   p.exponent = hf.n;
   if (typeof p.vorlauf !== 'number' || !(p.vorlauf > p.normInnen)) p.vorlauf = p.vorlaufAuto;
-  p.vorlaufMax = Math.max(p.vorlaufMax, p.vorlauf);
+  if (p.vorlaufGrenze === undefined) p.vorlaufGrenze = p.vorlaufMax;
+  p.vorlaufMax = heizwasserMax(p);
   p.startHeizlast = ZUSTAENDE[p.zustandGilt].heizlast;
 }
 /* Umschalttemperatur für „entweder oder" (alt) und „bei Kälte Kessel allein"
@@ -2899,7 +3037,7 @@ function umschalten(p) {
 /* ---------------------------------------------------------------------
    11. Heizperiode für alle gewählten Fahrweisen
 --------------------------------------------------------------------- */
-var SUMMEN = ['Wel', 'Wnetz', 'Wpv', 'Wbat', 'Qth', 'Qww', 'Www', 'Qkes', 'QkesSpitze', 'Wstab', 'Wabtau', 'kosten',
+var SUMMEN = ['Wel', 'Wnetz', 'Wpv', 'Wbat', 'Qth', 'Qww', 'Www', 'Qkes', 'QkesSpitze', 'kesselStd', 'Wstab', 'Wabtau', 'kosten',
               'kostenStrom', 'kostenKessel', 'kostenSpeicher', 'Wteuer', 'takt', 'lauf', 'ladungen', 'kalt'];
 /* Eine Fahrweise ist zu kalt, wenn der Raum im ganzen Winter länger als
    KALT_STUNDEN mehr als die Toleranz unter der gewünschten Temperatur liegt. */
@@ -2928,7 +3066,7 @@ function heizperiode(p, mitKurven) {
    Solaranlage in allen zwölf Monaten: Jahresarbeitszahl (Heizung und
    Warmwasser, mit Heizstab) und Aufteilung der Wärme */
 function jahr(p, perT) {
-  var s = { Wel: perT.Wel, Qth: perT.Qth, Qww: perT.Qww, Qkes: perT.Qkes, Wstab: perT.Wstab };
+  var s = { Wel: perT.Wel, Qth: perT.Qth, Qww: perT.Qww, Qkes: perT.Qkes, QkesSpitze: perT.QkesSpitze, kesselStd: perT.kesselStd, Wstab: perT.Wstab };
   SOMMER.forEach(function (mo) {
     var r = monat(p, 'T', mo, {});
     Object.keys(s).forEach(function (k) { s[k] += r[k] * mo.tage; });
@@ -2999,9 +3137,7 @@ function spannen(p, per) {
    und Warmwasser (Mittel eines Tages) reicht.
 --------------------------------------------------------------------- */
 function copBei(p, a) {
-  var Qrel = Math.max((p.normInnen - a) / (p.normInnen - p.normAussen), 0);
-  var VL = p.normInnen + (p.vorlauf - p.normInnen) * Math.pow(Qrel, 1 / p.exponent);
-  var T = VL + FEST.vorlaufZuschlag;
+  var T = vorlaufBei(p, a) + FEST.vorlaufZuschlag;
   var cop = Math.min(p.guete * (T + 273.15) / Math.max(T - a, 5), p.copMax);
   return cop * (1 - Math.min(stuetz(ABTAU, a) / 100, 0.9));
 }
@@ -3011,11 +3147,8 @@ function preisGrenze(p, strompreis) {
   return null;
 }
 function leistungsGrenze(p) {
-  var Qn = p.q * p.flaeche, H = Qn / (p.normInnen - p.normAussen), mitWW = p.wwArt !== 'ohne';
-  for (var a = 20; a >= -20; a -= 0.1) {
-    var bedarf = Math.max(H * (p.soll - a) - p.gewinne * p.flaeche / 24, 0) + (mitWW ? p.wwJahr * 1000 / 8760 : 0);
-    if (leistungBei(p, Qn, a, mitWW) < bedarf) return Math.min(a + 0.1, 20);
-  }
+  var Qn = p.q * p.flaeche, mitWW = p.wwArt !== 'ohne';
+  for (var a = 20; a >= -20; a -= 0.1) if (leistungBei(p, Qn, a, mitWW) < bedarfBei(p, Qn, a, mitWW) - 1) return Math.min(a + 0.1, 20);
   return null;
 }
 function hybridGrenze(p, strompreis) {
@@ -3063,7 +3196,7 @@ function rechne(e, opt) {
   });
   var alleKalt = !guenstigste;                     /* dann ist T nur der Maßstab, keine Empfehlung */
   if (alleKalt) guenstigste = 'T';
-  var best = !ref.zuKalt && ref.kosten - per[guenstigste].kosten < KLEIN_EURO ? 'T' : guenstigste;
+  var best = !ref.zuKalt && Math.round(ref.kosten - per[guenstigste].kosten) < KLEIN_EURO ? 'T' : guenstigste;   /* gerundet wie angezeigt */
   /* mittlerer Strompreis der Heizperiode für die Fahrweise T */
   var preisMittel = ref.Wnetz > 0 ? (ref.kostenStrom - ref.Wpv * p.einspeisung / 100) / ref.Wnetz * 100 : p.festpreis;
   var hyb = p.hybrid === 'nein' ? null : hybridGrenze(p, preisMittel);
@@ -3072,11 +3205,11 @@ function rechne(e, opt) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { rechne: rechne, parameter: parameter, monat: monat, wetter: wetter, heizperiode: heizperiode, aktive: aktive,
+  module.exports = { rechne: rechne, parameter: parameter, monat: monat, wetter: wetter, kalteZeit: kalteZeit, heizperiode: heizperiode, aktive: aktive,
     spannen: spannen, spanneHaus: spanneHaus, spannenAuswerten: spannenAuswerten, SPANNEN_HAEUSER: SPANNEN_HAEUSER, jahr: jahr, jahresSummen: jahresSummen,
-    hybridGrenze: hybridGrenze, preisGrenze: preisGrenze, leistungsGrenze: leistungsGrenze, copBei: copBei, leistungBei: leistungBei,
+    hybridGrenze: hybridGrenze, preisGrenze: preisGrenze, leistungsGrenze: leistungsGrenze, copBei: copBei, vorlaufBei: vorlaufBei, leistungBei: leistungBei,
     auskuehlen: auskuehlen, aufheizWasser: aufheizWasser, tagespreise: tagespreise, VORGABEN: VORGABEN, INTERN: INTERN, FAHRWEISEN: FAHRWEISEN, HEIZPERIODE: HEIZPERIODE, SOMMER: SOMMER,
-    ZUSTAENDE: ZUSTAENDE, HEIZFLAECHEN: HEIZFLAECHEN, BAUWEISEN: BAUWEISEN, FENSTER: FENSTER, HAUSHALT: HAUSHALT, WP_ANTEIL: WP_ANTEIL,
+    ZUSTAENDE: ZUSTAENDE, HEIZFLAECHEN: HEIZFLAECHEN, BAUWEISEN: BAUWEISEN, FENSTER: FENSTER, HAUSHALT: HAUSHALT, WP_ALLEIN_BIS: WP_ALLEIN_BIS, SOLL_HAUS: SOLL_HAUS,
     PREIS: PREIS, BOERSE_MITTEL: BOERSE_MITTEL, BOERSE_PROFIL: BOERSE_PROFIL,
     KESSEL_NUTZUNGSGRAD: KESSEL_NUTZUNGSGRAD, OEL_KWH: OEL_KWH, KLEIN_EURO: KLEIN_EURO, WP_MINDEST: WP_MINDEST, STAND: STAND, FEST: FEST };
 }
@@ -3110,8 +3243,8 @@ function prozVz(v) {
   var g = Math.round(v * 10) / 10;
   return (g > 0 ? '+' : (g < 0 ? '−' : '±')) + nf1.format(Math.abs(g)) + ' %';
 }
-function grad(v) { return nfK.format(v).replace('-', '−') + ' °C'; }
-function grad1(v) { return nf1.format(v).replace('-', '−') + ' °C'; }
+function grad(v) { return nfK.format(v).replace(/^-0$/, '0').replace('-', '−') + '\u00a0°C'; }
+function grad1(v) { return nf1.format(v).replace(/^-0,0$/, '0,0').replace('-', '−') + '\u00a0°C'; }
 function uhr(h) {
   var m = Math.round((h % 24) * 60), hh = Math.floor(m / 60) % 24, mm = m % 60;
   return hh + ':' + (mm < 10 ? '0' : '') + mm;
@@ -3208,7 +3341,12 @@ function kreislaeufe(p) {
 }
 function kesselName(p) { return p.hybrid === 'oel' ? 'Ölkessel' : 'Gaskessel'; }
 function stoffName(p) { return p.hybrid === 'oel' ? 'Öl' : 'Gas'; }
-function brennstoffMenge(p, kw) { return p.hybrid === 'oel' ? liter(kw / OEL_KWH) : kwh(kw); }
+function brennstoffMenge(p, kw) {
+  var menge = p.hybrid === 'oel' ? kw / OEL_KWH : kw;
+  return menge > 0 && menge < 0.5 ? 'weniger als 1 ' + (p.hybrid === 'oel' ? 'Liter' : 'kWh') : (p.hybrid === 'oel' ? liter(menge) : kwh(menge));
+}
+/* Arbeitszahl; ohne nennenswerten Strom gibt es keine */
+function jazText(j) { return j.Wel >= 1 ? nf1.format(j.jaz) : '–'; }
 
 /* teure Zeiten in Worten */
 function teuerText(p) {
@@ -3370,28 +3508,56 @@ function balkenZeigen() {
   }).join('');
 }
 
+/* Anteile in ganzen Prozent, zusammen 100; ein kleiner Anteil ist nie 0, der große daneben nie 100 % */
+function anteilText(kessel, wp) {
+  if (kessel <= 0) return wp ? '100 %' : '0 %';
+  if (kessel >= 100) return wp ? '0 %' : '100 %';
+  if (kessel < 1) return wp ? 'über 99 %' : 'unter 1 %';
+  if (kessel > 99) return wp ? 'unter 1 %' : 'über 99 %';
+  return (wp ? 100 - Math.round(kessel) : Math.round(kessel)) + ' %';
+}
+function tageText(n) { return n === 1 ? 'an einem Tag' : 'an ' + nf0.format(n) + ' Tagen'; }
+function stundenText(n) { return n < 1 ? 'weniger als eine Stunde' : (Math.round(n) === 1 ? 'eine Stunde' : nf0.format(n) + ' Stunden'); }
+/* Wie oft es im gerechneten Winter so kalt ist; Stunden nur, wenn der Kessel dann genau so lange läuft */
+function soKalt(grenze, mitStunden) {
+  var k = kalteZeit(grenze);
+  return k.stunden ? 'So kalt ist es im gerechneten Winter ' + tageText(k.tage) + (mitStunden ? ', zusammen ' + stundenText(k.stunden) : '') + '.' : 'So kalt wird es im gerechneten Winter nie.';
+}
 /* Hybridanlage: Wer heizt wie viel? */
 function teilungZeigen() {
   var p = R.p, j = R.jahr, box = $('teilung');
   box.hidden = p.hybrid === 'nein';
   if (box.hidden) return;
-  var h = R.hybrid, kn = kesselName(p), sn = stoffName(p), aWP = j.wp / j.waerme * 100, aK = j.Qkes / j.waerme * 100;
+  var h = R.hybrid, kn = kesselName(p), sn = stoffName(p), laeuft = j.Qkes >= 0.5, aK = laeuft ? j.Qkes / j.waerme * 100 : 0, aWP = 100 - aK;
   var wechselnd = p.tarifArt === 'dyn' || p.modul3 === 'ja', feste = p.hybridArt === 'alt' || p.hybridArt === 'tpar';
-  $('teilBalken').innerHTML = '<span class="tb-wp" style="flex-grow:' + Math.max(aWP, 0.01).toFixed(2) + '">' + (aWP >= 12 ? nf0.format(aWP) + ' %' : '') + '</span>'
-    + '<span class="tb-kessel" style="flex-grow:' + Math.max(aK, 0.01).toFixed(2) + '">' + (aK >= 12 ? nf0.format(aK) + ' %' : '') + '</span>';
-  $('teilText').innerHTML = '<span class="tb-leg"><i class="tb-wp"></i><b>Wärmepumpe ' + nf0.format(aWP) + ' %</b> ' + kwh(j.wp) + ' Wärme aus ' + kwh(j.Wel) + ' Strom</span>'
-    + '<span class="tb-leg"><i class="tb-kessel"></i><b>' + kn + ' ' + nf0.format(aK) + ' %</b> ' + kwh(j.Qkes) + ' Wärme aus ' + brennstoffMenge(p, j.brennstoff) + ' ' + sn + '</span>';
+  $('teilBalken').innerHTML = '<span class="tb-wp" style="flex-grow:' + Math.max(aWP, 0.01).toFixed(2) + '">' + (aWP >= 12 ? anteilText(aK, true) : '') + '</span>'
+    + '<span class="tb-kessel" style="flex-grow:' + Math.max(aK, 0.01).toFixed(2) + '">' + (aK >= 12 ? anteilText(aK) : '') + '</span>';
+  $('teilText').innerHTML = '<span class="tb-leg"><i class="tb-wp"></i><b>Wärmepumpe ' + anteilText(aK, true) + '</b> ' + (j.Wel >= 1 ? kwh(j.wp) + ' Wärme aus ' + kwh(j.Wel) + ' Strom, Arbeitszahl ' + jazText(j) : 'läuft im gerechneten Winter nicht') + '</span>'
+    + '<span class="tb-leg"><i class="tb-kessel"></i><b>' + kn + ' ' + anteilText(aK) + '</b> ' + (laeuft ? kwh(j.Qkes) + ' Wärme aus ' + brennstoffMenge(p, j.brennstoff) + ' ' + sn + ', läuft ' + stundenText(j.kesselStd) + ' im Jahr'
+      : 'läuft im gerechneten Winter nicht') + '</span>';
   var woher = [];
   if (feste) woher.push(p.umschalt <= -50 ? 'Der ' + kn + ' ist bei Ihren Preisen nie günstiger; allein heizt er deshalb nicht.'
-    : 'Unter <b>' + grad(p.umschalt) + '</b> draußen heizt nur der ' + kn + '.');
-  else if (p.hybridArt === 'auto') woher.push(h.umschalt === null ? 'Bei Ihren Preisen heizt die Wärmepumpe immer günstiger als der ' + kn + '.'
-    : (wechselnd ? 'Beim mittleren Strompreis heizt der ' : 'Der ' + '') + (wechselnd ? kn + ' unter etwa ' : kn + ' heizt unter etwa ') + '<b>' + grad(h.umschalt) + '</b> günstiger als die Wärmepumpe' + (wechselnd ? ', in teuren Stunden schon bei milderem Wetter.' : '. So kalt wird es im gerechneten Winter ' + (h.umschalt < -6.1 ? 'nie.' : 'an einigen Tagen.')));
-  if (h.leistung !== null && p.hybridArt !== 'alt') woher.push('Unter <b>' + grad(Math.round(h.leistung)) + '</b> reicht die Leistung der Wärmepumpe (' + nf1.format(p.wpKw === null ? p.wpKwAuto : p.wpKw) + ' kW bei −7 °C) allein nicht mehr. Dann hilft der ' + kn + ' mit.');
-  woher.push('Tragen Sie unter „Genauer einstellen“ die Leistung Ihrer Wärmepumpe ein, wird die Aufteilung genauer.');
+    : 'Unter <b>' + grad(p.umschalt) + '</b> draußen heizt nur der ' + kn + '. ' + soKalt(p.umschalt, true));
+  else if (p.hybridArt === 'auto') woher.push(h.umschalt === null ? (wechselnd ? 'Beim mittleren Strompreis heizt die Wärmepumpe bei jedem Wetter günstiger als der ' + kn + '; in teuren Stunden kann es anders sein.' : 'Bei Ihren Preisen heizt die Wärmepumpe immer günstiger als der ' + kn + '.')
+    : (wechselnd ? 'Beim mittleren Strompreis heizt der ' : 'Der ' + '') + (wechselnd ? kn + ' unter etwa ' : kn + ' heizt unter etwa ') + '<b>' + grad(h.umschalt) + '</b> günstiger als die Wärmepumpe' + (wechselnd ? ', in teuren Stunden schon bei milderem Wetter.' : '. ' + soKalt(h.umschalt)));
+  /* Heizt der Kessel dort ohnehin schon allein, sagt die Leistungsgrenze nichts mehr */
+  var allein = feste ? p.umschalt : (p.hybridArt === 'auto' && !wechselnd && h.umschalt !== null ? h.umschalt : -99);
+  var grenze = h.leistung === null ? null : Math.round(h.leistung);
+  if (p.hybridArt === 'par' && !laeuft) woher.push('Die Wärmepumpe reicht im gerechneten Winter allein.');
+  else if (laeuft && p.hybridArt !== 'alt' && (grenze === null || !kalteZeit(grenze).stunden)) { if (j.QkesSpitze > 0.5) woher.push('Der ' + kn + ' hilft nur kurz, wenn die Wärmepumpe an kalten Tagen Warmwasser macht.'); }
+  else if (laeuft && p.hybridArt !== 'alt' && grenze > allein) woher.push('Unter <b>' + grad(grenze) + '</b> reicht die Leistung der Wärmepumpe (' + nf1.format(p.wpKw === null ? p.wpKwAuto : p.wpKw)
+    + ' kW bei ' + grad(-7) + ') allein nicht mehr. Dann hilft der ' + kn + ' mit.' + (wechselnd || p.hybridArt === 'par' ? ' ' + soKalt(grenze) : ''));
+  var k5 = kalteZeit(-5), k10 = kalteZeit(-10);
+  woher.push('Gerechnet ist ein durchschnittlicher Winter in Worms: ' + tageText(k5.tage).replace('an', 'An') + ' wird es kälter als ' + grad(-5) + ', ' + tageText(k10.tage) + ' kälter als ' + grad(-10) + '.' + (laeuft ? ' In einem strengeren Winter läuft der ' + kn + ' länger.' : ''));
+  if (typeof p.jazEigen === 'number' && p.waermeWeg !== 'strom' && !(feste && typeof p.umschaltT === 'number')) woher.push('<b>Ihre Arbeitszahl ' + nf1.format(p.jazEigen) + ':</b> Hat bei Kälte bisher der ' + kn + ' geheizt, fehlen darin die kalten Stunden. '
+    + (feste ? 'Tragen Sie dann oben noch die Umschalttemperatur Ihrer Regelung ein. ' : 'Wählen Sie dann oben „Kessel hilft, bei Kälte allein“ und tragen Sie die Umschalttemperatur Ihrer Regelung ein. ')
+    + 'Sonst rechnet der Rechner die Wärmepumpe bei Kälte zu gut.');
+  if (p.wpKw === null) woher.push('Tragen Sie unter „Genauer einstellen“ die Leistung Ihrer Wärmepumpe ein, wird die Aufteilung genauer.');
   if (p.waermeWeg === 'strom') {
     var ist = p.kesselVerbrauch, soll = j.brennstoff;
-    woher.unshift(ist > soll * 1.15 + 100 ? '<b>Ihr Kessel verbraucht heute ' + brennstoffMenge(p, ist) + ' ' + sn + ', nach dieser Rechnung wären es ' + brennstoffMenge(p, soll) + '.</b> Prüfen Sie, ab wann Ihre Regelung den Kessel einschaltet.'
-      : 'Ihre Zählerstände (' + kwh(p.wpStrom) + ' Strom, ' + brennstoffMenge(p, ist) + ' ' + sn + ') bestimmen, wie viel Wärme das Haus braucht. Die Aufteilung rechnet der Rechner neu.');
+    woher.unshift(p.soll === SOLL_HAUS && ist > soll * 1.15 + 100 ? '<b>Ihr Kessel verbraucht heute ' + brennstoffMenge(p, ist) + ' ' + sn + ', nach dieser Rechnung wären es ' + brennstoffMenge(p, soll) + '.</b> Prüfen Sie, ab wann Ihre Regelung den Kessel einschaltet.'
+      : 'Ihre Zählerstände (' + kwh(p.wpStrom) + ' Strom, ' + brennstoffMenge(p, ist) + ' ' + sn + ') bestimmen, wie viel Wärme das Haus bei ' + grad(SOLL_HAUS) + ' braucht. Die Aufteilung rechnet der Rechner neu.');
+    if (typeof p.jazEigen === 'number' && Math.abs(j.jaz - p.jazEigen) >= 0.05) woher.push('Ihre Arbeitszahl ' + nf1.format(p.jazEigen) + ' gilt für den heutigen Betrieb. So wie oben gewählt, kommt die Wärmepumpe auf ' + nf1.format(j.jaz) + '.');
   }
   $('teilWoher').innerHTML = woher.map(function (t) { return '<li>' + t + '</li>'; }).join('');
 }
@@ -3401,14 +3567,16 @@ function kachelnZeigen() {
   $('k_waerme').textContent = kwh(j.waerme);
   var woraus = p.waermeWeg === 'zustand' ? '' : p.waermeWeg === 'strom' ? (p.hybrid === 'nein' ? 'Berechnet aus dem Strom Ihrer Wärmepumpe. ' : 'Berechnet aus Strom und ' + stoffName(p) + ' zusammen. ')
     : 'Berechnet aus Ihrem früheren ' + (p.waermeWeg === 'oel' ? 'Ölverbrauch' : 'Gasverbrauch') + '. ';
+  if (p.soll !== SOLL_HAUS) woraus = 'Bei ' + grad(SOLL_HAUS) + ' im Haus wären es ' + nf0.format(p.heizwaermeZiel) + ' kWh je m². ' + woraus;
   $('k_waerme_x').textContent = 'im Jahr: ' + kwh(j.Qth) + ' für die Heizung (' + nf0.format(p.heizwaermeModell) + ' kWh je m²)'
     + (ww ? ' und ' + kwh(j.Qww) + ' für das Warmwasser (mit den Verlusten des Speichers). ' : '. ') + woraus
     + (p.hybrid === 'nein' ? '' : 'Wärmepumpe und ' + kesselName(p) + ' liefern sie gemeinsam.');
   $('k_strom').textContent = kwh(b.Wel);
   $('k_strom_x').textContent = 'braucht die Wärmepumpe von Oktober bis April' + (b.Wpv + b.Wbat > 0.5 ? ', davon ' + kwh(b.Wpv + b.Wbat) + ' vom eigenen Dach' : '')
     + (b.Wstab > 0.5 ? ', davon ' + kwh(b.Wstab) + ' im Heizstab' : '') + '. Gleichmäßig geheizt übers ganze Jahr: ' + kwh(j.Wel) + '.';
-  $('k_jaz').textContent = nf1.format(j.jaz);
-  $('k_jaz_x').textContent = 'So viele kWh Wärme macht die Wärmepumpe im Mittel des Jahres aus einer kWh Strom. In einem großen Feldtest waren es 3,4.';
+  $('k_jaz').textContent = jazText(j);
+  $('k_jaz_x').textContent = 'So viele kWh Wärme macht die Wärmepumpe im Mittel des Jahres aus einer kWh Strom. ' + (p.hybrid === 'nein' ? '' : 'Die Wärme vom ' + kesselName(p) + ' zählt nicht mit. ')
+    + 'In einem großen Feldtest waren es 3,4.';
   /* Woraus sich die Kosten zusammensetzen */
   var pvKosten = b.Wpv * p.einspeisung / 100, teile = ['Strom aus dem Netz ' + eur(b.kostenStrom - pvKosten) + ' (im Mittel ' + nf2.format(R.preisMittel) + ' ct je kWh)'];
   if (pvKosten > 0.5) teile.push('eigener Solarstrom ' + eur(pvKosten) + ' (die Einspeisevergütung, die Sie dafür nicht bekommen)');
@@ -3424,7 +3592,7 @@ function hinweiseZeigen() {
     if (per[f.id].zuKalt) hw += kasten('Zu kalt:', 'Bei „' + f.name + '“ ist es im Winter ' + stunden(per[f.id].kalt) + ' kühler als gewünscht. Diese Fahrweise wird nicht empfohlen.', ' stop');
   });
   if (p.hybrid === 'nein' && per[R.best].Wstab > 0.5) hw += kasten('Heizstab:', 'An kalten Tagen hilft der Heizstab mit ' + kwh(per[R.best].Wstab) + ' Strom'
-    + (R.grenzeLeistung !== null ? ', etwa unter ' + grad(Math.round(R.grenzeLeistung)) + ' draußen' : '') + '.');
+    + (R.grenzeLeistung !== null && kalteZeit(Math.round(R.grenzeLeistung)).stunden ? ', etwa unter ' + grad(Math.round(R.grenzeLeistung)) + ' draußen' : '') + '.');
   if (p.waermeWeg === 'strom' && p.stromZuKlein) hw += kasten('Zählerstände prüfen:', 'Die eingetragenen ' + kwh(p.wpStrom)
     + (p.hybrid === 'nein' ? '' : ' Strom und ' + brennstoffMenge(p, p.kesselVerbrauch) + ' ' + stoffName(p)) + ' reichen kaum für das Warmwasser. Bitte prüfen, ob sie für zwölf Monate gelten.', ' stop');
   if (p.waermeWeg === 'strom' && p.stromZuGross) hw += kasten('Zählerstände prüfen:', 'So viel Energie kann ein Haus mit ' + nf0.format(p.flaeche)
@@ -3446,16 +3614,19 @@ function aktualisieren(e, nachEingabe) {
   haeuser = [];
 
   /* Automatikanzeigen */
-  var anz = { vorlauf: nf0.format(p.vorlaufAuto) + ' °C', haushalt: kwh(p.haushaltAuto), wpKw: nf1.format(p.wpKwAuto) + ' kW', jazEigen: nf1.format(R.jahr.jaz),
+  var anz = { vorlauf: nf0.format(p.vorlaufAuto) + ' °C', haushalt: kwh(p.haushaltAuto), wpKw: nf1.format(p.wpKwAuto) + ' kW', jazEigen: jazText(R.jahr),
               umschaltT: p.umschalt <= -50 ? 'nie, der Kessel ist nicht günstiger' : grad(p.umschalt) };
-  var roh = { vorlauf: p.vorlaufAuto, haushalt: p.haushaltAuto, wpKw: Math.round(p.wpKwAuto * 2) / 2, jazEigen: Math.round(R.jahr.jaz * 10) / 10,
-              umschaltT: p.umschalt <= -50 ? -10 : p.umschalt };
+  var roh = { vorlauf: p.vorlaufAuto, haushalt: p.haushaltAuto, wpKw: Math.round(p.wpKwAuto * 2) / 2, jazEigen: R.jahr.Wel >= 1 ? Math.round(R.jahr.jaz * 10) / 10 : '',
+              umschaltT: p.umschalt <= -50 ? -15 : p.umschalt };      /* so kalt wird es nie */
   AUTOFELDER.forEach(function (k) {
     var a = $('a_' + k); if (a) a.querySelector('.zahl').textContent = anz[k];
     var el = F(k); if (el && !istAuto(k) && el.value.trim() === '') el.value = roh[k];
   });
   kreislaeufe(p);
   Object.keys(BAUWEISEN).forEach(function (k) { $('bw_' + k).textContent = 'rund ' + nf0.format(auskuehlen(p, BAUWEISEN[k])) + ' Grad'; });
+  [[-7, 'm7'], [0, '0'], [5, '5'], [10, '10']].forEach(function (x) {
+    $('hw_' + x[1]).textContent = nf0.format(vorlaufBei(p, x[0])) + '\u00a0°C'; $('cop_' + x[1]).textContent = nf1.format(copBei(p, x[0]));
+  });
   [2, 4, 8].forEach(function (h) { $('az_' + h).textContent = 'rund ' + nf0.format(aufheizWasser(p, h)) + ' °C'; });
 
   spannenZeigen();
@@ -3524,7 +3695,7 @@ var FB = { heiz: '#D9822B', ww: '#2E6FD8', stab: '#B4402D', kessel: '#7D5BA6', r
 function tagesauswahl() {
   var sel = $('kw_fahrweise'), alt = sel.dataset.eigen === '1' ? sel.value : '', L = R.liste;
   if (!L.some(function (f) { return f.id === alt; })) { alt = R.best; sel.dataset.eigen = ''; }
-  sel.innerHTML = L.map(function (f) { return '<option value="' + f.id + '"' + (f.id === alt ? ' selected' : '') + '>' + f.name + '</option>'; }).join('');
+  sel.innerHTML = L.map(function (f) { return '<option value="' + f.id + '"' + (f.id === alt ? ' selected' : '') + '>' + f.kurz + '</option>'; }).join('');
 }
 /* Maße der Grafiken: auf schmalen Geräten weniger Breite, damit die Schrift lesbar bleibt */
 var KW = 760, LI = 52, RE = 14;
