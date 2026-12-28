@@ -544,6 +544,14 @@ svg.kurve .marke.auf{fill:#3B2406}
 .st-aus{fill:#E7EEEA;background:#E7EEEA}
 svg.kurve .band-nt,.flaeche.band-nt{fill:#E3F1E4;background:#CFE7D2}
 svg.kurve .band-ht,.flaeche.band-ht{fill:#F8DDD8;background:#F8DDD8}
+/* Leiste mit den Tarifzeiten oben in jeder Grafik: NT, Normaltarif, HT */
+.tarif-nt{fill:#A9D8B1;background:#A9D8B1}
+.tarif-ht{fill:#EFA79B;background:#EFA79B}
+.tarif-st{fill:#E3E8EC;background:#E3E8EC}
+.tarif-text{font-size:13px;font-weight:700;fill:#33434C}
+.tarif-text.nt{fill:#0F4A2A}
+.tarif-text.ht{fill:#7A1C10}
+.kw-summe{font-size:.95rem;margin:.5rem 0 0}
 svg.kurve .fadenkreuz{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}
 svg.kurve .fangflaeche{fill:transparent;cursor:crosshair;touch-action:pan-y}
 .kurventip{position:absolute;top:2.4rem;z-index:5;width:max-content;max-width:16rem;background:#fff;border:1px solid var(--line);
@@ -1694,7 +1702,8 @@ fieldset{min-width:0}
     </select></span>
     <span><label for="kw_tag">Wetter</label>
     <select id="kw_tag" class="kurvenwahl">
-      <option value="kalt" selected>kältester Tag</option>
+      <option value="mittel" selected>normaler Tag</option>
+      <option value="kalt">kältester Tag</option>
       <option value="sonnig">sonniger Tag</option>
       <option value="trueb">trüber Tag</option>
     </select></span>
@@ -1703,10 +1712,12 @@ fieldset{min-width:0}
   </div>
   <p class="kw-wetter" id="kw_wetter"></p>
   <div class="kw-legende" id="kw_legende"></div>
-  <div class="kurvenbox"><h4>Wann läuft die Wärmepumpe und wofür?</h4>
+  <p class="kw-legende kw-tarif" id="kw_tarif"></p>
+  <div class="kurvenbox"><h4 id="kw_h_streifen">Wann läuft die Wärmepumpe und wofür?</h4>
     <div id="kw_streifen"></div></div>
   <div class="kurvenbox"><h4 id="kw_h_leistung">Strom der Wärmepumpe in kW</h4>
-    <div id="kw_leistung"></div><div class="kurventip" id="kw_leistung_tip" hidden></div></div>
+    <div id="kw_leistung"></div><div class="kurventip" id="kw_leistung_tip" hidden></div>
+    <p class="kw-summe" id="kw_summe"></p></div>
   <div class="laufzeit" id="laufzeit">
     <h4>So läuft die Wärmepumpe länger am Stück</h4>
     <p id="laufText"></p>
@@ -1745,7 +1756,7 @@ fieldset{min-width:0}
         2 Tagen kälter als −10 °C; die kälteste Stunde hat −11 °C. Jeder Winter ist anders. Eine Kältewelle von einer Woche
         kommt nicht vor.</li>
         <li><strong>Kleine Unterschiede entscheiden nichts.</strong> Ist der Winter ein Grad wärmer oder kälter oder
-        entwickelt sich der Börsenpreis anders, verschieben sich die Abstände zwischen den Fahrweisen um bis zu 11 €.
+        entwickelt sich der Börsenpreis anders, verschieben sich die Abstände zwischen den Fahrweisen um bis zu 10 €.
         Deshalb empfiehlt der Rechner eine Fahrweise erst, wenn sie mindestens 15 € spart.</li>
         <li><strong>Die Börsenpreise sind Mittelwerte je Monat und Stunde.</strong> Ein besonders teurer Börsentag kommt
         nicht vor. Auch dass der Strom an sonnigen Tagen mittags oft billiger ist als an trüben, ist nicht enthalten.</li>
@@ -1776,7 +1787,7 @@ fieldset{min-width:0}
         <li><strong>Nachmittags Wärme im Haus speichern:</strong> Die Räume werden wärmer, wenn es draußen am wärmsten ist und
         oft die Sonne scheint. Wände, Decken und Möbel geben die Wärme am Abend wieder ab. Das geht bei jedem Tarif.</li>
         <li><strong>In teuren Stunden pausieren:</strong> Die Wärmepumpe macht Pause, solange der Strom am teuersten ist.
-        Ist der Raum um ein halbes Grad abgekühlt, heizt sie weiter. Diese Fahrweise gibt es nur bei Tarifen mit teuren Stunden.</li>
+        Ist der Raum um etwa 0,3 Grad abgekühlt, heizt sie weiter. Diese Fahrweise gibt es nur bei Tarifen mit teuren Stunden.</li>
         <li><strong>Vor teuren Stunden Wärme im Heizungs-Puffer speichern:</strong> Nicht die Räume, sondern das Heizwasser
         im Puffer wird vorher wärmer. Es heizt das Haus in der teuren Zeit. Mit einer Solaranlage darf bei viel Sonne auch
         der Raum ein Grad wärmer werden. Diese Fahrweise gibt es nur mit einem
@@ -1841,7 +1852,7 @@ fieldset{min-width:0}
         <li><strong>Nach dem Preis:</strong> Eine Kilowattstunde Wärme aus dem Gaskessel kostet Gaspreis geteilt durch
         Nutzungsgrad, zum Beispiel 11,5 ct ÷ 90 % = 12,8 ct. Bei der Wärmepumpe ist es Strompreis geteilt durch
         Leistungszahl. Kostet der Strom 30,2 ct, ist sie günstiger, solange sie aus einer Kilowattstunde Strom mehr als
-        2,4 Kilowattstunden Wärme macht. In einem teilsanierten Haus mit Heizkörpern schafft sie das bis etwa −6 °C.</li>
+        2,4 Kilowattstunden Wärme macht. In einem teilsanierten Haus mit Heizkörpern schafft sie das bis etwa −6,5 °C.</li>
         <li><strong>Nach der Größe:</strong> Je kälter es ist, desto mehr Wärme braucht das Haus und desto weniger liefert
         die Wärmepumpe. Eine kleine Wärmepumpe braucht deshalb früher Hilfe. Ohne Ihren Eintrag rechnet der Rechner mit
         einer, die Haus und Warmwasser bis −7 °C allein schafft, mindestens mit 4 kW.</li>
@@ -1865,9 +1876,9 @@ fieldset{min-width:0}
         <li><strong>Der Rechner hält den Speicher auf 48 °C.</strong> Jedes Grad mehr kostet Strom.</li>
         <li><strong>So viel Strom braucht das warme Wasser:</strong> Es muss das ganze Jahr gleich heiß werden. Aus einer
         Kilowattstunde Strom macht die Wärmepumpe dabei im Januar rund 2,6 Kilowattstunden Wärme, von Mai bis September 4,4,
-        im Mittel des Jahres 3,4. Jede Person mehr kostet rund 150 kWh Strom im Jahr.</li>
+        im Mittel des Jahres 3,5. Jede Person mehr kostet rund 145 kWh Strom im Jahr.</li>
         <li><strong>Mehr Personen senken die Jahresarbeitszahl</strong> nur, wenn die Heizung selbst mit kühlem Heizwasser
-        auskommt: in einem Neubau mit Fußbodenheizung von 4,4 (eine Person) auf 4,0 (sechs Personen). Mit Heizkörpern
+        auskommt: in einem Neubau mit Fußbodenheizung von 4,3 (eine Person) auf 4,1 (sechs Personen). Mit Heizkörpern
         in einem teilsanierten Haus bleibt sie bei 3,4.</li>
         <li><strong>In Ein- und Zweifamilienhäusern sind 60 °C am Austritt des Speichers eine Empfehlung, keine
         Pflicht.</strong> Eine Pflicht zur Untersuchung auf Legionellen nennt die Trinkwasserverordnung erst, wenn alles
@@ -1876,6 +1887,8 @@ fieldset{min-width:0}
         oder öffentlichen Tätigkeit, und die Anlage liegt nicht in einem Ein- oder Zweifamilienhaus (§ 31 Absatz 1).</li>
         <li><strong>Mit einer Frischwasserstation</strong> steht im Warmwasser-Puffer Heizwasser. Das Trinkwasser wird erst
         beim Öffnen des Hahns erwärmt.</li>
+        <li><strong>Nachts kein Warmwasser:</strong> Draußen ist es dann am kältesten. Von Ihrer Uhrzeit bei „Nachts kühler ab“ bis
+        „Morgens wieder warm um“ lädt der Rechner nur nach, wenn der Speicher unter 40 °C fällt.</li>
         <li><strong>Feste Zeiten:</strong> Lädt die Wärmepumpe das Warmwasser nur zweimal am Tag, läuft sie länger am Stück.
         Ab vier Personen kann der Speicher über Nacht zu kühl werden; der Rechner meldet das.</li>
       </ul>
@@ -1908,8 +1921,14 @@ fieldset{min-width:0}
         <li><strong>Abtauen:</strong> Bei feuchter Kälte vereist das Außengerät und muss abtauen. Zwischen 0 und 5 °C macht die
         Wärmepumpe deshalb aus derselben Menge Strom bis zu 12,5 % weniger Wärme. Strenge Kälte ist trockener; dann ist der
         Verlust kleiner.</li>
-        <li><strong>Ein- und Ausschalten:</strong> Weniger als ein Viertel ihrer Leistung kann die Wärmepumpe nicht liefern.
-        Braucht das Haus noch weniger, schaltet sie ein und aus. Das kostet etwas mehr Strom.</li>
+        <li><strong>Heizphasen:</strong> Gerechnet wird, wie viel Wärme das Haus in jedem Augenblick braucht. Die Grafik „Ein Tag im
+        Verlauf“ zeigt, wie die Wärmepumpe sie liefert: in Phasen von rund eineinhalb Stunden mit etwa drei Vierteln ihrer
+        Leistung. Das ist eine Annahme des Netzwerks aus der Praxis. Ihre Anlage kann kürzer oder länger am Stück laufen.</li>
+        <li><strong>Nach einer Absenkung</strong> bleibt die Heizung aus, bis der Raum auf die niedrigere Temperatur abgekühlt
+        ist. Das dauert Stunden: in einem teilsanierten Haus mittlerer Bauweise von 21 auf 19 °C rund 2 Stunden bei −3 °C
+        draußen und 3 Stunden bei 5 °C.</li>
+        <li><strong>Ein- und Ausschalten:</strong> Auf weniger als etwa 30 % der Leistung, die sie bei diesem Wetter hat, kann die
+        Wärmepumpe nicht herunterregeln. Braucht das Haus noch weniger, schaltet sie ein und aus. Das kostet etwas mehr Strom.</li>
         <li><strong>Leistung:</strong> Je Grad wärmer draußen liefert die Wärmepumpe 2,5 % mehr Wärme. Ist das Heizwasser
         ein Grad wärmer, liefert sie 0,25 % weniger. Heizt sie allein, kommen für das
         Warmwasser 0,25 kW je Person hinzu.</li>
@@ -2007,6 +2026,8 @@ fieldset{min-width:0}
         etwas darunter, weil er auf den Feldtest abgestimmt ist und das Abtauen mitrechnet. Rechner mit Prüfstandswerten nennen
         höhere Jahresarbeitszahlen: der JAZ-Rechner des Bundesverbands Wärmepumpe bei 55 °C zum Beispiel 4,1 bis 4,2 (drei
         Geräte).</li>
+        <li><strong>Kleinste Leistung 30 %:</strong> technisches Datenblatt einer Baureihe mit vier Größen, kleinste und größte
+        Heizleistung bei −7, 2 und 7 °C draußen: 24 bis 44 %, im Mittel 32 %.</li>
         <li><strong>Weniger Leistung bei wärmerem Heizwasser:</strong> Bei 55 °C liefern Luft-Wasser-Wärmepumpen im Mittel 5 %
         weniger als bei 35 °C. Ausgewertet sind die Nennleistungen von rund 1.700 geregelten Geräten mit 4 bis 16 kW aus der
         Datenbank des europäischen Prüfzeichens Keymark, aufbereitet vom Forschungszentrum Jülich. Viel stärker wirkt
@@ -2161,7 +2182,8 @@ if (typeof module !== 'undefined' && module.exports) {
   var DATEN = require('./daten.js'), WETTERJAHR = DATEN.WETTERJAHR, BOERSE_PROFIL = DATEN.BOERSE_PROFIL;
 }
 /* Stundenreihe eines Monats: Sonnenstrom in Watt je kWp und Lufttemperatur,
-   beide auf die Monatswerte oben gebracht; dazu drei Tage für die Kurven: der
+   beide auf die Monatswerte oben gebracht; dazu vier Tage für die Kurven: ein
+   durchschnittlicher (Temperatur und Sonne am nächsten am Monatsmittel), der
    kälteste, ein sonniger und ein trüber (85 bzw. 15 % der Tage haben weniger
    Sonne). */
 var TAG_SONNIG = 0.85, TAG_TRUEB = 0.15;
@@ -2191,7 +2213,10 @@ function wetter(mo) {
   }
   var rang = summe.slice().sort(function (a, b) { return a.sonne - b.sonne; });
   var nimm = function (q) { return rang[Math.round(q * (tage - 1))]; };
+  var streu = function (feld, m) { return Math.sqrt(summe.reduce(function (s, x) { return s + Math.pow(x[feld] - m, 2); }, 0) / tage) || 1; };
+  var sT = streu('mittel', mo.t), sP = streu('sonne', mo.pv), abstand = function (x) { return Math.pow((x.mittel - mo.t) / sT, 2) + Math.pow((x.sonne - mo.pv) / sP, 2); };
   return (_wetter[mo.m] = { pv: pv, ta: ta, tage: tage, sonnig: nimm(TAG_SONNIG), trueb: nimm(TAG_TRUEB),
+    mittel: summe.slice().sort(function (a, b) { return abstand(a) - abstand(b); })[0],
     kalt: summe.slice().sort(function (a, b) { return a.mittel - b.mittel; })[0], alle: summe });
 }
 /* So kalt ist es im gerechneten Winter: Tage mit einer Stunde unter der Grenze
@@ -2312,7 +2337,10 @@ var FEST = {
   wwNotTemp: 40,                   /* °C: darunter lädt der Speicher auch im Hochlastfenster */
   tagVon: 7, tagBis: 22,           /* Uhr: Tageszeit für die Anzeige der tiefsten Raumtemperatur */
   toleranz: 0.5,                   /* K: so weit darf der Raum vom Sollwert abweichen */
-  pause: 0.4,                      /* K: so weit kühlt der Raum in der teuren Zeit ab, bevor wieder geheizt wird */
+  pause: 0.25,                     /* K: so weit kühlt der Raum in der teuren Zeit ab, bevor wieder geheizt wird */
+  phaseStunden: 1.5, phaseLeistung: 0.75, /* Heizphasen in der Grafik: so lange, mit diesem Teil der Leistung */
+  wwNachts: false,                 /* nachts kein Warmwasser, außer der Speicher ist unter wwNotTemp */
+  zuWarm: 0.1,                     /* K über Soll: so lange bleibt die Heizung aus (Thermostate zu) */
   zusatzEin: 0.3, zusatzAus: 0.1,  /* K unter Soll: Heizstab oder Kessel springt ein, darf aufhören */
   teuerStunden: 2,                 /* dynamischer Tarif ohne Modul 3: Länge der teuren Zeit am Abend */
   pufferK: 10, pufferLaden: 2.5,   /* K höchste Anhebung des Heizungs-Puffers, Stunden Ladezeit davor */
@@ -2380,7 +2408,7 @@ var INTERN = {
   /* Haus */
   normAussen: -10, normInnen: 20, vorlaufMax: 60, raumhoehe: 2.5, gewinne: 45, verschattung: 0.8,
   /* Wärmepumpe */
-  guete: 0.429, copMax: 8, leistung: null, modulation: 25, cdh: 0.9, abtauTag: 70,
+  guete: 0.434, copMax: 8, leistung: null, modulation: 30, cdh: 0.9, abtauTag: 70,
   /* Warmwasser */
   wwSpreizung: 35, wwHysterese: 5, wwVerlust: 1.5, wwUeber: 5,
   fwHysterese: null, fwVerlust: 2, fwUeber: 2, sgAnhebung: 10, sgSchwelle: 1,
@@ -2468,7 +2496,7 @@ function stundenBis(h, b) { return b > h ? b - h : b + 24 - h; }
    8. Ein Monat für eine Fahrweise
    Alle Tage des Monats nacheinander, davor die letzten fünf Tage des Monats
    zum Einschwingen. Rückgabe: Mittel je Tag (kWh, €), Raumtemperaturen und
-   auf Wunsch die Kurven dreier Tage (kältester, sonniger, trüber) als
+   auf Wunsch die Kurven von vier Tagen (durchschnittlich, kältester, sonnig, trüb) als
    Zehn-Minuten-Mittel, getrennt nach Heizung, Warmwasser, Heizstab, Kessel.
    Zeitschritt: SCHRITTE je Stunde. 24 und 12 treffen die Viertelstunden von
    Modul 3 und die zehn Minuten der Kurven genau.
@@ -2559,7 +2587,8 @@ function monat(p, f, mo, opt) {
     preisA[k] = tp.preis[vi]; stufeA[k] = tp.stufe[vi]; tagsA[k] = imFenster(u, FEST.tagVon, FEST.tagBis);
     ladeA[k] = usePuf && imFenster(u, ladeVon, abend[0]);
     wwA[k] = !wwFest || imFenster(u, p.wwVon1, p.wwBis1) || imFenster(u, p.wwVon2, p.wwBis2);
-    teuerA[k] = tp.stufe[vi] === 2 || ((f === 'N' || f === 'R') && inListe(u, tp.teuer));   /* dann kein Warmwasser */
+    teuerA[k] = tp.stufe[vi] === 2 || ((f === 'N' || f === 'R') && inListe(u, tp.teuer))   /* dann kein Warmwasser */
+      || (!FEST.wwNachts && !wwFest && imFenster(u, p.nachtVon, p.warmUm));
     abtauA[k] = imFenster(u, FEST.abtauTagVon, FEST.abtauTagBis) ? p.abtauTag / 100 : 1;
     th += sollA[k] / NT;                                   /* Start auf dem mittleren Sollwert */
   }
@@ -2593,15 +2622,15 @@ function monat(p, f, mo, opt) {
   var Tww = wwSoll, wwAn = false, TwwStart = null, E = 0, soc = 0, zusatzAn = false, i = -1;
   var r = { Wel: 0, Wnetz: 0, Wpv: 0, Wbat: 0, Qth: 0, Qww: 0, Www: 0, Qkes: 0, QkesSpitze: 0, kesselStd: 0, Wstab: 0, Wabtau: 0,
             kosten: 0, kostenStrom: 0, kostenKessel: 0, kostenSpeicher: 0, Wteuer: 0,
-            tmin: 99, kalt: 0, tsum: 0, takt: 0, lauf: 0, ladungen: 0, wwMin: 99, kurven: null, zeiten: tp };
-  var leer = function () { return { ti: [], heiz: [], ww: [], stab: [], kessel: [], takt: [], preis: [], ta: [], pvW: [], stufe: [] }; };
-  var kv = null, kvTakt = ns / 6, sH = 0, sW = 0, sS = 0, sK = 0, sT = 0;
-  if (opt.kurven) r.kurven = { kalt: leer(), sonnig: leer(), trueb: leer() };
+            tmin: 99, kalt: 0, tsum: 0, takt: 0, lauf: 0, laufHeiz: 0, ladungen: 0, wwMin: 99, kurven: null, zeiten: tp };
+  var leer = function () { return { ti: [], heiz: [], ww: [], stab: [], kessel: [], waerme: [], wwW: [], hz: [], voll: [], takt: [], preis: [], ta: [], pvW: [], stufe: [] }; };
+  var kv = null, kvTakt = ns / 6, sH = 0, sW = 0, sS = 0, sK = 0, sQ = 0, sWW = 0, sHz = 0, sV = 0, sT = 0;
+  if (opt.kurven) r.kurven = { mittel: leer(), kalt: leer(), sonnig: leer(), trueb: leer() };
 
   for (var tagNr = -VORTAGE; tagNr < W.tage; tagNr++) {
     var zaehlt = tagNr >= 0, d0 = 24 * (zaehlt ? tagNr : tagNr + W.tage);
     if (tagNr === 0) TwwStart = Tww;
-    var kvs = r.kurven ? ['kalt', 'sonnig', 'trueb'].filter(function (x) { return tagNr === W[x].tag; }) : [];
+    var kvs = r.kurven ? ['mittel', 'kalt', 'sonnig', 'trueb'].filter(function (x) { return tagNr === W[x].tag; }) : [];
     kv = kvs.length ? r.kurven[kvs[0]] : null;
     for (var hh = 0; hh < 24; hh++) {
       /* Wetter der Stunde und was daraus folgt */
@@ -2610,6 +2639,7 @@ function monat(p, f, mo, opt) {
       var pvAn = pvW > 0 && pvW >= p.sgSchwelle * 1000;
       var g = Qint + Esol * pvJe / (mo.pv * 1000);
       var Pmax = leistungBei(p, Qn, a, mitWW);
+      Pmin = p.modulation / 100 * leistungBei(p, Qn, a, false);      /* kleinste Leistung bei diesem Wetter */
       var abtA = stuetz(ABTAU, a) / 100;
       var Qc = Math.max(H * (p.soll - a) - Qint, 0);
       var VLc = f === 'K' ? p.soll + dTem * Math.pow(Qc / Qn, einsDurchN) : 0;
@@ -2622,7 +2652,9 @@ function monat(p, f, mo, opt) {
         var h = k / ns, pr = preisA[k], stufe = stufeA[k];
 
         /* Heizwärme: Verluste ausgleichen, dem steigenden Sollwert folgen,
-           Abweichungen über die halbe Aufheizzeit ausgleichen */
+           Abweichungen über die halbe Aufheizzeit ausgleichen. Ist der Raum
+           wärmer als gewünscht (nach einer Absenkung, durch die Sonne), bleibt
+           die Heizung aus, bis er abgekühlt ist. */
         var Q, VL, s = pvAn ? sollB[k] : sollA[k], ds = 0;
         if (rampe && nachtA[k] && rampe[i] > s) {
           s = rampe[i];
@@ -2633,7 +2665,7 @@ function monat(p, f, mo, opt) {
           VL = VLc;
           Q = VL > th ? Qn * Math.pow((VL - th) / dTem, p.exponent) : 0;
         } else {
-          Q = Math.max(H * (s - a) - g + C * ds + C * (s - th) / p.regelzeit, 0);
+          Q = th > s + FEST.zuWarm ? 0 : Math.max(H * (s - a) - g + C * ds + C * (s - th) / p.regelzeit, 0);
           VL = Q > 0 ? th + dTem * Math.pow(Q / Qn, einsDurchN) : th;
           /* Mehr als beim höchsten Vorlauf gibt die Heizfläche nicht ab */
           if (Q > 0 && VL > p.vorlaufMax) {
@@ -2744,17 +2776,19 @@ function monat(p, f, mo, opt) {
         r.Qth += Qab * dt / 1000; r.Wstab += Qstab * dt / 1000; r.Qkes += Qkes * dt / 1000;
         r.QkesSpitze += QkesSpitze * dt / 1000; if (Qkes > 0) r.kesselStd += dt;
         r.Wabtau += (elHeiz - elOhne) * dt / 1000;
-        if (Qwp + Qww > 0) r.lauf += dt;
+        /* Laufzeit in Heizphasen mit phaseLeistung; braucht das Haus mehr, läuft sie durch */
+        var phase = Qwp > 0 ? Math.min(Qwp / (FEST.phaseLeistung * Pmax), 1) : 0;
+        r.lauf += (Qww > 0 ? 1 : phase) * dt; r.laufHeiz += phase * dt;
         if (stufe === 2) r.Wteuer += eG;
         r.tsum += th * dt;
         if (tagsA[k] && th < r.tmin) r.tmin = th;
         if (th < grenzA[k] - 0.05) r.kalt += dt;
         if (kv) {
-          sH += elHeiz; sW += elWW; sS += Qstab; sK += Qkes; if (Qwp > 0 && Qwp < Pmin) sT++;
+          sH += elHeiz; sW += elWW; sS += Qstab; sK += Qkes; sQ += Qwp + Qww + Qstab; sWW += Qww; sHz += Qwp; sV += Pmax; if (Qwp > 0 && Qwp < Pmin) sT++;
           if (k % kvTakt === kvTakt - 1) {
-            kv.heiz.push(sH / kvTakt / 1000); kv.ww.push(sW / kvTakt / 1000); kv.stab.push(sS / kvTakt / 1000); kv.kessel.push(sK / kvTakt / 1000); kv.takt.push(sT / kvTakt);
+            kv.heiz.push(sH / kvTakt / 1000); kv.ww.push(sW / kvTakt / 1000); kv.stab.push(sS / kvTakt / 1000); kv.kessel.push(sK / kvTakt / 1000); kv.waerme.push(sQ / kvTakt / 1000); kv.wwW.push(sWW / kvTakt / 1000); kv.hz.push(sHz / kvTakt / 1000); kv.voll.push(sV / kvTakt / 1000); kv.takt.push(sT / kvTakt);
             kv.ti.push(th); kv.preis.push(pr); kv.ta.push(a); kv.pvW.push(pvW / 1000); kv.stufe.push(stufe);
-            sH = 0; sW = 0; sS = 0; sK = 0; sT = 0;
+            sH = 0; sW = 0; sS = 0; sK = 0; sQ = 0; sWW = 0; sHz = 0; sV = 0; sT = 0;
           }
         }
       }
@@ -2762,7 +2796,7 @@ function monat(p, f, mo, opt) {
     for (var kn = 1; kn < kvs.length; kn++) r.kurven[kvs[kn]] = kv;          /* derselbe Tag in zwei Rollen */
   }
   var sums = ['Wel', 'Wnetz', 'Wpv', 'Wbat', 'Qth', 'Qww', 'Www', 'Qkes', 'QkesSpitze', 'kesselStd', 'Wstab', 'Wabtau',
-              'kostenStrom', 'kostenKessel', 'kostenSpeicher', 'Wteuer', 'tsum', 'takt', 'lauf', 'ladungen', 'kalt'];
+              'kostenStrom', 'kostenKessel', 'kostenSpeicher', 'Wteuer', 'tsum', 'takt', 'lauf', 'laufHeiz', 'ladungen', 'kalt'];
   for (var n = 0; n < sums.length; n++) r[sums[n]] /= W.tage;
   /* Warmwasserspeicher am Ende anders gefüllt als am Anfang: auf gleichen
      Füllstand berichtigen, sonst stimmt die Bilanz nicht. */
@@ -3038,7 +3072,7 @@ function umschalten(p) {
    11. Heizperiode für alle gewählten Fahrweisen
 --------------------------------------------------------------------- */
 var SUMMEN = ['Wel', 'Wnetz', 'Wpv', 'Wbat', 'Qth', 'Qww', 'Www', 'Qkes', 'QkesSpitze', 'kesselStd', 'Wstab', 'Wabtau', 'kosten',
-              'kostenStrom', 'kostenKessel', 'kostenSpeicher', 'Wteuer', 'takt', 'lauf', 'ladungen', 'kalt'];
+              'kostenStrom', 'kostenKessel', 'kostenSpeicher', 'Wteuer', 'takt', 'lauf', 'laufHeiz', 'ladungen', 'kalt'];
 /* Eine Fahrweise ist zu kalt, wenn der Raum im ganzen Winter länger als
    KALT_STUNDEN mehr als die Toleranz unter der gewünschten Temperatur liegt. */
 var KALT_STUNDEN = 1;
@@ -3176,6 +3210,46 @@ function aufheizWasser(p, stunden) {
 }
 
 /* ---------------------------------------------------------------------
+   14a. Heizphasen für die Grafik
+   Gerechnet wird der Wärmebedarf in jedem Schritt. Eine Wärmepumpe liefert ihn
+   in Phasen: Sie läuft phaseStunden mit phaseLeistung und steht dann, bis die
+   gespeicherte Wärme (Haus, Heizwasser, Puffer) verbraucht ist. Tagsüber
+   verteilt sich das um den Bedarf herum; nachts bei abgesenkter Temperatur
+   beginnt eine Phase erst, wenn die Wärme eines ganzen Laufs fehlt. Kurz vor
+   einer Pause beginnt keine mehr. Braucht das Haus mehr, läuft sie durch.
+   Der Strom des Tages bleibt gleich. Reicht an einem milden Tag die Wärme vom Vortag, zeigt die Grafik den Tag mit der Phase.
+   Warmwasser unterbricht eine Phase nur.
+   k: Kurven eines Tages; nachts(h): abgesenkt? Rückgabe: Strom je zehn Minuten,
+   Beginn jeder Phase (Stunde), Laufzeit in Stunden.
+--------------------------------------------------------------------- */
+function heizphasen(k, nachts) {
+  var n = 144, dt = 1 / 6, strom = [], waerme = [], an = false, zeit = 0, offen = 0, starts = [], stunden = 0, i, runde, erg = null;
+  var heizt = function (j) { return j >= n || k.hz[j] >= 0.05 || k.ww[j] > 0.05; };
+  for (runde = 0; runde < 3; runde++) {                     /* erste Runde nur zum Einschwingen */
+    strom = []; waerme = []; starts = []; stunden = 0;
+    var lief = an;
+    for (i = 0; i < n; i++) {
+      var q = k.hz[i], P = Math.max(FEST.phaseLeistung * k.voll[i], q), hub = (P - q) * FEST.phaseStunden, nacht = nachts(i / 6), frei = k.ww[i] <= 0.05;
+      offen += q * dt;
+      if (q < 0.05) { if (frei) an = false; }               /* Pause: Haus warm genug, teurer Strom oder Kessel heizt */
+      else if (!an && offen >= (nacht ? hub : hub / 2) && [0, 1, 2, 3, 4, 5].every(function (j) { return heizt(i + j); })) { an = true; zeit = 0; }
+      else if (an && zeit >= FEST.phaseStunden - 1e-9 && offen <= (nacht ? 0 : -hub / 2)) an = false;
+      var liefert = an && frei && q >= 0.05 ? P : 0;
+      if (liefert > 0) zeit += dt;
+      if (an && !lief) starts.push(i / 6);
+      lief = an;
+      offen -= liefert * dt; waerme.push(liefert); strom.push(liefert > 0 ? liefert * k.heiz[i] / q : 0);
+      if (liefert > 0) stunden += dt;
+    }
+    if (stunden > 0 && (runde < 2 || !erg)) erg = { strom: strom, starts: starts, stunden: stunden };
+  }
+  if (!erg) return { strom: k.heiz, starts: [], stunden: k.heiz.filter(function (x) { return x > 0.05; }).length * dt };
+  strom = erg.strom;
+  var soll = k.heiz.reduce(function (a, b) { return a + b; }, 0), ist = strom.reduce(function (a, b) { return a + b; }, 0);
+  return { strom: strom.map(function (x) { return x * soll / ist; }), starts: erg.starts, stunden: erg.stunden };
+}
+
+/* ---------------------------------------------------------------------
    15. Gesamtrechnung
 --------------------------------------------------------------------- */
 function rechne(e, opt) {
@@ -3208,7 +3282,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = { rechne: rechne, parameter: parameter, monat: monat, wetter: wetter, kalteZeit: kalteZeit, heizperiode: heizperiode, aktive: aktive,
     spannen: spannen, spanneHaus: spanneHaus, spannenAuswerten: spannenAuswerten, SPANNEN_HAEUSER: SPANNEN_HAEUSER, jahr: jahr, jahresSummen: jahresSummen,
     hybridGrenze: hybridGrenze, preisGrenze: preisGrenze, leistungsGrenze: leistungsGrenze, copBei: copBei, vorlaufBei: vorlaufBei, leistungBei: leistungBei,
-    auskuehlen: auskuehlen, aufheizWasser: aufheizWasser, tagespreise: tagespreise, VORGABEN: VORGABEN, INTERN: INTERN, FAHRWEISEN: FAHRWEISEN, HEIZPERIODE: HEIZPERIODE, SOMMER: SOMMER,
+    auskuehlen: auskuehlen, aufheizWasser: aufheizWasser, heizphasen: heizphasen, tagespreise: tagespreise, VORGABEN: VORGABEN, INTERN: INTERN, FAHRWEISEN: FAHRWEISEN, HEIZPERIODE: HEIZPERIODE, SOMMER: SOMMER,
     ZUSTAENDE: ZUSTAENDE, HEIZFLAECHEN: HEIZFLAECHEN, BAUWEISEN: BAUWEISEN, FENSTER: FENSTER, HAUSHALT: HAUSHALT, WP_ALLEIN_BIS: WP_ALLEIN_BIS, SOLL_HAUS: SOLL_HAUS,
     PREIS: PREIS, BOERSE_MITTEL: BOERSE_MITTEL, BOERSE_PROFIL: BOERSE_PROFIL,
     KESSEL_NUTZUNGSGRAD: KESSEL_NUTZUNGSGRAD, OEL_KWH: OEL_KWH, KLEIN_EURO: KLEIN_EURO, WP_MINDEST: WP_MINDEST, STAND: STAND, FEST: FEST };
@@ -3361,7 +3435,7 @@ function beschreibung(id, p) {
     case 'T': return 'Tag und Nacht ' + grad(p.soll) + '. Die Thermostate drosseln, wenn die Sonne mitheizt. Maßstab für den Vergleich.';
     case 'A': return 'Von ' + uhr(p.nachtVon) + ' bis ' + uhr(p.warmUm) + ' Uhr auf ' + grad(p.nachtSoll) + '. Um ' + uhr(p.warmUm) + ' Uhr ist es wieder ' + grad(p.soll) + ' warm.';
     case 'U': return 'Von ' + uhr(p.mittagVon) + ' bis ' + uhr(p.mittagBis) + ' Uhr langsam auf ' + grad(p.mittagSoll) + nachts + '.';
-    case 'N': return 'Die Wärmepumpe pausiert ' + teuerText(p) + ', bis der Raum um ein halbes Grad abgekühlt ist.';
+    case 'N': return 'Die Wärmepumpe pausiert ' + teuerText(p) + ', bis der Raum um etwa 0,3 Grad abgekühlt ist.';
     case 'R': var t = tagespreise(p, HEIZPERIODE[3]).teuer, ab = t[t.length - 1];
       return 'Der Heizungs-Puffer (' + liter(p.pufferLiter) + ') wird ' + (p.modul3 === 'ja' ? 'von ' + uhr(ab[0] - FEST.pufferLaden) + ' bis ' + uhr(ab[0]) + ' Uhr' : 'davor')
         + ' geladen und heizt in der teuren Zeit das Haus' + (p.pvKwp > 0 ? '. Bei viel Sonne darf der Raum ein Grad wärmer werden' : '') + '.';
@@ -3706,12 +3780,41 @@ function achseX(Hh) {
   return g;
 }
 function kX(i) { return LI + (KW - LI - RE) * i / 144; }
+/* Tarifzeiten mit Modul 3 im gewählten Monat, je Viertelstunde: 0 Normaltarif,
+   1 NT, 2 HT; null, wenn der Tarif keine hat. Oben in jeder Grafik steht dazu
+   eine beschriftete Leiste. */
+var TARIF = null, TARIFNAME = ['Normaltarif', 'NT', 'HT'], TARIFKL = ['st', 'nt', 'ht'], LEISTE = 24;
+function tarifBloecke() {
+  var aus = [], a = 0;
+  for (var i = 1; i <= 96; i++) if (i === 96 || TARIF[i] !== TARIF[a]) { aus.push({ von: a / 4, bis: i / 4, art: TARIF[a] }); a = i; }
+  return aus;
+}
+function stX(h) { return kX(6 * h); }
+function tarifLeiste() {
+  if (!TARIF) return '';
+  var g = '', text = '', bl = tarifBloecke();
+  /* überall dasselbe Wort: das lange nur, wenn es in jeden Abschnitt passt */
+  var normal = bl.every(function (b) { return b.art > 0 || stX(b.bis) - stX(b.von) >= 84; }) ? 'Normaltarif' : 'Normal';
+  bl.forEach(function (b) {
+    var w = stX(b.bis) - stX(b.von), name = b.art === 0 ? (w >= 48 ? normal : '') : (b.art === 2 || w >= 22 ? TARIFNAME[b.art] : '');
+    g += '<rect x="' + stX(b.von).toFixed(1) + '" y="6" width="' + w.toFixed(1) + '" height="18" class="tarif-' + TARIFKL[b.art] + '"></rect>';
+    if (name) text += '<text x="' + (stX(b.von) + w / 2).toFixed(1) + '" y="19.5" class="tarif-text ' + TARIFKL[b.art] + '" text-anchor="middle">' + name + '</text>';
+  });
+  return g + text;
+}
+/* Kurven eines Tages mit der Heizung in Phasen, wie sie eine Wärmepumpe fährt */
+function mitPhasen(id, mi, art) {
+  var p = R.p, k = R.per[id].monate[mi].kurven[art];
+  if (!k.phasen) k.phasen = heizphasen(k, function (h) { return (id === 'A' || id === 'U') && p.nacht === 'ja' && imFenster(h, p.nachtVon, p.warmUm); });
+  return Object.assign({}, k, { heiz: k.phasen.strom, bedarf: k.heiz });
+}
 /* Streifen: je Fahrweise eine Zeile, wann die Wärmepumpe heizt, Warmwasser macht, pausiert */
 function streifenZeichnen(mi, art, wahl) {
-  var L = R.liste, zh = 44, Hh = L.length * zh + 34, g = '<svg viewBox="0 0 ' + KW + ' ' + Hh + '" class="kurve streifen" role="img" aria-label="Wann die Wärmepumpe heizt, Warmwasser macht oder pausiert, je Fahrweise">';
+  var L = R.liste, zh = 44, oben = TARIF ? LEISTE : 0, Hh = L.length * zh + 34 + oben, g = '<svg viewBox="0 0 ' + KW + ' ' + Hh + '" class="kurve streifen" role="img" aria-label="Wann die Wärmepumpe heizt, Warmwasser macht oder pausiert, je Fahrweise">'
+    + tarifLeiste() + baender(oben, Hh - oben - 28);
   L.forEach(function (f, n) {
-    var k = R.per[f.id].monate[mi].kurven[art], y = n * zh + 21, i0 = 0;
-    var zustand = function (i) { return k.ww[i] > 0.05 ? 'ww' : (k.heiz[i] > 0.05 ? (k.takt[i] > 0.5 ? 'takt' : 'heiz') : 'aus'); };
+    var k = mitPhasen(f.id, mi, art), y = n * zh + 21 + oben, i0 = 0;
+    var zustand = function (i) { return k.ww[i] > 0.05 ? 'ww' : (k.heiz[i] > 0.05 ? 'heiz' : 'aus'); };
     var zusatz = function (i) { return k.kessel[i] > 0.1 ? 'kessel' : (k.stab[i] > 0.05 ? 'stab' : ''); };
     g += '<text x="' + LI + '" y="' + (y - 5) + '" class="st-name' + (f.id === wahl ? ' st-wahl' : '') + '">' + KURZ[f.id] + '</text>'
       + '<rect x="' + LI + '" y="' + y + '" width="' + (KW - LI - RE) + '" height="20" class="st-aus"></rect>';
@@ -3729,10 +3832,10 @@ function streifenZeichnen(mi, art, wahl) {
 }
 /* Gestapelte Flächen: Strom für Heizung, Warmwasser und Heizstab; darunter der Kessel */
 function leistungZeichnen(k, titel) {
-  var Hh = 260, o = 26, u = 30, max = 0, i;
+  var oben = TARIF ? LEISTE : 0, Hh = 260 + oben, o = 26 + oben, u = 30, max = 0, i;
   for (i = 0; i < 144; i++) max = Math.max(max, k.heiz[i] + k.ww[i] + k.stab[i]);
   max = Math.max(max * 1.08, 1);
-  var Y = function (v) { return o + (Hh - o - u) * (1 - v / max); }, g = '<svg viewBox="0 0 ' + KW + ' ' + Hh + '" class="kurve" role="img" aria-label="' + titel + '">' + baender(k, o, Hh - o - u);
+  var Y = function (v) { return o + (Hh - o - u) * (1 - v / max); }, g = '<svg viewBox="0 0 ' + KW + ' ' + Hh + '" class="kurve" role="img" aria-label="' + titel + '">' + tarifLeiste() + baender(oben, Hh - oben - u);
   var schritt = max > 8 ? 2 : (max > 3 ? 1 : 0.5);
   for (var v = 0; v <= max; v += schritt) g += '<line x1="' + LI + '" x2="' + (KW - RE) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" class="gitter"></line><text x="' + (LI - 6) + '" y="' + (Y(v) + 4) + '" class="achse" text-anchor="end">' + nfK.format(v) + '</text>';
   var flaeche = function (von, bis, farbe) {
@@ -3756,7 +3859,7 @@ function leistungZeichnen(k, titel) {
     var mitte = kX((x[0] + x[1]) / 2);
     if (mitte - letzte < 84) return;
     var top = 0; for (var j = x[0]; j < x[1]; j++) top = Math.max(top, ALL(j));
-    g += '<text x="' + Math.min(Math.max(mitte, LI + 40), KW - RE - 40).toFixed(1) + '" y="' + Math.max(Y(top) - 6, 13).toFixed(1) + '" class="marke ww" text-anchor="middle">Warmwasser</text>';
+    g += '<text x="' + Math.min(Math.max(mitte, LI + 40), KW - RE - 40).toFixed(1) + '" y="' + Math.max(Y(top) - 6, 13 + oben).toFixed(1) + '" class="marke ww" text-anchor="middle">Warmwasser</text>';
     letzte = mitte;
   });
   var hb = bloecke(function (j) { return k.heiz[j] > max * 0.16 && k.ww[j] < 0.05; }).sort(function (p, q) { return (q[1] - q[0]) - (p[1] - p[0]); })[0];
@@ -3771,26 +3874,34 @@ function bloecke(fn) {
   for (var j = 0; j <= 144; j++) { var an = j < 144 && fn(j); if (an && a === null) a = j; if (!an && a !== null) { aus.push([a, j]); a = null; } }
   return aus;
 }
-/* Hinterlegte Zeiten von Modul 3 */
-function baender(k, oben, hoehe) {
-  var g = '', i0 = 0, s = k.stufe;
-  for (var i = 1; i <= 144; i++) if (i === 144 || s[i] !== s[i0]) {
-    if (s[i0] > 0) g += '<rect x="' + kX(i0).toFixed(1) + '" y="' + oben + '" width="' + (kX(i) - kX(i0)).toFixed(1) + '" height="' + hoehe + '" class="band-' + (s[i0] === 1 ? 'nt' : 'ht') + '"></rect>';
-    i0 = i;
-  }
-  return g;
+/* HT und NT hinter den Kurven, auf die Viertelstunde genau */
+function baender(oben, hoehe) {
+  return !TARIF ? '' : tarifBloecke().filter(function (b) { return b.art > 0; }).map(function (b) {
+    return '<rect x="' + stX(b.von).toFixed(1) + '" y="' + oben + '" width="' + (stX(b.bis) - stX(b.von)).toFixed(1) + '" height="' + hoehe + '" class="band-' + TARIFKL[b.art] + '"></rect>';
+  }).join('');
+}
+/* Tarifzeiten in Worten, mit den Preisen beim festen Arbeitspreis */
+function tarifText(p, mo) {
+  if (!TARIF) return 'HT, Normaltarif und NT gibt es nur bei einem Stromtarif mit Modul 3. Sie wählen ihn oben unter „Ihr Strom“.';
+  if (TARIF.every(function (x) { return x === 0; })) return 'Im ' + mo.name + ' gilt Modul 3 nicht. Den ganzen Tag gilt der <b>Normaltarif</b>.';
+  var preis = tagespreise(p, mo).preis, ct = function (art) { return p.tarifArt === 'fest' ? ' (' + nf1.format(preis[TARIF.indexOf(art)]) + ' ct)' : ''; };
+  var b = tarifBloecke(), ht = b.filter(function (x) { return x.art === 2; }).map(function (x) { return vonBis([x.von, x.bis]); }).join(' und ');
+  var nt = b.filter(function (x) { return x.art === 1; });          /* über Mitternacht: letzter Beginn bis erstes Ende */
+  return '<span class="leg"><i class="flaeche tarif-nt"></i><b>NT</b> Niedertarif, billiger' + ct(1) + ': ' + vonBis([nt[nt.length - 1].von, nt[0].bis]) + '</span>'
+    + '<span class="leg"><i class="flaeche tarif-ht"></i><b>HT</b> Hochtarif, teurer' + ct(2) + ': ' + ht + '</span>'
+    + '<span class="leg"><i class="flaeche tarif-st"></i><b>Normaltarif</b>' + ct(0) + ': übrige Zeit</span>';
 }
 function fang(oben, hoehe) {
   return '<line class="fadenkreuz" x1="0" x2="0" y1="' + oben + '" y2="' + (oben + hoehe) + '" hidden></line><rect class="fangflaeche" x="' + LI + '" y="' + oben + '" width="' + (KW - LI - RE) + '" height="' + hoehe + '"></rect>';
 }
 function linienZeichnen(titel, serien, k, fmt, abNull) {
-  var Hh = 210, o = 14, u = 30, alle = []; serien.forEach(function (s) { alle = alle.concat(s.werte); });
+  var oben = TARIF ? LEISTE + 4 : 0, Hh = 210 + oben, o = 14 + oben, u = 30, alle = []; serien.forEach(function (s) { alle = alle.concat(s.werte); });
   var ymin = Math.min.apply(null, alle), ymax = Math.max.apply(null, alle);
   if (abNull) ymin = Math.min(0, ymin); else { ymin = Math.floor(ymin - 0.5); ymax = Math.ceil(ymax + 0.3); }
   if (ymax - ymin < 1) ymax = ymin + 1;
   if (abNull) ymax *= 1.08;
   var Y = function (v) { return o + (Hh - o - u) * (1 - (v - ymin) / (ymax - ymin)); }, w = ymax - ymin, schritt = w > 40 ? 20 : (w > 20 ? 10 : (w > 8 ? 2 : 1));
-  var g = '<svg viewBox="0 0 ' + KW + ' ' + Hh + '" class="kurve" role="img" aria-label="' + titel + '">' + baender(k, o, Hh - o - u);
+  var g = '<svg viewBox="0 0 ' + KW + ' ' + Hh + '" class="kurve" role="img" aria-label="' + titel + '">' + tarifLeiste() + baender(TARIF ? LEISTE : 0, Hh - u - (TARIF ? LEISTE : 0));
   for (var v = Math.ceil(ymin / schritt) * schritt; v <= ymax + 1e-9; v += schritt) g += '<line x1="' + LI + '" x2="' + (KW - RE) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" class="gitter"></line><text x="' + (LI - 6) + '" y="' + (Y(v) + 4) + '" class="achse" text-anchor="end">' + fmt(v) + '</text>';
   serien.forEach(function (s) {
     var d = ''; s.werte.forEach(function (x, i) { d += (i ? 'L' : 'M') + kX(i + 0.5).toFixed(1) + ' ' + Y(x).toFixed(1); });
@@ -3802,16 +3913,19 @@ function kurvenZeichnen() {
   if (!R) return;
   grafikMasse();
   var mi = Number($('kw_monat').value), art = $('kw_tag').value, id = $('kw_fahrweise').value || R.best, p = R.p;
-  var mo = HEIZPERIODE[mi], w = wetter(mo), tg = w[art], k = R.per[id].monate[mi].kurven[art], kT = R.per.T.monate[mi].kurven[art];
-  var tagName = art === 'kalt' ? 'kältester Tag' : (art === 'sonnig' ? 'sonniger Tag' : 'trüber Tag'), titel = tagName + ' im ' + mo.name;
+  var mo = HEIZPERIODE[mi], w = wetter(mo), tg = w[art], k = mitPhasen(id, mi, art), kT = R.per.T.monate[mi].kurven[art];
+  var tagName = { mittel: 'normaler Tag', kalt: 'kältester Tag', sonnig: 'sonniger Tag', trueb: 'trüber Tag' }[art], titel = tagName + ' im ' + mo.name;
+  TARIF = p.modul3 === 'ja' ? tagespreise(p, mo).stufe : null;
+  $('kw_tarif').innerHTML = tarifText(p, mo);
   $('kw_wetter').textContent = 'An diesem Tag sind es draußen ' + grad1(tg.tmin) + ' bis ' + grad1(tg.tmax) + '.';
   var gibt = function (feld, ab) { return R.liste.some(function (f) { return R.per[f.id].monate[mi].kurven[art][feld].some(function (x) { return x > ab; }); }); };
   var leg = function (kl, t) { return '<span class="leg"><i class="flaeche ' + kl + '"></i>' + t + '</span>'; };
-  $('kw_legende').innerHTML = leg('st-heiz', 'Heizung') + (gibt('takt', 0.5) ? leg('st-takt', 'Heizung, schaltet oft ein und aus') : '')
-    + (p.wwArt === 'ohne' ? '' : leg('st-ww', 'Warmwasser')) + (gibt('kessel', 0.1) ? leg('st-kessel', kesselName(p)) : '') + (gibt('stab', 0.05) ? leg('st-stab', 'Heizstab') : '') + leg('st-aus', 'Pause')
-    + (k.stufe.indexOf(2) >= 0 ? leg('band-nt', 'Strom billiger (Modul 3)') + leg('band-ht', 'Strom teurer (Modul 3)') : '');
+  $('kw_legende').innerHTML = leg('st-heiz', 'Heizung')
+    + (p.wwArt === 'ohne' ? '' : leg('st-ww', 'Warmwasser')) + (gibt('kessel', 0.1) ? leg('st-kessel', kesselName(p)) : '') + (gibt('stab', 0.05) ? leg('st-stab', 'Heizstab') : '') + leg('st-aus', 'Pause');
   $('kw_streifen').innerHTML = streifenZeichnen(mi, art, id);
-  $('kw_h_leistung').textContent = 'Strom der Wärmepumpe in kW bei „' + NAME[id] + '“';
+  $('kw_h_streifen').textContent = 'Wann läuft die Wärmepumpe und wofür? (' + titel + ')';
+  $('kw_h_leistung').textContent = 'Strom der Wärmepumpe in kW bei „' + NAME[id] + '“ (' + titel + ')';
+  $('kw_summe').innerHTML = tagessumme(k, tg, p, (id === 'A' || id === 'U') && p.nacht === 'ja');
   $('kw_leistung').innerHTML = leistungZeichnen(k, 'Strom der Wärmepumpe, ' + titel);
   var ser = [{ werte: k.ti, farbe: FB.raum, dick: 3 }];
   if (id !== 'T') ser.unshift({ werte: kT.ti, farbe: FB.grau, strich: true });
@@ -3832,11 +3946,24 @@ function kurvenZeichnen() {
   $('t_kurven').innerHTML = '<caption>Mittelwerte je Stunde bei „' + NAME[id] + '“, ' + titel + '</caption><thead><tr><th scope="col">Uhrzeit</th><th class="num" scope="col">Strom Heizung kW</th><th class="num" scope="col">Strom Warmwasser kW</th>'
     + (p.hybrid === 'nein' ? '' : '<th class="num" scope="col">Wärme ' + kesselName(p) + ' kW</th>') + '<th class="num" scope="col">Raum °C</th><th class="num" scope="col">Strompreis ct</th></tr></thead><tbody>' + rows + '</tbody>';
 }
+/* Der gezeigte Tag in Zahlen */
+function tagessumme(k, tg, p, abgesenkt) {
+  var teil = function (f, nacht) { return k[f].reduce(function (a, b, i) { return a + (nacht === undefined || imFenster(i / 6, p.nachtVon, p.warmUm) === nacht ? b : 0); }, 0) / 6; }, summe = function (f) { return teil(f); };
+  var strom = summe('bedarf') + summe('ww') + summe('stab'), waerme = summe('waerme'), kes = summe('kessel');
+  var t = '<b>Dieser Tag:</b> draußen ' + grad(Math.round(tg.tmin)) + ' bis ' + grad(Math.round(tg.tmax)) + '. ';
+  if (strom < 0.5) return t + 'Die Wärmepumpe läuft nicht.' + (kes > 0.5 ? ' Der ' + kesselName(p) + ' liefert ' + kwh(kes) + ' Wärme.' : '');
+  t += 'Aus <b>' + kwh(strom) + ' Strom</b> macht die Wärmepumpe <b>' + kwh(waerme) + ' Wärme</b> (Leistungszahl ' + nf1.format(waerme / strom) + ')' + (kes > 0.5 ? ', der ' + kesselName(p) + ' liefert ' + kwh(kes) + ' dazu' : '') + '. ';
+  if (p.nachtVon !== p.warmUm) t += '<br><b>Tag</b> (' + vonBis([p.warmUm, p.nachtVon]) + '): ' + kwh(teil('waerme', false)) + ' Wärme aus ' + kwh(teil('bedarf', false) + teil('ww', false) + teil('stab', false)) + ' Strom. <b>Nacht</b> (' + vonBis([p.nachtVon, p.warmUm]) + '): '
+    + kwh(teil('waerme', true)) + ' Wärme aus ' + kwh(teil('bedarf', true) + teil('ww', true) + teil('stab', true)) + ' Strom' + (abgesenkt ? '; das Haus darf auf ' + grad(p.nachtSoll) + ' abkühlen und wird bis ' + uhr(p.warmUm) + ' Uhr wieder warm' : '') + (p.wwArt !== 'ohne' && teil('ww', true) < 0.05 ? '; kein Warmwasser' : '') + '.';
+  var h = Math.round(k.phasen.stunden), n = k.phasen.starts.length, nn = k.phasen.starts.filter(function (x) { return imFenster(x, p.nachtVon, p.warmUm); }).length;
+  t += '<br><b>Heizung:</b> ' + (h >= 23 ? 'läuft den ganzen Tag durch.' : 'rund ' + (h === 1 ? 'eine Stunde' : h + ' Stunden') + ' in ' + (n <= 1 ? 'einer Phase' : n + ' Phasen' + (p.nachtVon === p.warmUm ? '' : ', davon ' + (nn ? nn : 'keine') + ' mit Beginn in der Nacht')) + '. Dazwischen steht sie, das Haus zehrt von der gespeicherten Wärme.');
+  return t + (tg.tmin < 7 ? ' Kurze Unterbrechungen zum Abtauen sind nicht eingezeichnet.' : '');
+}
 /* Längere Läufe, weniger Ein- und Ausschalten */
 function laufzeitZeigen(id) {
-  var p = R.p, s = R.per[id], T = R.per.T, tage = 212, tun = [], ladungen = s.ladungen / tage, anteil = s.lauf > 0 ? s.takt / s.lauf * 100 : 0;
-  $('laufText').innerHTML = 'Von Oktober bis April läuft die Wärmepumpe bei „' + NAME[id] + '“ ' + nf0.format(s.lauf) + ' Stunden. In ' + nf0.format(s.takt) + ' Stunden davon ('
-    + nf0.format(anteil) + ' %) braucht das Haus weniger Wärme, als sie mindestens liefert. Dann schaltet sie oft ein und aus (Takten). Das kostet Strom und nutzt sie ab.';
+  var p = R.p, s = R.per[id], T = R.per.T, tage = 212, tun = [], ladungen = s.ladungen / tage, runde = function (v) { return nf0.format(Math.round(v / 50) * 50); };
+  $('laufText').innerHTML = 'Von Oktober bis April läuft die Wärmepumpe bei „' + NAME[id] + '“ <b>rund ' + runde(s.lauf) + ' Stunden</b>, die Heizung davon im Mittel in ' + nf0.format(Math.max(s.laufHeiz / tage / FEST.phaseStunden, 1)) + ' Phasen am Tag von je rund eineinhalb Stunden. An sehr kalten Tagen läuft sie länger am Stück. '
+    + 'Viele kurze Läufe (Takten) kosten Strom und nutzen sie ab. ' + (s.takt < 25 ? '' : 'Die Gefahr besteht vor allem bei mildem Wetter: In rund ' + runde(s.takt) + ' Stunden braucht das Haus weniger Wärme, als sie mindestens liefert.');
   if (p.wwArt !== 'ohne' && p.wwZeiten === 'bedarf' && ladungen > 2.2) {
     var f = Object.assign({}, p, { wwZeiten: 'fest' }), d = 0;
     HEIZPERIODE.forEach(function (mo) { d += monat(f, id, mo).kosten * mo.tage; });
@@ -3844,7 +3971,7 @@ function laufzeitZeigen(id) {
     tun.push('<b>Warmwasser zu festen Zeiten bereiten.</b> Jetzt lädt die Wärmepumpe im Mittel ' + nf1.format(ladungen) + '-mal am Tag kurz nach. Zweimal am Tag, zum Beispiel von ' + uhr(p.wwVon1) + ' bis ' + uhr(p.wwBis1) + ' und '
       + uhr(p.wwVon2) + ' bis ' + uhr(p.wwBis2) + ' Uhr, genügt oft. Das ' + (Math.abs(d) < 3 ? 'kostet etwa gleich viel.' : (d < 0 ? 'spart ' + eur(-d) : 'kostet ' + eur(d) + ' mehr') + ' im Winter.'));
   }
-  if (id !== 'T' && s.takt > T.takt * 1.1) tun.push('<b>Gleichmäßig heizen.</b> Dann schaltet sie nur in ' + nf0.format(T.takt) + ' statt ' + nf0.format(s.takt) + ' Stunden oft ein und aus.');
+  if (id !== 'T' && s.takt > T.takt * 1.1) tun.push('<b>Gleichmäßig heizen.</b> Dann braucht das Haus nur in rund ' + runde(T.takt) + ' statt ' + runde(s.takt) + ' Stunden weniger, als sie mindestens liefert.');
   tun.push('<b>Thermostate weit öffnen und die Heizkurve senken.</b> Dann nehmen die Räume auch kleine Wärmemengen dauernd ab.');
   if (p.wpKw !== null && p.wpKw > p.wpKwAuto * 1.3 && p.hybrid === 'nein') tun.push('<b>Leistung begrenzen.</b> Ihre Wärmepumpe ist mit ' + nfK.format(p.wpKw) + ' kW deutlich größer, als Ihr Haus braucht (' + nfK.format(p.wpKwAuto) + ' kW). Viele Geräte lassen sich begrenzen; fragen Sie Ihren Fachbetrieb.');
   $('laufTun').innerHTML = tun.map(function (t) { return '<li>' + t + '</li>'; }).join('');
@@ -3857,7 +3984,7 @@ function fadenkreuz(id, text) {
     var rc = svg.getBoundingClientRect(), x = (ev.clientX - rc.left) / rc.width * KW;
     var i = Math.max(0, Math.min(143, Math.floor((x - LI) / (KW - LI - RE) * 144))), xi = kX(i + 0.5);
     linie.setAttribute('x1', xi); linie.setAttribute('x2', xi); linie.removeAttribute('hidden');
-    tip.innerHTML = '<strong>' + uhr(i / 6) + ' Uhr</strong><br>' + text(i);
+    tip.innerHTML = '<strong>' + uhr(i / 6) + ' Uhr' + (TARIF ? ', ' + TARIFNAME[TARIF[Math.floor(i / 1.5)]] : '') + '</strong><br>' + text(i);
     tip.hidden = false;
     var bx = tip.parentElement.getBoundingClientRect();
     tip.style.left = Math.min(Math.max(rc.left - bx.left + xi / KW * rc.width + 10, 0), Math.max(bx.width - tip.offsetWidth, 0)) + 'px';
