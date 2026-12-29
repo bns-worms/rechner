@@ -509,6 +509,11 @@ ul.aussagen li{margin:.35rem 0}
 #t_fahrweisen th:last-child{width:19%}
 #t_fahrweisen.mitkessel th:first-child{width:38%}
 #t_fahrweisen tr.hl th,#t_fahrweisen tr.hl td{background:var(--mint)}
+#t_winter{min-width:0}
+#t_winter th:first-child{text-align:left}
+#t_winter thead th{white-space:normal;vertical-align:bottom;line-height:1.25}
+#t_winter td.num{white-space:nowrap}
+#t_winter tr.hl th,#t_winter tr.hl td{background:var(--mint)}
 #t_fahrweisen tr.hl th{color:var(--pine-deep)}
 .fw-text{display:block;font-weight:400;font-size:.88rem;line-height:1.4;color:var(--muted);margin-top:.1rem}
 #t_monate th:first-child,#t_kurven th:first-child{text-align:left}
@@ -571,6 +576,15 @@ svg.kurve .fangflaeche{fill:transparent;cursor:crosshair;touch-action:pan-y}
   #t_fahrweisen td::before{content:attr(data-l);display:block;font-size:.8rem;color:var(--muted)}
   #t_fahrweisen td.urteil{grid-column:1/-1}
   #t_fahrweisen tr.hl{background:var(--mint)}
+  #t_winter,#t_winter tbody,#t_winter caption{display:block}
+  #t_winter thead{display:none}
+  #t_winter tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));padding:.5rem .2rem;border-bottom:1px solid var(--line)}
+  #t_winter th,#t_winter td{display:block;border:none;padding:.2rem .7rem;width:auto!important}
+  #t_winter tbody th{grid-column:1/-1;background:transparent;font-size:1rem}
+  #t_winter td{text-align:left!important}
+  #t_winter td.num{white-space:normal}
+  #t_winter td::before{content:attr(data-l);display:block;font-size:.8rem;color:var(--muted)}
+  #t_winter tr.hl{background:var(--mint)}
 }
 @media (max-width:560px){
   .vb{grid-template-columns:1fr auto}
@@ -620,7 +634,7 @@ fieldset{min-width:0}
     <a class="knopf-oben knopf-zurueck" href="https://bns-worms.github.io/rechner/" title="Zur Übersicht aller acht Rechner des BürgerNetzwerkSolar Worms">← Zurück zur Rechnerübersicht</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/" title="Übersicht mit Quiz, Beratung, Rechnern und Dokumenten">Zur BNS-Übersicht →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Zu den Dokumenten →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns-worms.github.io/beratung" title="Beratung im Rathaus, Begleitung zu Hause, Infoabend in der VHS">Beratung &amp; Termine →</a> <a class="knopf-oben knopf-zurueck knopf-weg" href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">← Zurück zu BNS-Webseite</a>
     <div class="headrow">
       <div class="headtxt">
-        <span class="badge">Stand 28. Dezember 2026 · Preise 2027</span>
+        <span class="badge">Stand 29. Dezember 2026 · Preise 2027</span>
         <h1>BNS-Rechner Wärmepumpe: Fahrweise</h1>
         <p class="lede">Wie heizt Ihre Wärmepumpe am günstigsten: gleichmäßig,
         nachts kühler oder mit einer Pause, wenn der Strom teuer ist? Der Rechner
@@ -781,7 +795,7 @@ fieldset{min-width:0}
 </div>
 </div>
 <div class="tipbox" id="tip_kesselOel"><b>Nur das Öl, das der Heizkessel neben der Wärmepumpe noch verbraucht.</b> Nicht die Wärme der ganzen Anlage.</div>
-</div><details class="info" id="standards"><summary><span class="ttl">Welcher Gebäudestandard passt zu meinem Haus?</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body"><div class="tablewrap"><table role="table"><caption>Gebäudestandard nach Baujahr und Merkmalen</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Gebäudestandard</th><th scope="col" role="columnheader">Baujahr oder Sanierung</th><th scope="col" role="columnheader">Woran Sie es erkennen</th><th scope="col" role="columnheader" class="num">Heizwärme je m² im Jahr</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Unsaniert</th><td role="cell">vor 1978, seither nicht erneuert</td><td role="cell">Wände und Dach ohne Dämmung, einfaches Glas oder altes Isolierglas</td><td role="cell" class="num">220&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Einfacher Standard</th><td role="cell">1978 bis 1994, seither nicht erneuert</td><td role="cell">4 bis 6 cm Dämmung, zweifaches Isolierglas ohne Wärmeschutz</td><td role="cell" class="num">170&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Teilsaniert</th><td role="cell">1995 bis 2008 oder Altbau, teilweise erneuert</td><td role="cell">8 bis 12 cm Dämmung an Dach oder Fassade, zweifaches Wärmeschutzglas</td><td role="cell" class="num">144&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Saniert</th><td role="cell">2009 bis 2022 oder Altbau, rundum erneuert</td><td role="cell">14 bis 20 cm Dämmung, dreifach verglaste Fenster</td><td role="cell" class="num">80&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Neubaustandard</th><td role="cell">ab 2023 oder auf diesen Stand saniert</td><td role="cell">sehr gut gedämmt (Effizienzhaus 55), meist mit Wärmepumpe und Solaranlage</td><td role="cell" class="num">35&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Passivhaus</th><td role="cell">Passivhaus-Standard, jedes Baujahr</td><td role="cell">25 bis 40 cm Dämmung, keine Wärmebrücken, Lüftung mit Wärmerückgewinnung</td><td role="cell" class="num">13&nbsp;kWh</td></tr></tbody></table></div><p>Die meisten Häuser sind gemischt. Sind Dach und Fenster neu, die Fassade aber nicht, wählen Sie „Teilsaniert“: Die Fassade ist die größte Fläche. Auch Sanierungen altern: Ein Altbau, der 1998 rundum saniert wurde, zählt heute als teilsaniert.</p></div></details></fieldset>
+</div><details class="info" id="standards"><summary><span class="ttl">Welcher Gebäudestandard passt zu meinem Haus?</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body"><div class="tablewrap"><table role="table"><caption>Gebäudestandard nach Baujahr und Merkmalen</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Gebäudestandard</th><th scope="col" role="columnheader">Baujahr oder Sanierung</th><th scope="col" role="columnheader">Woran Sie es erkennen</th><th scope="col" role="columnheader" class="num">Heizwärme je m² im Jahr</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Unsaniert</th><td role="cell">vor 1978, seither nicht erneuert</td><td role="cell">Wände und Dach ohne Dämmung, einfaches Glas oder altes Isolierglas</td><td role="cell" class="num">220&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Einfacher Standard</th><td role="cell">1978 bis 1994 oder Altbau, ein Bauteil erneuert</td><td role="cell">4 bis 6 cm Dämmung, zweifaches Isolierglas ohne Wärmeschutz</td><td role="cell" class="num">170&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Teilsaniert</th><td role="cell">1995 bis 2008 oder Altbau, zwei von drei Bauteilen erneuert (Fassade, Dach, Fenster)</td><td role="cell">8 bis 12 cm Dämmung an Dach oder Fassade, zweifaches Wärmeschutzglas</td><td role="cell" class="num">144&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Saniert</th><td role="cell">2009 bis 2022 oder Altbau, rundum erneuert</td><td role="cell">14 bis 20 cm Dämmung, dreifach verglaste Fenster</td><td role="cell" class="num">80&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Neubaustandard</th><td role="cell">ab 2023 oder auf diesen Stand saniert</td><td role="cell">sehr gut gedämmt (Effizienzhaus 55), meist mit Wärmepumpe und Solaranlage</td><td role="cell" class="num">35&nbsp;kWh</td></tr><tr role="row"><th scope="row" role="rowheader">Passivhaus</th><td role="cell">Passivhaus-Standard, jedes Baujahr</td><td role="cell">25 bis 40 cm Dämmung, keine Wärmebrücken, Lüftung mit Wärmerückgewinnung</td><td role="cell" class="num">13&nbsp;kWh</td></tr></tbody></table></div><p>Die meisten Häuser sind gemischt. Sind Dach und Fenster neu, die Fassade aber nicht, wählen Sie „Teilsaniert“: Die Fassade ist die größte Fläche. Auch Sanierungen altern: Ein Altbau, der 1998 rundum saniert wurde, zählt heute als teilsaniert.</p></div></details></fieldset>
 <fieldset id="gruppeH">
 <legend>Ihre Hybridanlage</legend>
 <p class="leghint">Wie viel Wärme die Wärmepumpe liefert und wie viel der Kessel, müssen Sie nicht wissen: Das rechnet der Rechner aus Ihren Angaben aus und zeigt es im Ergebnis.</p>
@@ -843,7 +857,7 @@ fieldset{min-width:0}
 </div></fieldset>
 <fieldset id="gruppeC">
 <legend>Wie warm soll es sein?</legend>
-<p class="leghint">Der Rechner hält diese Temperaturen immer ein. Ein halbes Grad Schwankung ist normal.</p>
+<p class="leghint">Der Rechner hält diese Temperaturen ein, solange die Heizung reicht. Ein halbes Grad Schwankung ist normal.</p>
 <div class="reihe">
 <div class="feld" id="w_soll">
 <div class="labelrow"><label for="f_soll">Temperatur am Tag</label><button type="button" class="qmark" aria-expanded="false" aria-controls="tip_soll" title="Erläuterung anzeigen" aria-label="Erläuterung zu: Temperatur am Tag">?</button></div>
@@ -1674,6 +1688,10 @@ fieldset{min-width:0}
   </div>
   <div class="notes" id="hinweise"></div>
 
+  <h3>Was kostet ein kalter, was ein milder Winter?</h3>
+  <p id="winterText"></p>
+  <div class="tablewrap"><table id="t_winter"></table></div>
+
   <h3>Alle Fahrweisen im Vergleich</h3>
   <div class="tablewrap"><table id="t_fahrweisen"></table></div>
   <details class="info">
@@ -1706,6 +1724,7 @@ fieldset{min-width:0}
       <option value="kalt">kältester Tag</option>
       <option value="sonnig">sonniger Tag</option>
       <option value="trueb">trüber Tag</option>
+      <option value="welle">Kältewelle</option>
     </select></span>
     <span class="breit"><label for="kw_fahrweise">Fahrweise</label>
     <select id="kw_fahrweise" class="kurvenwahl"></select></span>
@@ -1718,6 +1737,9 @@ fieldset{min-width:0}
   <div class="kurvenbox"><h4 id="kw_h_leistung">Strom der Wärmepumpe in kW</h4>
     <div id="kw_leistung"></div><div class="kurventip" id="kw_leistung_tip" hidden></div>
     <p class="kw-summe" id="kw_summe"></p></div>
+  <div class="kurvenbox"><h4 id="kw_h_aussen">Außentemperatur in °C</h4>
+    <div id="kw_aussen"></div><div class="kurventip" id="kw_aussen_tip" hidden></div>
+    <p class="kw-summe" id="kw_aussen_x"></p></div>
   <div class="laufzeit" id="laufzeit">
     <h4>So läuft die Wärmepumpe länger am Stück</h4>
     <p id="laufText"></p>
@@ -1753,8 +1775,9 @@ fieldset{min-width:0}
         ohne dass es kälter wird, als Sie möchten? Und bei einer Hybridanlage: Wie teilen sich Wärmepumpe und Heizkessel
         die Arbeit?</li>
         <li><strong>Er rechnet mit einem durchschnittlichen Winter in Worms.</strong> An 14 Tagen wird es kälter als −5 °C, an
-        2 Tagen kälter als −10 °C; die kälteste Stunde hat −11 °C. Jeder Winter ist anders. Eine Kältewelle von einer Woche
-        kommt nicht vor.</li>
+        2 Tagen kälter als −10 °C; die kälteste Stunde hat −11 °C. Eine Kältewelle von mehreren Tagen kommt darin nicht vor.
+        Was sie bedeutet, zeigt „Ein Tag im Verlauf“, wenn Sie dort Dezember, Januar oder Februar und das Wetter „Kältewelle“
+        wählen. Was andere Winter kosten, steht im Ergebnis unter „Was kostet ein kalter, was ein milder Winter?“.</li>
         <li><strong>Kleine Unterschiede entscheiden nichts.</strong> Ist der Winter ein Grad wärmer oder kälter oder
         entwickelt sich der Börsenpreis anders, verschieben sich die Abstände zwischen den Fahrweisen um bis zu 10 €.
         Deshalb empfiehlt der Rechner eine Fahrweise erst, wenn sie mindestens 15 € spart.</li>
@@ -1921,6 +1944,9 @@ fieldset{min-width:0}
         <li><strong>Abtauen:</strong> Bei feuchter Kälte vereist das Außengerät und muss abtauen. Zwischen 0 und 5 °C macht die
         Wärmepumpe deshalb aus derselben Menge Strom bis zu 12,5 % weniger Wärme. Strenge Kälte ist trockener; dann ist der
         Verlust kleiner.</li>
+        <li><strong>Kältewelle</strong> (Dezember bis Februar): mehrere gleiche Tage hintereinander mit −10 °C im Mittel. Auf diese Kälte ist auch die
+        Heizlast des Hauses bezogen. Nachts ist es kälter, am Nachmittag wärmer; die Sonne scheint so viel wie im Mittel des
+        Monats.</li>
         <li><strong>Heizphasen:</strong> Gerechnet wird, wie viel Wärme das Haus in jedem Augenblick braucht. Die Grafik „Ein Tag im
         Verlauf“ zeigt, wie die Wärmepumpe sie liefert: in Phasen von rund eineinhalb Stunden mit etwa drei Vierteln ihrer
         Leistung. Das ist eine Annahme des Netzwerks aus der Praxis. Ihre Anlage kann kürzer oder länger am Stück laufen.</li>
@@ -1968,6 +1994,12 @@ fieldset{min-width:0}
       <ul class="tick">
         <li><strong>Lufttemperatur je Monat:</strong> Deutscher Wetterdienst, Station 5692 Worms, vieljährige Mittelwerte 1991
         bis 2020.</li>
+        <li><strong>Kalter und milder Winter:</strong> Deutscher Wetterdienst, gemessene Monatsmittel der Station 5692 Worms.
+        Von den 20 Wintern 2006/07 bis 2025/26 war von Oktober bis April 2006/07 der mildeste (8,6 °C) und 2012/13 der
+        kälteste (5,1 °C); im Durchschnitt der Jahre 1991 bis 2020 sind es 6,1 °C. Für zwei Monate im Winter 2023/24 fehlen Werte
+        aus Worms; im Mittel von Rheinland-Pfalz war er kühler als 2006/07. In den Frostmonaten ist auch die kälteste Stunde die gemessene, zum
+        Beispiel −12 °C im Dezember 2012. Die übrigen Stunden folgen dem typischen Wetterjahr. Preise, Haus, Heizung und Sonne
+        bleiben im Rechner gleich.</li>
         <li><strong>Trübe und sonnige, milde und kalte Tage:</strong> PVGIS, der Solarrechner der Europäischen Kommission,
         typisches Wetterjahr für Worms aus den Jahren 2016 bis 2023, jede Stunde mit Sonnenstrom und Lufttemperatur. Der
         Rechner verschiebt die Lufttemperatur jedes Monats auf den Mittelwert des Wetterdienstes.</li>
@@ -2080,7 +2112,7 @@ fieldset{min-width:0}
   keine Kaufempfehlungen und ergreift nicht Partei für Anbieter oder Produkte; es
   übernimmt keinerlei Haftung für den Inhalt oder die Richtigkeit der darin
   getroffenen Aussagen.</p>
-  <p>Autor: Ralf Jacoby, BürgerNetzwerkSolar Worms · Stand 28. Dezember 2026 ·
+  <p>Autor: Ralf Jacoby, BürgerNetzwerkSolar Worms · Stand 29. Dezember 2026 ·
   Worms, Rheinland-Pfalz</p>
   <p class="bns-rechtliches bns-wegweiser"><b>Weiter zu:</b> <a href="https://bns-worms.github.io/" title="Übersicht mit Quiz, Beratung, Rechnern und Dokumenten">BNS-Übersicht</a> · <a href="https://bns-worms.github.io/rechner/" title="Zur Übersicht der acht Rechner">Rechner</a> · <a href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Dokumente</a> · <a href="https://bns-worms.github.io/dokumente/quiz" title="Das große Sonnenstrom-Quiz">Quiz</a> · <a href="https://terminplaner.dfn.de/public/bookings/05de3164-5eac-43c3-9a25-02535b52ae37" title="Termin für die Solarberatung im Rathaus buchen – Buchungsliste der Stadt Worms (neues Fenster)" target="_blank" rel="noopener">Rathausberatung</a> · <a href="https://www.umbuzoo.de/q/BuergernetzwerkSolarWorms/de/#page=0" title="In die Interessiertenkartei der Stadt Worms eintragen (neues Fenster)" target="_blank" rel="noopener">Beratung zu Hause</a> · <a href="https://www.vhs-worms.de/kurssuche/liste?kfs_stichwort_schlagwort=B%C3%BCrgerNetzwerk+Solar&amp;orderby=nr&amp;orderbyasc=1" title="Termine und Anmeldung bei der VHS Worms (neues Fenster)" target="_blank" rel="noopener">VHS-Infoabende</a> · <a href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">bns.worms.de</a></p>
   <p class="bns-rechtliches"><a href="https://bns-worms.github.io/rechner/impressum" target="_blank" rel="noopener" title="Öffnet in neuem Fenster">Impressum, Datenschutz und Haftungsausschluss</a> · Dieser Rechner setzt keine Cookies und speichert keine Eingaben.</p>
@@ -2139,7 +2171,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { WETTERJA
    früh, dass die gewünschte Temperatur zur gewünschten Zeit erreicht ist.
    Herkunft jeder Zahl: Werte-Tabelle_mit_Belegen.md.
    ===================================================================== */
-var STAND = '28. Dezember 2026';
+var STAND = '29. Dezember 2026';
 
 /* ---------------------------------------------------------------------
    1. Klima Worms
@@ -2159,6 +2191,10 @@ var STAND = '28. Dezember 2026';
    PVGIS-Ertragsmatrix (mittlerer Tag des Monats, Strahlungsdaten 2005-2023;
    klima_aus_excel_tool.py). Auf die Stunden verteilt sie sich wie der
    Sonnenstrom.
+   Kalter und milder Winter (WINTER): gemessene Monatsmittel derselben Station
+   aus dem kältesten und dem mildesten der 20 Winter 2006/07 bis 2025/26.
+   Kältewelle: gleiche Tage hintereinander mit WELLE_MITTEL im Tagesmittel,
+   Tagesgang der Luft und Sonne wie im Mittel des Monats.
 --------------------------------------------------------------------- */
 var HEIZPERIODE = [
   { m: 10, name: 'Oktober',  tage: 31, t: 10.5, sun: 1.97, pv: 2.43, q: 4 },
@@ -2188,20 +2224,43 @@ if (typeof module !== 'undefined' && module.exports) {
    Sonne). */
 var TAG_SONNIG = 0.85, TAG_TRUEB = 0.15;
 var FROST_AB = -1, FROST_FAKTOR = 2.13;     /* °C; so viel weiter liegen kältere Stunden darunter */
-function frost(x) { return x < FROST_AB ? FROST_AB + FROST_FAKTOR * (x - FROST_AB) : x; }
+function frost(x, k) { return x < FROST_AB ? FROST_AB + k * (x - FROST_AB) : x; }
 var _wetter = {};
+/* t: gemessenes Monatsmittel; tief: gemessener Tiefstwert in den Frostmonaten;
+   frost: Faktor statt FROST_FAKTOR, mit dem die kälteste Stunde genau tief ist
+   (ohne Eintrag 1; dort hat das Wetterjahr keine Stunde unter −1 °C) */
+var WINTER = {
+  mild: { name: '2006/07', t: { 10: 13.39, 11: 8.17, 12: 4.58, 1: 6.45, 2: 5.87, 3: 7.43, 4: 13.91 }, tief: { 12: -5.1, 2: -4.3, 3: -2.2 }, frost: { 12: 9.51, 2: 1.44, 3: 0.64 } },
+  kalt: { name: '2012/13', t: { 10: 9.44, 11: 6.27, 12: 3.68, 1: 2.10, 2: 0.94, 3: 2.92, 4: 10.18 }, tief: { 12: -12.0, 1: -9.0, 2: -8.3, 3: -10.0 }, frost: { 12: 8.97, 1: 3.30, 2: 1.01, 3: 1.45 } }
+};
+var WELLE_MITTEL = -10, WELLE_TAGE = 5, WELLE_MONATE = [12, 1, 2];
+/* Derselbe Monat in einem wirklichen Winter ('mild', 'kalt') oder in einer Kältewelle */
+function winterMonat(mo, art) { return Object.assign({}, mo, { t: WINTER[art].t[mo.m], reihe: art + mo.m, frost: WINTER[art].frost[mo.m] || 1 }); }
+function welleMonat(mo) { return Object.assign({}, mo, { t: WELLE_MITTEL, reihe: 'welle' + mo.m, welle: mo }); }
+function welleWetter(mo) {
+  var w = wetter(mo.welle), ta = [], pv = [], x = { tag: WELLE_TAGE - 1, sonne: mo.pv, tmin: 99, tmax: -99, mittel: WELLE_MITTEL };
+  for (var i = 0; i < 24 * WELLE_TAGE; i++) {
+    var a = 0, s = 0;
+    for (var d = 0; d < w.tage; d++) { a += w.ta[24 * d + i % 24] / w.tage; s += w.pv[24 * d + i % 24] / w.tage; }
+    ta.push(a - mo.welle.t + WELLE_MITTEL); pv.push(s);
+    x.tmin = Math.min(x.tmin, ta[i]); x.tmax = Math.max(x.tmax, ta[i]);
+  }
+  return { pv: pv, ta: ta, tage: WELLE_TAGE, mittel: x, kalt: x, sonnig: x, trueb: x, alle: [x] };
+}
 function wetter(mo) {
-  if (_wetter[mo.m]) return _wetter[mo.m];
+  var reihe = mo.reihe || mo.m;
+  if (_wetter[reihe]) return _wetter[reihe];
+  if (mo.welle) return (_wetter[reihe] = welleWetter(mo));
   var z = WETTERJAHR[mo.m], n = z.length / 4, pv = [], ta = [], sp = 0, st = 0, i, d;
   for (i = 0; i < n; i++) {
     pv.push(parseInt(z.substr(4 * i, 2), 36)); ta.push(parseInt(z.substr(4 * i + 2, 2), 36) / 10 - 30);
     sp += pv[i]; st += ta[i];
   }
-  var tage = n / 24, f = mo.pv * 1000 * tage / sp, ziel = mo.t, dT = ziel - st / n, roh = ta, summe = [];
+  var tage = n / 24, f = mo.pv * 1000 * tage / sp, ziel = mo.t, dT = ziel - st / n, roh = ta, summe = [], fk = mo.frost || FROST_FAKTOR;
   for (i = 0; i < n; i++) pv[i] *= f;
   /* verschieben, bis das Monatsmittel auch mit den kälteren Froststunden stimmt */
   for (var v = 0; v < 100; v++) {
-    ta = roh.map(function (x) { return frost(x + dT); });
+    ta = roh.map(function (x) { return frost(x + dT, fk); });
     var fehlt = ziel - ta.reduce(function (a, b) { return a + b; }) / n;
     if (Math.abs(fehlt) < 1e-9) break;
     dT += fehlt;
@@ -2215,7 +2274,7 @@ function wetter(mo) {
   var nimm = function (q) { return rang[Math.round(q * (tage - 1))]; };
   var streu = function (feld, m) { return Math.sqrt(summe.reduce(function (s, x) { return s + Math.pow(x[feld] - m, 2); }, 0) / tage) || 1; };
   var sT = streu('mittel', mo.t), sP = streu('sonne', mo.pv), abstand = function (x) { return Math.pow((x.mittel - mo.t) / sT, 2) + Math.pow((x.sonne - mo.pv) / sP, 2); };
-  return (_wetter[mo.m] = { pv: pv, ta: ta, tage: tage, sonnig: nimm(TAG_SONNIG), trueb: nimm(TAG_TRUEB),
+  return (_wetter[reihe] = { pv: pv, ta: ta, tage: tage, sonnig: nimm(TAG_SONNIG), trueb: nimm(TAG_TRUEB),
     mittel: summe.slice().sort(function (a, b) { return abstand(a) - abstand(b); })[0],
     kalt: summe.slice().sort(function (a, b) { return a.mittel - b.mittel; })[0], alle: summe });
 }
@@ -2623,7 +2682,7 @@ function monat(p, f, mo, opt) {
   var r = { Wel: 0, Wnetz: 0, Wpv: 0, Wbat: 0, Qth: 0, Qww: 0, Www: 0, Qkes: 0, QkesSpitze: 0, kesselStd: 0, Wstab: 0, Wabtau: 0,
             kosten: 0, kostenStrom: 0, kostenKessel: 0, kostenSpeicher: 0, Wteuer: 0,
             tmin: 99, kalt: 0, tsum: 0, takt: 0, lauf: 0, laufHeiz: 0, ladungen: 0, wwMin: 99, kurven: null, zeiten: tp };
-  var leer = function () { return { ti: [], heiz: [], ww: [], stab: [], kessel: [], waerme: [], wwW: [], hz: [], voll: [], takt: [], preis: [], ta: [], pvW: [], stufe: [] }; };
+  var leer = function () { return { ti: [], heiz: [], ww: [], stab: [], kessel: [], waerme: [], wwW: [], hz: [], voll: [], takt: [], preis: [], ta: [], pvW: [], stufe: [], kosten: 0 }; };
   var kv = null, kvTakt = ns / 6, sH = 0, sW = 0, sS = 0, sK = 0, sQ = 0, sWW = 0, sHz = 0, sV = 0, sT = 0;
   if (opt.kurven) r.kurven = { mittel: leer(), kalt: leer(), sonnig: leer(), trueb: leer() };
 
@@ -2768,9 +2827,9 @@ function monat(p, f, mo, opt) {
         }
         if (!zaehlt) continue;
 
-        r.kostenStrom += eG * pr + ePV * p.einspeisung;
-        r.kostenKessel += Qkes * dt / 1000 / etaK * brennstoff;
-        r.kostenSpeicher += eB * (p.einspeisung / (etaB * etaB) + p.alterung);
+        var ctNetz = eG * pr + ePV * p.einspeisung, ctKessel = Qkes * dt / 1000 / etaK * brennstoff, ctSpeicher = eB * (p.einspeisung / (etaB * etaB) + p.alterung);
+        r.kostenStrom += ctNetz; r.kostenKessel += ctKessel; r.kostenSpeicher += ctSpeicher;
+        if (kv) kv.kosten += (ctNetz + ctKessel + ctSpeicher) / 100;           /* € an diesem Tag */
         r.Www += elWW * dt / 1000; r.Qww += Qww * dt / 1000; if (Tww < r.wwMin) r.wwMin = Tww;
         r.Wel += e; r.Wnetz += eG; r.Wpv += ePV; r.Wbat += eB;
         r.Qth += Qab * dt / 1000; r.Wstab += Qstab * dt / 1000; r.Qkes += Qkes * dt / 1000;
@@ -3096,6 +3155,27 @@ function heizperiode(p, mitKurven) {
   return erg;
 }
 
+/* Eine Fahrweise in einem wirklichen Winter ('mild' oder 'kalt'): dasselbe
+   Haus, dieselbe Anlage und dieselben Preise, nur die Lufttemperatur ist die
+   gemessene. t: Mittel der Lufttemperatur Oktober bis April */
+function winterMittel(art) {
+  var s = 0, tage = 0;
+  HEIZPERIODE.forEach(function (mo) { s += (art ? WINTER[art].t[mo.m] : mo.t) * mo.tage; tage += mo.tage; });
+  return s / tage;
+}
+function winterRechnen(p, f, art) {
+  var s = { t: winterMittel(art) };
+  SUMMEN.forEach(function (k) { s[k] = 0; });
+  HEIZPERIODE.forEach(function (mo) {
+    var r = monat(p, f, winterMonat(mo, art));
+    SUMMEN.forEach(function (k) { s[k] += r[k] * mo.tage; });
+  });
+  s.zuKalt = s.kalt > KALT_STUNDEN;
+  return s;
+}
+/* Ein Tag mitten in einer Kältewelle: Kurven einer Fahrweise */
+function welleTag(p, f, mo) { return monat(p, f, welleMonat(mo), { kurven: true }).kurven.mittel; }
+
 /* Ganzes Jahr für die gleichmäßige Fahrweise, mit der eingetragenen
    Solaranlage in allen zwölf Monaten: Jahresarbeitszahl (Heizung und
    Warmwasser, mit Heizstab) und Aufteilung der Wärme */
@@ -3279,7 +3359,8 @@ function rechne(e, opt) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { rechne: rechne, parameter: parameter, monat: monat, wetter: wetter, kalteZeit: kalteZeit, heizperiode: heizperiode, aktive: aktive,
+  module.exports = { rechne: rechne, parameter: parameter, monat: monat, wetter: wetter, kalteZeit: kalteZeit, WINTER: WINTER, WELLE_MITTEL: WELLE_MITTEL, WELLE_MONATE: WELLE_MONATE,
+    winterMonat: winterMonat, welleMonat: welleMonat, winterMittel: winterMittel, winterRechnen: winterRechnen, welleTag: welleTag, heizperiode: heizperiode, aktive: aktive,
     spannen: spannen, spanneHaus: spanneHaus, spannenAuswerten: spannenAuswerten, SPANNEN_HAEUSER: SPANNEN_HAEUSER, jahr: jahr, jahresSummen: jahresSummen,
     hybridGrenze: hybridGrenze, preisGrenze: preisGrenze, leistungsGrenze: leistungsGrenze, copBei: copBei, vorlaufBei: vorlaufBei, leistungBei: leistungBei,
     auskuehlen: auskuehlen, aufheizWasser: aufheizWasser, heizphasen: heizphasen, tagespreise: tagespreise, VORGABEN: VORGABEN, INTERN: INTERN, FAHRWEISEN: FAHRWEISEN, HEIZPERIODE: HEIZPERIODE, SOMMER: SOMMER,
@@ -3513,6 +3594,11 @@ function offeneRechnung() {
 
 /* Das eigene Ergebnis steht sofort da; die zwölf Vergleichshäuser rechnet
    die Seite danach, eines nach dem anderen, damit sie bedienbar bleibt. */
+function winterSchritt() {
+  var art = R.winter.mild ? 'kalt' : 'mild';
+  R.winter[art] = winterRechnen(R.p, R.best, art);
+  if (R.winter.kalt) { winterZeigen(); spannenZeit = setTimeout(spannenSchritt, 0); } else spannenZeit = setTimeout(winterSchritt, 0);
+}
 function spannenSchritt() {
   haeuser.push(spanneHaus(R.p, SPANNEN_HAEUSER[haeuser.length]));
   if (haeuser.length < SPANNEN_HAEUSER.length) { spannenZeit = setTimeout(spannenSchritt, 0); return; }
@@ -3524,6 +3610,8 @@ function druckfertig() { offeneRechnung(); spannenSofort(); }
 function spannenSofort() {
   if (!R || R.spannen) return;
   clearTimeout(spannenZeit);
+  ['mild', 'kalt'].forEach(function (art) { if (!R.winter[art]) R.winter[art] = winterRechnen(R.p, R.best, art); });
+  winterZeigen();
   while (haeuser.length < SPANNEN_HAEUSER.length) haeuser.push(spanneHaus(R.p, SPANNEN_HAEUSER[haeuser.length]));
   R.spannen = spannenAuswerten(R.p, R.per, haeuser);
   spannenZeigen();
@@ -3546,7 +3634,7 @@ function loesungZeigen() {
     $('ergebnisZahl').innerHTML = 'Bis zu ' + grad1(T.tmin) + ' <span>kühlt der Raum an kalten Tagen ab; im ganzen Winter ist es ' + stunden(T.kalt) + ' zu kühl</span>';
     $('ergebnisSub').textContent = '';
     $('tun').innerHTML = '<li>' + (p.hybrid === 'nein'
-      ? 'Den Heizstab einschalten (oben unter „Ihr Haus“) oder eine größere Leistung der Wärmepumpe eintragen (unter „Genauer einstellen“).'
+      ? (p.heizstab === 'nein' ? 'Den Heizstab einschalten (oben unter „Ihr Haus“) oder eine' : 'Eine') + ' größere Leistung der Wärmepumpe eintragen (unter „Genauer einstellen“).'
       : 'Eine höhere Umschalttemperatur oder ein anderes Zusammenspiel mit dem Kessel wählen (oben unter „Ihre Hybridanlage“).') + '</li>';
     return;
   }
@@ -3733,7 +3821,25 @@ function aktualisieren(e, nachEingabe) {
     }).join('') + '</tr></thead><tbody>' + zm + '</tbody>';
 
   tagesauswahl(); kurvenZeichnen();
-  spannenZeit = setTimeout(spannenSchritt, 0);
+  R.winter = {}; winterZeigen();
+  spannenZeit = setTimeout(winterSchritt, 0);
+}
+
+/* Was kostet ein milder, was ein kalter Winter? */
+function winterZeigen() {
+  var p = R.p, b = R.per[R.best], hy = p.hybrid !== 'nein', sn = stoffName(p), w = R.winter, fertig = !!w.kalt;
+  $('winterText').innerHTML = 'Von Oktober bis April mit „' + NAME[R.best] + '“. Verglichen sind der mildeste und der kälteste der letzten 20 Winter in Worms.'
+    + (!fertig || w.kalt.kalt <= 10 ? '' : R.alleKalt ? ' <b>Ihre Heizung reicht nicht:</b> Im kalten Winter ist es ' + stunden(w.kalt.kalt) + ' lang zu kühl. Mit einer Heizung, die reicht, sind die Kosten höher.'
+      : ' <b>In einem so kalten Winter reicht Ihre Heizung nicht immer:</b> Es ist ' + stunden(w.kalt.kalt) + ' lang kühler als gewünscht.');
+  var zeile = function (name, t, s, art) {
+    var td = function (kopf, x) { return '<td class="num" data-l="' + kopf + '">' + (s ? x() : 'wird gerechnet') + '</td>'; };
+    return '<tr' + (art ? '' : ' class="hl"') + '><th scope="row">' + name + '</th><td class="num" data-l="Draußen">' + grad1(t) + '</td>' + td('Strom', function () { return kwh(s.Wel); })
+      + (hy ? td(sn, function () { return brennstoffMenge(p, s.Qkes / (p.kesselEta / 100)); }) : '')
+      + td('Kosten', function () { return eur(s.kosten); }) + (art ? td('Unterschied', function () { return eurVz(E(s.kosten) - E(b.kosten)); }) : '<td class="num" data-l="Unterschied">–</td>') + '</tr>';
+  };
+  $('t_winter').innerHTML = '<caption>Kosten für Strom' + (hy ? ' und ' + sn : '') + ' je nach Winter</caption><thead><tr><th scope="col">Winter</th><th class="num" scope="col">Draußen im Mittel</th><th class="num" scope="col">Strom</th>'
+    + (hy ? '<th class="num" scope="col">' + sn + '</th>' : '') + '<th class="num" scope="col">Kosten</th><th class="num" scope="col">Unterschied</th></tr></thead><tbody>'
+    + zeile('Milder Winter, wie ' + WINTER.mild.name, winterMittel('mild'), w.mild, 'mild') + zeile('Durchschnittlicher Winter', winterMittel(), b, '') + zeile('Kalter Winter, wie ' + WINTER.kalt.name, winterMittel('kalt'), w.kalt, 'kalt') + '</tbody>';
 }
 
 /* Wie sicher ist das? Eine Zeile je Fahrweise */
@@ -3874,6 +3980,30 @@ function bloecke(fn) {
   for (var j = 0; j <= 144; j++) { var an = j < 144 && fn(j); if (an && a === null) a = j; if (!an && a !== null) { aus.push([a, j]); a = null; } }
   return aus;
 }
+/* Kältewelle: nur in den Wintermonaten wählbar, gerechnet erst beim Anwählen */
+function welleAnbieten(mi) {
+  var sel = $('kw_tag'), o = sel.querySelector('option[value="welle"]'), geht = WELLE_MONATE.indexOf(HEIZPERIODE[mi].m) >= 0;
+  if (geht && !o) { o = document.createElement('option'); o.value = 'welle'; o.textContent = 'Kältewelle'; sel.appendChild(o); }
+  if (!geht && o) { if (sel.value === 'welle') sel.value = 'kalt'; o.remove(); }
+}
+function welleRechnen(mi) {
+  R.liste.forEach(function (f) { var kv = R.per[f.id].monate[mi].kurven; if (!kv.welle) kv.welle = welleTag(R.p, f.id, HEIZPERIODE[mi]); });
+}
+/* Reicht die Heizung bei dieser Kälte? */
+function reichtText(k, p) {
+  var kes = k.kessel.reduce(function (a, b) { return a + b; }, 0) / 6, stab = k.stab.reduce(function (a, b) { return a + b; }, 0) / 6, tief = 99, zuKuehl = 0;
+  /* zu kühl erst, wenn der Raum am Tag länger als eine Stunde unter der erlaubten Schwankung liegt */
+  k.ti.forEach(function (t, i) {
+    if (p.nachtVon !== p.warmUm && !imFenster(i / 6, p.warmUm, p.nachtVon)) return;
+    tief = Math.min(tief, t); if (t < p.soll - FEST.toleranz - 0.05) zuKuehl += 1 / 6;
+  });
+  if (zuKuehl > 1) return '<b>Ihre Heizung reicht dafür nicht:</b> Am Tag kühlt der Raum zeitweise auf ' + grad1(tief) + ' ab.'
+    + (p.hybrid === 'nein' ? (p.heizstab === 'nein' ? ' Ein Heizstab hilft an solchen Tagen.' : '')
+      : p.hybridArt === 'alt' && p.umschalt > -50 ? ' Der ' + kesselName(p) + ' heizt erst unter ' + grad(p.umschalt) + '. Mit einer höheren Umschalttemperatur hilft er früher.' : '');
+  if (k.stab.some(function (x) { return x > 0.05; })) return '<b>Es wird warm.</b> ' + (stab > 0.5 ? 'Die Wärmepumpe braucht dafür den Heizstab. Er liefert ' + kwh(stab) + ' am Tag.' : 'Der Heizstab hilft nur ganz kurz.');
+  if (k.kessel.some(function (x) { return x > 0.1; })) return '<b>Es wird warm.</b> Der ' + kesselName(p) + (kes > 0.5 ? ' liefert ' + kwh(kes) + ' Wärme am Tag.' : ' hilft nur ganz kurz.');
+  return '<b>Es wird warm.</b> Ihre Wärmepumpe schafft das allein.';
+}
 /* HT und NT hinter den Kurven, auf die Viertelstunde genau */
 function baender(oben, hoehe) {
   return !TARIF ? '' : tarifBloecke().filter(function (b) { return b.art > 0; }).map(function (b) {
@@ -3913,11 +4043,14 @@ function kurvenZeichnen() {
   if (!R) return;
   grafikMasse();
   var mi = Number($('kw_monat').value), art = $('kw_tag').value, id = $('kw_fahrweise').value || R.best, p = R.p;
-  var mo = HEIZPERIODE[mi], w = wetter(mo), tg = w[art], k = mitPhasen(id, mi, art), kT = R.per.T.monate[mi].kurven[art];
-  var tagName = { mittel: 'normaler Tag', kalt: 'kältester Tag', sonnig: 'sonniger Tag', trueb: 'trüber Tag' }[art], titel = tagName + ' im ' + mo.name;
+  welleAnbieten(mi); art = $('kw_tag').value;
+  if (art === 'welle') welleRechnen(mi);
+  var mo = HEIZPERIODE[mi], w = wetter(art === 'welle' ? welleMonat(mo) : mo), tg = art === 'welle' ? w.mittel : w[art], k = mitPhasen(id, mi, art), kT = R.per.T.monate[mi].kurven[art];
+  var tagName = { mittel: 'normaler Tag', kalt: 'kältester Tag', sonnig: 'sonniger Tag', trueb: 'trüber Tag', welle: 'Kältewelle' }[art], titel = tagName + ' im ' + mo.name;
   TARIF = p.modul3 === 'ja' ? tagespreise(p, mo).stufe : null;
   $('kw_tarif').innerHTML = tarifText(p, mo);
-  $('kw_wetter').textContent = 'An diesem Tag sind es draußen ' + grad1(tg.tmin) + ' bis ' + grad1(tg.tmax) + '.';
+  $('kw_wetter').innerHTML = 'An diesem Tag sind es draußen ' + grad1(tg.tmin) + ' bis ' + grad1(tg.tmax) + '.'
+    + (art === 'welle' ? ' Im Mittel sind es ' + grad(WELLE_MITTEL) + ', und das schon seit Tagen. Im durchschnittlichen Winter kommt das nicht vor. ' + reichtText(k, p) : '');
   var gibt = function (feld, ab) { return R.liste.some(function (f) { return R.per[f.id].monate[mi].kurven[art][feld].some(function (x) { return x > ab; }); }); };
   var leg = function (kl, t) { return '<span class="leg"><i class="flaeche ' + kl + '"></i>' + t + '</span>'; };
   $('kw_legende').innerHTML = leg('st-heiz', 'Heizung')
@@ -3927,6 +4060,9 @@ function kurvenZeichnen() {
   $('kw_h_leistung').textContent = 'Strom der Wärmepumpe in kW bei „' + NAME[id] + '“ (' + titel + ')';
   $('kw_summe').innerHTML = tagessumme(k, tg, p, (id === 'A' || id === 'U') && p.nacht === 'ja');
   $('kw_leistung').innerHTML = leistungZeichnen(k, 'Strom der Wärmepumpe, ' + titel);
+  $('kw_h_aussen').textContent = 'Außentemperatur in °C (' + titel + ')';
+  $('kw_aussen').innerHTML = linienZeichnen('Außentemperatur, ' + titel, [{ werte: taKurve(k), farbe: '#4E635C' }], k, function (v) { return nf0.format(v).replace(/^-0$/, '0').replace('-', '−'); });
+  $('kw_aussen_x').textContent = aussenText(k, p);
   var ser = [{ werte: k.ti, farbe: FB.raum, dick: 3 }];
   if (id !== 'T') ser.unshift({ werte: kT.ti, farbe: FB.grau, strich: true });
   $('kw_raum').innerHTML = linienZeichnen('Raumtemperatur, ' + titel, ser, k, function (v) { return nf0.format(v); });
@@ -3936,27 +4072,48 @@ function kurvenZeichnen() {
   fadenkreuz('kw_leistung', function (i) {
     return 'Heizung ' + nf1.format(k.heiz[i]) + ' kW' + (k.ww[i] > 0.05 ? '<br>Warmwasser ' + nf1.format(k.ww[i]) + ' kW' : '') + (k.stab[i] > 0.05 ? '<br>Heizstab ' + nf1.format(k.stab[i]) + ' kW' : '') + (k.kessel[i] > 0.1 ? '<br>' + kesselName(p) + ' ' + nf1.format(k.kessel[i]) + ' kW Wärme' : '');
   });
+  fadenkreuz('kw_aussen', function (i) { return 'Draußen ' + grad1(taKurve(k)[i]); });
   fadenkreuz('kw_raum', function (i) { return NAME[id] + ': ' + nf1.format(k.ti[i]) + ' °C' + (id !== 'T' ? '<br>' + NAME.T + ': ' + nf1.format(kT.ti[i]) + ' °C' : ''); });
   fadenkreuz('kw_preis', function (i) { return nf1.format(k.preis[i]) + ' ct je kWh'; });
   laufzeitZeigen(id);
   /* Tabellenansicht: volle Stunden */
   var rows = '', mw = function (f, h) { var s = 0; for (var j = h * 6; j < h * 6 + 6; j++) s += k[f][j]; return s / 6; };
   for (var h = 0; h < 24; h++) rows += '<tr><th scope="row">' + h + ' bis ' + (h + 1) + ' Uhr</th><td class="num">' + nf2.format(mw('heiz', h) + mw('stab', h)) + '</td><td class="num">' + nf2.format(mw('ww', h)) + '</td>'
-    + (p.hybrid === 'nein' ? '' : '<td class="num">' + nf2.format(mw('kessel', h)) + '</td>') + '<td class="num">' + nf1.format(k.ti[h * 6 + 5]) + '</td><td class="num">' + nf1.format(mw('preis', h)) + '</td></tr>';
+    + (p.hybrid === 'nein' ? '' : '<td class="num">' + nf2.format(mw('kessel', h)) + '</td>') + '<td class="num">' + nf1.format(mw('ta', h)).replace(/^-0,0$/, '0,0').replace('-', '−') + '</td><td class="num">' + nf1.format(k.ti[h * 6 + 5]) + '</td><td class="num">' + nf1.format(mw('preis', h)) + '</td></tr>';
   $('t_kurven').innerHTML = '<caption>Mittelwerte je Stunde bei „' + NAME[id] + '“, ' + titel + '</caption><thead><tr><th scope="col">Uhrzeit</th><th class="num" scope="col">Strom Heizung kW</th><th class="num" scope="col">Strom Warmwasser kW</th>'
-    + (p.hybrid === 'nein' ? '' : '<th class="num" scope="col">Wärme ' + kesselName(p) + ' kW</th>') + '<th class="num" scope="col">Raum °C</th><th class="num" scope="col">Strompreis ct</th></tr></thead><tbody>' + rows + '</tbody>';
+    + (p.hybrid === 'nein' ? '' : '<th class="num" scope="col">Wärme ' + kesselName(p) + ' kW</th>') + '<th class="num" scope="col">Draußen °C</th><th class="num" scope="col">Raum °C</th><th class="num" scope="col">Strompreis ct</th></tr></thead><tbody>' + rows + '</tbody>';
+}
+/* Lufttemperatur für die Linie: Stundenwerte in der Mitte der Stunde, dazwischen gerade verbunden */
+function taKurve(k) {
+  return k.ta.map(function (t, i) {
+    var x = (i + 0.5) / 6 - 0.5, h = Math.floor(x), w = function (j) { return k.ta[6 * Math.min(Math.max(j, 0), 23)]; };
+    return w(h) + (w(h + 1) - w(h)) * (x - h);
+  });
+}
+/* Nacht und Tag draußen im Vergleich */
+function aussenText(k, p) {
+  if (p.nachtVon === p.warmUm) return 'Je kälter es draußen ist, desto mehr Strom braucht die Wärmepumpe für dieselbe Wärme.';
+  var mittel = function (nacht) { var x = k.ta.filter(function (t, i) { return imFenster(i / 6, p.nachtVon, p.warmUm) === nacht; }); return x.reduce(function (a, b) { return a + b; }, 0) / x.length; };
+  var n = mittel(true), t = mittel(false);
+  return 'Nachts (' + vonBis([p.nachtVon, p.warmUm]) + ') sind es im Mittel ' + grad1(n) + ', am Tag ' + grad1(t) + '. '
+    + (n < t - 0.5 ? 'In der kälteren Nacht braucht die Wärmepumpe für dieselbe Wärme mehr Strom.' : 'An diesem Tag ist die Nacht nicht kälter. Je kälter es draußen ist, desto mehr Strom braucht die Wärmepumpe für dieselbe Wärme.');
 }
 /* Der gezeigte Tag in Zahlen */
 function tagessumme(k, tg, p, abgesenkt) {
   var teil = function (f, nacht) { return k[f].reduce(function (a, b, i) { return a + (nacht === undefined || imFenster(i / 6, p.nachtVon, p.warmUm) === nacht ? b : 0); }, 0) / 6; }, summe = function (f) { return teil(f); };
   var strom = summe('bedarf') + summe('ww') + summe('stab'), waerme = summe('waerme'), kes = summe('kessel');
   var t = '<b>Dieser Tag:</b> draußen ' + grad(Math.round(tg.tmin)) + ' bis ' + grad(Math.round(tg.tmax)) + '. ';
-  if (strom < 0.5) return t + 'Die Wärmepumpe läuft nicht.' + (kes > 0.5 ? ' Der ' + kesselName(p) + ' liefert ' + kwh(kes) + ' Wärme.' : '');
-  t += 'Aus <b>' + kwh(strom) + ' Strom</b> macht die Wärmepumpe <b>' + kwh(waerme) + ' Wärme</b> (Leistungszahl ' + nf1.format(waerme / strom) + ')' + (kes > 0.5 ? ', der ' + kesselName(p) + ' liefert ' + kwh(kes) + ' dazu' : '') + '. ';
-  if (p.nachtVon !== p.warmUm) t += '<br><b>Tag</b> (' + vonBis([p.warmUm, p.nachtVon]) + '): ' + kwh(teil('waerme', false)) + ' Wärme aus ' + kwh(teil('bedarf', false) + teil('ww', false) + teil('stab', false)) + ' Strom. <b>Nacht</b> (' + vonBis([p.nachtVon, p.warmUm]) + '): '
-    + kwh(teil('waerme', true)) + ' Wärme aus ' + kwh(teil('bedarf', true) + teil('ww', true) + teil('stab', true)) + ' Strom' + (abgesenkt ? '; das Haus darf auf ' + grad(p.nachtSoll) + ' abkühlen und wird bis ' + uhr(p.warmUm) + ' Uhr wieder warm' : '') + (p.wwArt !== 'ohne' && teil('ww', true) < 0.05 ? '; kein Warmwasser' : '') + '.';
+  var kosten = k.kosten < 0.05 ? '<b>weniger als 10 Cent</b>' : 'rund <b>' + nf2.format(Math.round(k.kosten * 10) / 10) + '\u00a0€</b>';
+  if (strom < 0.5) return t + 'Die Wärmepumpe läuft nicht.' + (kes > 0.5 ? ' Der ' + kesselName(p) + ' liefert ' + kwh(kes) + ' Wärme. Das kostet ' + kosten + '.' : '');
+  t += 'Aus <b>' + kwh(strom) + ' Strom</b> macht die Wärmepumpe <b>' + kwh(waerme) + ' Wärme</b> (Leistungszahl ' + nf1.format(waerme / strom) + ')' + (kes > 0.5 ? ', der ' + kesselName(p) + ' liefert ' + kwh(kes) + ' dazu' : '') + '. ' + (kes > 0.5 ? 'Strom und ' + stoffName(p) + ' kosten zusammen' : 'Das kostet') + ' ' + kosten + '. ';
+  var halb = function (nacht) { return teil('waerme', nacht) < 0.5 ? 'Die Wärmepumpe läuft nicht' : kwh(teil('waerme', nacht)) + ' Wärme aus ' + kwh(teil('bedarf', nacht) + teil('ww', nacht) + teil('stab', nacht)) + ' Strom'; };
+  if (p.nachtVon !== p.warmUm) t += '<br><b>Tag</b> (' + vonBis([p.warmUm, p.nachtVon]) + '): ' + halb(false) + '. <b>Nacht</b> (' + vonBis([p.nachtVon, p.warmUm]) + '): '
+    + halb(true) + (abgesenkt ? '; das Haus darf auf ' + grad(p.nachtSoll) + ' abkühlen und wird bis ' + uhr(p.warmUm) + ' Uhr wieder warm' : '') + (p.wwArt !== 'ohne' && teil('ww', true) < 0.05 && teil('waerme', true) >= 0.5 ? '; kein Warmwasser' : '') + '.';
   var h = Math.round(k.phasen.stunden), n = k.phasen.starts.length, nn = k.phasen.starts.filter(function (x) { return imFenster(x, p.nachtVon, p.warmUm); }).length;
-  t += '<br><b>Heizung:</b> ' + (h >= 23 ? 'läuft den ganzen Tag durch.' : 'rund ' + (h === 1 ? 'eine Stunde' : h + ' Stunden') + ' in ' + (n <= 1 ? 'einer Phase' : n + ' Phasen' + (p.nachtVon === p.warmUm ? '' : ', davon ' + (nn ? nn : 'keine') + ' mit Beginn in der Nacht')) + '. Dazwischen steht sie, das Haus zehrt von der gespeicherten Wärme.');
+  if (kes > 0.5 && kes > 2 * summe('hz')) return t + '<br><b>Heizung:</b> An diesem Tag heizt vor allem der ' + kesselName(p) + '.';
+  if (k.phasen.stunden < 0.5) return t + '<br><b>Heizung:</b> An diesem Tag ' + (summe('hz') < 0.5 ? 'nicht' : 'nur ganz kurz') + ' nötig.';
+  var pause = k.heiz.some(function (x, i) { return x <= 0.05 && k.ww[i] <= 0.05; });
+  t += '<br><b>Heizung:</b> ' + (h >= 23 ? 'läuft ' + (pause ? 'fast ' : '') + 'den ganzen Tag durch.' : 'rund ' + (h === 1 ? 'eine Stunde' : h + ' Stunden') + ' in ' + (n <= 1 ? 'einer Phase' : n + ' Phasen' + (p.nachtVon === p.warmUm ? '' : ', davon ' + (nn ? nn : 'keine') + ' mit Beginn in der Nacht')) + '. Dazwischen steht sie' + (kes > 0.5 ? '; dann heizt der ' + kesselName(p) + ', oder das Haus zehrt von der gespeicherten Wärme.' : ', das Haus zehrt von der gespeicherten Wärme.'));
   return t + (tg.tmin < 7 ? ' Kurze Unterbrechungen zum Abtauen sind nicht eingezeichnet.' : '');
 }
 /* Längere Läufe, weniger Ein- und Ausschalten */
