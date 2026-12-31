@@ -337,7 +337,7 @@ ul.tick li::before{content:"\25B8";position:absolute;left:.35rem;
 <option>AC</option>
 </select>
 </div>
-<div class="tipbox" id="tip_kopplung">DC = am Hybrid-Wechselrichter, günstiger; AC = eigener Batterie-Wechselrichter (Nachrüstung). Beim String-Gerät gilt automatisch AC</div>
+<div class="tipbox" id="tip_kopplung">DC = am Hybrid-Wechselrichter, günstiger; AC = eigener Batterie-Wechselrichter. Beim String-Gerät gilt automatisch AC</div>
 </div></fieldset>
 <fieldset>
 <legend>B&nbsp;&nbsp;Qualitätsniveau</legend>
@@ -610,14 +610,13 @@ zur PV-Leistung ungewöhnlich groß gewählt ist oder mehr als 500&nbsp;€/kWh
 kostet.</p></div></details>
 <details class="info"><summary><span class="ttl">DC oder AC – der Unterschied beim Speicher</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
 <p>Am günstigsten ist der Speicher <b>DC-gekoppelt</b> am
-Hybrid-Wechselrichter, wenn er zusammen mit der neuen Anlage kommt: Es
-fallen nur der Hybrid-Aufpreis und ein Montageanteil an. Eine
-<b>AC-Nachrüstung</b> braucht einen eigenen Batterie-Wechselrichter
-(1.200–1.400&nbsp;€) und die volle Installation (1.500–2.200&nbsp;€) – bei
-10&nbsp;kWh rund 2.000&nbsp;€ Mehrkosten gegenüber DC.</p>
-<p>Wer den Speicher erst später will, nimmt trotzdem gleich einen
-Hybrid-Wechselrichter: Der Aufpreis ist klein, und die Nachrüstung wird
-deutlich billiger.</p></div></details>
+Hybrid-Wechselrichter: Es fallen nur der Hybrid-Aufpreis und ein
+Montageanteil an. Ein <b>AC-gekoppelter</b> Speicher braucht einen eigenen
+Batterie-Wechselrichter (1.200–1.400&nbsp;€) und die volle Installation
+(1.500–2.200&nbsp;€) – bei 10&nbsp;kWh rund 2.000&nbsp;€ Mehrkosten
+gegenüber DC.</p>
+<p>Der Rechner gilt für neue Gesamtanlagen, nicht für das Nachrüsten eines
+Speichers.</p></div></details>
 <details class="info"><summary><span class="ttl">EEG 2027 – Zähler- und Steuerkosten</span><span class="chev" aria-hidden="true">&#9662;</span></summary><div class="body">
 <p><b>Verkündet am 23. Dezember 2026, in Kraft ab 1. Januar 2027 (BGBl. 2026 I Nr. 426):</b> Mit dem EEG 2027
 bekommen neue Anlagen über 2&nbsp;kWp ein intelligentes
@@ -699,7 +698,7 @@ hilft das BürgerNetzwerkSolar kostenlos.</p></div></details>
   </details>
 
 <footer>
-  <p><b>BürgerNetzwerkSolar Worms</b> · BNS-PV-Preisrechner · Stand 28. Dezember 2026</p>
+  <p><b>BürgerNetzwerkSolar Worms</b> · BNS-PV-Preisrechner · Stand 30. Dezember 2026</p>
   <p>Dieser Rechner ist eine unverbindliche Orientierungshilfe des BürgerNetzwerkSolar Worms; das Netzwerk arbeitet neutral und herstellerunabhängig, gibt keine Kaufempfehlungen und ergreift nicht Partei für Anbieter oder Produkte. Er ersetzt weder ein Fachangebot noch eine Planung, Energieberatung oder Steuer- und Rechtsberatung. Die hinterlegten Preise sind Marktwerte mit Stand vom 15. Dezember 2026 für Einfamilienhäuser im Raum Worms; einzelne Angebote können aus guten Gründen davon abweichen (Dachform, Gerüst, Leitungswege, Materialverfügbarkeit). Eine Haftung für Vollständigkeit, Richtigkeit und Aktualität sowie für Entscheidungen, die auf diesen Werten beruhen, ist ausgeschlossen.</p>
   <p class="bns-rechtliches bns-wegweiser"><b>Weiter zu:</b> <a href="https://bns-worms.github.io/" title="Übersicht mit Quiz, Beratung, Rechnern und Dokumenten">BNS-Übersicht</a> · <a href="https://bns-worms.github.io/rechner/" title="Zur Übersicht der acht Rechner">Rechner</a> · <a href="https://bns-worms.github.io/dokumente/" title="Präsentationen, Checklisten, Tipps und Studien des BürgerNetzwerkSolar">Dokumente</a> · <a href="https://bns-worms.github.io/dokumente/quiz" title="Das große Sonnenstrom-Quiz">Quiz</a> · <a href="https://terminplaner.dfn.de/public/bookings/05de3164-5eac-43c3-9a25-02535b52ae37" title="Termin für die Solarberatung im Rathaus buchen – Buchungsliste der Stadt Worms (neues Fenster)" target="_blank" rel="noopener">Rathausberatung</a> · <a href="https://www.umbuzoo.de/q/BuergernetzwerkSolarWorms/de/#page=0" title="In die Interessiertenkartei der Stadt Worms eintragen (neues Fenster)" target="_blank" rel="noopener">Beratung zu Hause</a> · <a href="https://www.vhs-worms.de/kurssuche/liste?kfs_stichwort_schlagwort=B%C3%BCrgerNetzwerk+Solar&amp;orderby=nr&amp;orderbyasc=1" title="Termine und Anmeldung bei der VHS Worms (neues Fenster)" target="_blank" rel="noopener">VHS-Infoabende</a> · <a href="https://bns.worms.de" title="Zur Webseite des BürgerNetzwerkSolar Worms">bns.worms.de</a></p>
   <p class="bns-rechtliches"><a href="https://bns-worms.github.io/rechner/impressum" target="_blank" rel="noopener" title="Öffnet in neuem Fenster">Impressum, Datenschutz und Haftungsausschluss</a> · Dieser Rechner setzt keine Cookies und speichert keine Eingaben.</p>
@@ -1263,7 +1262,7 @@ function zeichne() {
   if (e.kwh > 0 && e.wrTyp === "String" && e.kopplung === "DC") {
     bem.push('<div class="note stop"><span class="tag">AC-Kopplung ' +
       "erzwungen.</span> Ein DC-Speicher braucht einen Hybrid-Wechselrichter. " +
-      "Beim String-Gerät rechnet der Speicher als AC-Nachrüstung – das kostet " +
+      "Beim String-Gerät wird der Speicher AC-gekoppelt gerechnet – das kostet " +
       "hier " + eur(r.spZusatz) + " Anbindung.</div>");
   }
   if (e.kwh > 1.5 * e.kwp && e.kwh > 0) {

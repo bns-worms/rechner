@@ -717,8 +717,8 @@ ul.haken li::before{content:"☐";position:absolute;left:.3rem;color:var(--pine-
       </div>
       <div class="tipbox" id="tip-pv">Für eine Wärmepumpe im Einfamilienhaus sind 8–12&nbsp;kWp üblich. Für den Zeitpunkt: Anlagen <b>unter 20&nbsp;kWp</b> erhalten eine feste Vergütung, 7&nbsp;ct je kWh bei Inbetriebnahme von Januar bis Juli 2027. Danach sinkt der Satz für neue Anlagen zum 1.&nbsp;August und zum 1.&nbsp;Februar ein wenig, zusätzlich am 1.&nbsp;Januar 2029 und am 1.&nbsp;Januar 2030 um knapp einen halben Cent. Ende 2030 sind es 5,57&nbsp;ct (EEG&nbsp;2027, am 23.&nbsp;Dezember 2026 verkündet, in Kraft ab 1.&nbsp;Januar 2027; Genehmigung der EU-Kommission steht noch aus). Die Vergütung läuft 20&nbsp;Jahre und dann bis zum 31.&nbsp;Dezember. Danach verlängert sie sich wegen negativer Börsenpreise, bei 500&nbsp;Stunden im Jahr rechnerisch um rund 5&nbsp;Jahre; ändert sich die Zahl der Stunden, ändert sich auch die Verlängerung. <b>Für den reinen Wärmepumpen-Fall hier 0&nbsp;kWp eintragen</b> – dann rechnet der Rechner allein die Heizungsförderung.</div>
       <div class="tipbox" id="tip-kpv">Der Richtwert beziffert die <b>betriebsfertige Anlage</b>: Module, Unterkonstruktion, Gleichstromverkabelung, Wechselrichter und deren Montage sowie die vier Elektro-Nebenleistungen – Wechselstromleitung bis zum Zähler, Inbetriebnahme und Einmessung, Anmeldung bei Netzbetreiber und Marktstammdatenregister sowie Kleinmaterial, nach dem BNS-PV-Preisrechner (Preisstand 15.&nbsp;Dezember 2026) zusammen rund 1.250&nbsp;€. Dazu kommen 1.500&nbsp;€ für Planung, Anfahrt und Baustelle. <b>Nicht enthalten</b> sind die Kernbohrung (rund 180 bis 850&nbsp;€ je nach Abdichtungsart), Wallbox, Erneuerung des Zählerschranks und Bauarbeiten. <b>Tragen Sie Ihre Angebotssumme ein, sobald Sie eine haben.</b> Ob ein Angebot preislich in Ordnung ist, prüft der BNS-PV-Preisrechner gegen die Spanne Minimal bis Hochwertig.</div>
-      <div class="tipbox" id="tip-ksp">Der Richtwert gilt für einen Speicher, der <b>gemeinsam mit der neuen Anlage</b> gleichstromseitig an den Hybrid-Wechselrichter kommt – dann fallen nur Batteriemodule, Hybrid-Aufpreis und Montageanteil an. Eine spätere Nachrüstung braucht einen eigenen Batterie-Wechselrichter und kostet bei 10&nbsp;kWh rund 2.000&nbsp;€ mehr. Die Qualitätsstaffelung von den Mengenmarken bis zu Premium-Geräten zeigt der BNS-PV-Preisrechner.</div>
-      <div class="tipbox" id="tip-sp">Eine feste Regel gibt es nicht. Die BNS-Batteriestudie hält bei 4.500&nbsp;kWh Haushaltsstrom und 10&nbsp;kWp 8 bis 10&nbsp;kWh in der günstigen Preisklasse für sinnvoll, mit Wärmepumpe und E-Auto 10 bis 15&nbsp;kWh; größer bringt kaum mehr. Der Richtwert gilt für den Einbau gemeinsam mit einer neuen PV-Anlage; eine <b>Nachrüstung</b> in eine bestehende Anlage ist deutlich teurer.</div>
+      <div class="tipbox" id="tip-ksp">Der Richtwert gilt für einen Speicher, der <b>gemeinsam mit der neuen Anlage</b> gleichstromseitig an den Hybrid-Wechselrichter kommt – dann fallen nur Batteriemodule, Hybrid-Aufpreis und Montageanteil an. Die Qualitätsstaffelung von den Mengenmarken bis zu Premium-Geräten zeigt der BNS-PV-Preisrechner.</div>
+      <div class="tipbox" id="tip-sp">Eine feste Regel gibt es nicht. Die BNS-Batteriestudie hält bei 4.500&nbsp;kWh Haushaltsstrom und 10&nbsp;kWp 8 bis 10&nbsp;kWh in der günstigen Preisklasse für sinnvoll, mit Wärmepumpe und E-Auto 10 bis 15&nbsp;kWh; größer bringt kaum mehr. Der Richtwert gilt für den Einbau gemeinsam mit einer neuen PV-Anlage.</div>
     </fieldset>
 
     <fieldset>
@@ -1875,11 +1875,9 @@ const IMSYS_UEBER_KWP = 2;
    BNS-PV-Preisrechner, der dieselben Positionen einzeln ausweist.
    Für Wohngebäude fällt keine Umsatzsteuer an (§ 12 Abs. 3 UStG).
 
-   Einordnung: Für installierte Speicher werden vielfach auch 5.000–8.000 €
-   bei 10 kWh genannt. Das sind Nachrüstungen oder Angebote mit eigenem
-   Speicherwechselrichter. Der hier gewählte Ansatz beschreibt den Aufbau
-   gemeinsam mit einer neuen PV-Anlage – dort ist der Speicher deutlich
-   billiger. Beide Kostenfelder sind im Rechner überschreibbar.
+   Einordnung: Der hier gewählte Ansatz beschreibt den Aufbau gemeinsam
+   mit einer neuen PV-Anlage. Beide Kostenfelder sind im Rechner
+   überschreibbar.
 
    Quellen siehe Kapitel 3.1 und 12 der Studie.
 --------------------------------------------------------------------- */
@@ -2029,14 +2027,14 @@ const DEFAULTS = {
      Netzbetreiber als steuerbare Verbrauchseinrichtung anmeldet, zahlt
      weniger Netzentgelt. Voreinstellung ist Modul 1 — der pauschale
      Abschlag, in den man automatisch fällt, wenn man nichts wählt:
-     130,66 €/a netto x 1,19 = 155,49 € (EWR Netz GmbH, Preisblatt 3 ab
-     01.01.2026). Modul 2 (reduzierter Arbeitspreis) und Modul 1 + 3
+     133,27 €/a netto x 1,19 = 158,59 € (EWR Netz GmbH, Preisblatt ab
+     01.01.2027). Modul 2 (reduzierter Arbeitspreis) und Modul 1 + 3
      (zeitvariables Netzentgelt) können mehr bringen; WELCHES Modul für
      den eigenen Fall trägt, rechnet der BNS-Wirtschaftlichkeitsrechner
      Wärmepumpe aus. Hier steht nur der Jahresbetrag, der dort herauskommt.
      0 eintragen, wenn nicht angemeldet wird. Die Entlastung wächst mit dem
      Strompreis NICHT mit: Netzentgelte folgen einer eigenen Entwicklung. */
-  entlastung14a: 155,        // €/a brutto
+  entlastung14a: 158.59,     // €/a brutto
   degradation: 0.5,          // % Modulalterung p. a.
   betrachtung: 20,           // Jahre
 
@@ -3094,7 +3092,7 @@ function einspeiseErloes(p, j, menge, pvKwp, plan) {
    ===================================================================== */
 // ACHTUNG (Prüfung 28.11.2026): ohne Batterietausch und ohne Rücklage (BNS-Rechenmodell: Rücklage 1 % der Investition je Jahr,
 // Tausch an der Tauschgrenze) und ohne den Aufschlag auf den Netz-Grundpreis ab 2029 (102,50 € netto × 80 % × 1,19 = 97,58 € im Jahr,
-// Bundesnetzagentur, Beschluss GBK-25-01-1#3 vom 23.12.2026, Ziffer 8.2). Wird die Bilanz wieder angezeigt, alles drei ergänzen.
+// Bundesnetzagentur, Beschluss GBK-25-01-1#3 vom 22.12.2026, Ziffer 8.2). Wird die Bilanz wieder angezeigt, alles drei ergänzen.
 function berechneBilanz(e, f, fin, en) {
   const p = f.periode;
   const jahre = e.betrachtung;
